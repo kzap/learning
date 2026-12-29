@@ -1,0 +1,31 @@
+{
+  "site": {
+    "title": "Learning",
+    "kicker": "Research library",
+    "description": "Presentations and interactive apps from Andre Marcelo-Tanner.",
+    "home": "https://kzap.github.io/learning/"
+  },
+  "items": [
+    {
+      "id": "satellite-supply-chain-2026",
+      "type": "presentation",
+      "title": "Commercial Satellite Construction Supply Chain",
+      "subtitle": "2026–2036",
+      "date": "2026-12-28",
+      "topic": "Space industry · Supply chain",
+      "slides": 13,
+      "href": "decks/satellite-supply-chain-2026/",
+      "summary": "Where satellite output is actually constrained as launch capacity grows, who supplies the scarce parts, and what published forecasts say for 2031 and 2036."
+    },
+    {
+      "id": "giga-texas",
+      "type": "app",
+      "title": "Giga Texas Interactive Learning Map",
+      "subtitle": "Austin ↔ Bastrop",
+      "date": "2026-09-02",
+      "topic": "Tesla · SpaceX · Central Texas",
+      "href": "apps/giga-texas/",
+      "summary": "An interactive map of Giga Texas and the Bastrop cluster: sourced sites, OSM footprints, CAD parcels, and claims that did not survive checking."
+    }
+  ]
+}

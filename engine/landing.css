@@ -72,6 +72,37 @@ h1 {
   font-size: 18px;
 }
 
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.filter-btn {
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.filter-btn:hover,
+.filter-btn:focus-visible {
+  border-color: var(--brass);
+  color: var(--ink);
+  outline: none;
+}
+
+.filter-btn.is-active {
+  border-color: var(--brass);
+  color: var(--bg);
+  background: var(--brass);
+}
+
 .theme-btn {
   width: 40px;
   height: 40px;
@@ -104,6 +135,34 @@ h1 {
 .deck-card:focus-visible {
   border-color: var(--brass);
   outline: none;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.card-top .kicker {
+  margin-bottom: 8px;
+}
+
+.type-badge {
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass);
+  background: transparent;
+}
+
+.type-badge.type-app {
+  color: var(--ink);
+  border-color: rgba(212, 160, 84, 0.45);
 }
 
 .deck-card h2 {
@@ -161,5 +220,14 @@ h1 {
 @media (max-width: 700px) {
   .deck-card {
     grid-template-columns: 1fr;
+  }
+
+  .card-top {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .deck-card h2 {
+    font-size: 24px;
   }
 }

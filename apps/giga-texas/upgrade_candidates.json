@@ -1,0 +1,27 @@
+{
+  "geocoded": {
+    "x-corp-hq": {
+      "lat": 30.154493,
+      "lon": -97.405254,
+      "matched": "865, Farm to Market Road 1209, Bastrop County, Texas, 78602, United States",
+      "osm": "way/733278986",
+      "precision": "house",
+      "query": "865 FM 1209, Bastrop, TX 78602"
+    }
+  },
+  "osm_name_hits": [
+    {
+      "cluster": "giga",
+      "osm": "way/1221574918",
+      "lat": 30.215605,
+      "lon": -97.618939,
+      "name": "Cortex supercomputer",
+      "tags": {
+        "building": "industrial",
+        "description": "water-cooled supercomputer cluster\nhttps://x.com/elonmusk/status/1792421243024806156",
+        "name": "Cortex supercomputer",
+        "telecom": "data_center"
+      }
+    }
+  ]
+}

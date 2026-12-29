@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Learning · Research decks</title>
-    <meta name="description" content="Interactive research presentations from Andre Marcelo-Tanner." />
+    <title>Learning · Research library</title>
+    <meta name="description" content="Presentations and interactive apps from Andre Marcelo-Tanner." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -14,14 +14,19 @@
   <body>
     <div class="wrap">
       <div class="top">
-        <p class="kicker" data-kicker>Research decks</p>
+        <p class="kicker" data-kicker>Research library</p>
         <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle theme">☀</button>
       </div>
       <h1 data-site-title>Learning</h1>
-      <p class="lede" data-site-desc>Interactive briefings. Each deck is a self-contained HTML presentation.</p>
+      <p class="lede" data-site-desc>Presentations and interactive apps from Andre Marcelo-Tanner.</p>
+      <div class="filters" data-filters role="group" aria-label="Filter by type">
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="presentation" aria-pressed="false">Presentations</button>
+        <button type="button" class="filter-btn" data-filter="app" aria-pressed="false">Interactive Apps</button>
+      </div>
       <div data-status></div>
-      <div class="decks" data-deck-list></div>
-      <p class="site-foot">Published at <a href="https://kzap.github.io/learning/">kzap.github.io/learning</a>. Add a deck by registering it in <code>decks.json</code>.</p>
+      <div class="decks" data-item-list></div>
+      <p class="site-foot">Published at <a href="https://kzap.github.io/learning/">kzap.github.io/learning</a>. Add an entry to <code>catalog.json</code> for each new presentation or app.</p>
     </div>
     <script src="engine/landing.js"></script>
   </body>
