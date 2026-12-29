@@ -1,0 +1,347 @@
+[
+  {
+    "title": "EXTERNAL_bcad_parcels",
+    "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/EXTERNAL_bcad_parcels/FeatureServer",
+    "owner": "CTM.Publisher"
+  },
+  {
+    "title": "ParcelARI",
+    "url": "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/arcgis/rest/services/ParcelARI/FeatureServer",
+    "owner": "Admin_BasCoGIS"
+  },
+  {
+    "title": "CTX - Project Features (20200408)",
+    "url": "https://services5.arcgis.com/1Q69X8bhNiDzwAVJ/arcgis/rest/services/Coastal_Texas_New_Upload/FeatureServer",
+    "owner": "usace_kds"
+  },
+  {
+    "title": "Elgin_Zoning",
+    "url": "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/arcgis/rest/services/Elgin_Zoning/FeatureServer",
+    "owner": "Admin_BasCoGIS"
+  },
+  {
+    "title": "City Limit and ETJ Map_WFL1",
+    "url": "https://services7.arcgis.com/qOeXJdBtGknaCJC4/arcgis/rest/services/City_Limit_and_ETJ_Map_WFL1/FeatureServer",
+    "owner": "GIS_Bastrop"
+  },
+  {
+    "title": "Operational",
+    "url": "https://services7.arcgis.com/qOeXJdBtGknaCJC4/arcgis/rest/services/Operational_WFL1/FeatureServer",
+    "owner": "GIS_Bastrop"
+  },
+  {
+    "title": "BastropCADWebService",
+    "url": "https://services.arcgis.com/aS4XD9PgZha28y8P/arcgis/rest/services/BastropCADWebService/FeatureServer",
+    "owner": "bis_bastropcad"
+  },
+  {
+    "title": "Parcels",
+    "url": "https://services7.arcgis.com/qOeXJdBtGknaCJC4/arcgis/rest/services/Parcels/FeatureServer",
+    "owner": "tmcneal_bastrop"
+  },
+  {
+    "title": "Election Boundary Review Web Layer",
+    "url": "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/arcgis/rest/services/Election_Boundary_Review_Web_Layer/FeatureServer",
+    "owner": "Admin_BasCoGIS"
+  },
+  {
+    "title": "Bastrop_County_Parks",
+    "url": "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/arcgis/rest/services/Bastrop_County_Parks/FeatureServer",
+    "owner": "Admin_BasCoGIS"
+  },
+  {
+    "title": "County_Parks_Boundaries",
+    "url": "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/arcgis/rest/services/County_Parks_Boundaries/FeatureServer",
+    "owner": "Admin_BasCoGIS"
+  },
+  {
+    "title": "ACC_OWNED_Parcels_2019",
+    "url": "https://services.arcgis.com/8vL8ZFWfQxhb4uIP/arcgis/rest/services/ACC_OWNED_Parcels/FeatureServer",
+    "owner": "OIEinfo@austincc.edu"
+  },
+  {
+    "title": "ETJ S Parcels",
+    "url": "https://services7.arcgis.com/qOeXJdBtGknaCJC4/arcgis/rest/services/ETJ_S_Parcel_/FeatureServer",
+    "owner": "tmcneal_bastrop"
+  },
+  {
+    "title": "Austin_Land_Search",
+    "url": "https://services9.arcgis.com/ieP1TpHDn2iHwrMP/arcgis/rest/services/Austin_Land_Search/FeatureServer",
+    "owner": "jzavalajz"
+  },
+  {
+    "title": "Infrastructure_Planning_Viewer_WFL1",
+    "url": "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/arcgis/rest/services/Infrastructure_Planning_Viewer_WFL1/FeatureServer",
+    "owner": "Julie_Sommerfeld"
+  },
+  {
+    "title": "Foothills CWPP Feature Layers",
+    "url": "https://services.arcgis.com/12ZpLdNBJek66bmF/arcgis/rest/services/Foothills_CWPP_Feature_Layers/FeatureServer",
+    "owner": "cstarbird_dudek"
+  },
+  {
+    "title": "EXTERNAL_tcad_parcel",
+    "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/EXTERNAL_tcad_parcel/FeatureServer",
+    "owner": "CTM.Publisher"
+  },
+  {
+    "title": "Parcels",
+    "url": "https://taxmaps.traviscountytx.gov/arcgis/rest/services/Parcels/FeatureServer",
+    "owner": "TommyMiller"
+  },
+  {
+    "title": "Parcels",
+    "url": "https://services1.arcgis.com/L0MLvN0Ay0iEjnCT/arcgis/rest/services/Parcels/FeatureServer",
+    "owner": "LeanderTX_GIS"
+  },
+  {
+    "title": "GBRA Parcels",
+    "url": "https://services7.arcgis.com/Q6vsXnxTnYcWB7qg/arcgis/rest/services/GBRA_Parcels/FeatureServer",
+    "owner": "mdowning_gbra"
+  },
+  {
+    "title": "BOUNDARIES_wildland_urban_interface_code",
+    "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/BOUNDARIES_wildland_urban_interface_code/FeatureServer",
+    "owner": "CTM.Publisher"
+  },
+  {
+    "title": "TCAD_Parcel",
+    "url": "https://services1.arcgis.com/PuB3FWUAxkScvfQy/arcgis/rest/services/TCAD_Parcel/FeatureServer",
+    "owner": "schulzj.awu"
+  },
+  {
+    "title": "PLANNINGCADASTRE_land_use_2010",
+    "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/PLANNINGCADASTRE_land_use_2010/FeatureServer",
+    "owner": "CTM.Publisher"
+  },
+  {
+    "title": "BMC_Enviro_Inventory_WFL1",
+    "url": "https://services6.arcgis.com/5mogk0Bd439Ifkim/arcgis/rest/services/BMC_Enviro_Inventory_WFL1/FeatureServer",
+    "owner": "lindseysos"
+  },
+  {
+    "title": "BCP Public Access View (Collaboration) ",
+    "url": "https://services1.arcgis.com/HGcSYZ5bvjRswoCb/arcgis/rest/services/BCP_Public_Access_(Collaboration)_view/FeatureServer",
+    "owner": "FAghyan"
+  },
+  {
+    "title": "2023 Fires_WFL1",
+    "url": "https://services.arcgis.com/9ecg2KpMLcsUv1Oh/arcgis/rest/services/2023_Fires_WFL1/FeatureServer",
+    "owner": "f59c141_sscmsu"
+  },
+  {
+    "title": "STATE HIGHWAY 130 PROJECT PLANNING FEATURE LAYER",
+    "url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/SH130/FeatureServer",
+    "owner": "GIS_AUS"
+  },
+  {
+    "title": "2021 Fires_WFL1",
+    "url": "https://services.arcgis.com/9ecg2KpMLcsUv1Oh/arcgis/rest/services/2021_Fires_WFL1/FeatureServer",
+    "owner": "f59c141_sscmsu"
+  },
+  {
+    "title": "TCAD Parcels",
+    "url": "https://gis.traviscountytx.gov/server1/rest/services/Boundaries_and_Jurisdictions/TCAD_public/MapServer/0",
+    "owner": "david.avetian_lago_vista"
+  },
+  {
+    "title": "Energov",
+    "url": "https://services8.arcgis.com/Ovzem8VyXkJhfTgz/arcgis/rest/services/Energov/FeatureServer",
+    "owner": "gabbydena"
+  },
+  {
+    "title": "Central_Expwy",
+    "url": "https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/Central_Expwy/FeatureServer",
+    "owner": "Thomas.Brown@hdrinc.com_HDR"
+  },
+  {
+    "title": "City of Lakeway FLUM Web Map_WFL1",
+    "url": "https://services8.arcgis.com/Ovzem8VyXkJhfTgz/arcgis/rest/services/City_of_Lakeway_FLUM_Web_Map_WFL1/FeatureServer",
+    "owner": "gabbydena"
+  },
+  {
+    "title": "TCAD_Parcels",
+    "url": "https://services8.arcgis.com/Ovzem8VyXkJhfTgz/arcgis/rest/services/TCAD_Parcels/FeatureServer",
+    "owner": "gabbydena"
+  },
+  {
+    "title": "Civic and Open Space",
+    "url": "https://services3.arcgis.com/sBPeNRqI2rE8sfwz/arcgis/rest/services/Civic_and_Open_Space/FeatureServer",
+    "owner": "etangadunrat"
+  },
+  {
+    "title": "VMU_Parcel_Details_view",
+    "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/VMU_Parcel_Details_view/FeatureServer",
+    "owner": "hpd_administrator"
+  },
+  {
+    "title": "Parcel Database",
+    "url": "https://services.arcgis.com/1dhyv1UVjXzt5W5a/arcgis/rest/services/Parcel_Database/FeatureServer",
+    "owner": "mle_LAN"
+  },
+  {
+    "title": "PLANNINGCADASTRE_impervious_cover_2021",
+    "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/PLANNINGCADASTRE_impervious_cover_2021/FeatureServer",
+    "owner": "CTM.Publisher"
+  },
+  {
+    "title": "Clery_2022_public_view",
+    "url": "https://services8.arcgis.com/QQEX0MNt4y7EMyKI/arcgis/rest/services/Clery_2022_public_view/FeatureServer",
+    "owner": "holly.wiese_ACC"
+  },
+  {
+    "title": "ILOA_CADParcels",
+    "url": "https://services3.arcgis.com/sw32mzNUX9AB9kuw/arcgis/rest/services/ILOA_CADParcels/FeatureServer",
+    "owner": "iloagis"
+  },
+  {
+    "title": "Bastrop County Parcel TRNIS ",
+    "url": "https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/Bastrop_County_Parcel_TRNIS_/FeatureServer",
+    "owner": "cannon@dhrp.us_CCIM"
+  },
+  {
+    "title": "Bastrop CAD Parcels TRNIS 2023",
+    "url": "https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/Bastrop_CAD_Parcels_TRNIS_2023/FeatureServer",
+    "owner": "ayountx_CCIM"
+  },
+  {
+    "title": "Pharr Published",
+    "url": "https://services.arcgis.com/Uj8MycSVzMEzm7ey/arcgis/rest/services/Pharr_Published/FeatureServer",
+    "owner": "jose.chavez_COP"
+  },
+  {
+    "title": "2025 Texas Parcels StratMap",
+    "url": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/2019_Texas_Parcels_StratMap/FeatureServer",
+    "owner": "TPWD_LawEnforcement"
+  },
+  {
+    "title": "2025 Land Parcels",
+    "url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/2025_Land_Parcels/FeatureServer",
+    "owner": "JLEDBETT_TXDOT"
+  },
+  {
+    "title": "CRPG PurpleAir Analysis Map 6_26_2025v2_WFL1",
+    "url": "https://services5.arcgis.com/8DjE4f6iFLArDhsU/arcgis/rest/services/CRPG_PurpleAir_Analysis_Map_6_26_2025v2_WFL1/FeatureServer",
+    "owner": "RZarate_CAPCOG"
+  },
+  {
+    "title": "Landparcels_SevenCounties_2022",
+    "url": "https://services1.arcgis.com/BSnEnFfEn54YLVeq/arcgis/rest/services/Landparcels_SevenCounties_2022/FeatureServer",
+    "owner": "cmgl_hri"
+  },
+  {
+    "title": "Landparcels_SevenCounties_2022_SFHAs",
+    "url": "https://services1.arcgis.com/BSnEnFfEn54YLVeq/arcgis/rest/services/stratmap19_21_landparcels_merge_SFHA_Intersect/FeatureServer",
+    "owner": "cmgl_hri"
+  },
+  {
+    "title": "CPRG Top 15 Tract Locations_WFL1",
+    "url": "https://services5.arcgis.com/8DjE4f6iFLArDhsU/arcgis/rest/services/CPRG_Top_15_Tract_Locations_WFL1/FeatureServer",
+    "owner": "RZarate_CAPCOG"
+  },
+  {
+    "title": "Landparcels_SevenCounties_2022_FEMA_NFHL_500YearFloodRisk",
+    "url": "https://services1.arcgis.com/BSnEnFfEn54YLVeq/arcgis/rest/services/Land_Parcels_in_FEMA_NFHL_500_Year_Flood_Risk/FeatureServer",
+    "owner": "cmgl_hri"
+  },
+  {
+    "title": "Frontier Waste_Targetted Bexar Parcels",
+    "url": "https://services1.arcgis.com/tLBerFoAXhl0kjAy/arcgis/rest/services/Frontier_Waste_Targetted_Bexar_Parcels/FeatureServer",
+    "owner": "StormwaterWKeller"
+  },
+  {
+    "title": "Texas Aqua_WFL1",
+    "url": "https://services3.arcgis.com/VYrEjSsDHxMxl6fT/arcgis/rest/services/Texas_Aqua_WFL1/FeatureServer",
+    "owner": "Klovell_mg2a"
+  },
+  {
+    "title": "Bexar Parcels_Locked",
+    "url": "https://services1.arcgis.com/tLBerFoAXhl0kjAy/arcgis/rest/services/Bexar_Parcels_Locked/FeatureServer",
+    "owner": "StormwaterWKeller"
+  },
+  {
+    "title": "I69_Connector_ICM_BKGD",
+    "url": "https://services1.arcgis.com/eQvj8DwdViKNjB0j/arcgis/rest/services/I69_Connector_ICM_BKGD/FeatureServer",
+    "owner": "icf.Texas.User"
+  },
+  {
+    "title": "CCWSDParcels2025",
+    "url": "https://services9.arcgis.com/AIKMFC1P7gpNycCX/arcgis/rest/services/CCWSDParcels2025/FeatureServer",
+    "owner": "kyler.allen_OEI_GIS"
+  },
+  {
+    "title": "stratmap24_landparcels_48453_lp",
+    "url": "https://services5.arcgis.com/upxekuOZXsC3kDUT/arcgis/rest/services/stratmap24_landparcels_48453_lp/FeatureServer",
+    "owner": "staff_swtcgcd"
+  },
+  {
+    "title": "36a_Constraints_Map_SD2",
+    "url": "https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/36a_Constraints_Map_SD2/FeatureServer",
+    "owner": "Account_Archive"
+  },
+  {
+    "title": "Oswego County Active Tax Parcels",
+    "url": "https://services3.arcgis.com/0dC3T96jvK0z64NH/arcgis/rest/services/parcelsActive_view/FeatureServer",
+    "owner": "corey.metz"
+  },
+  {
+    "title": "Castaldi_Final",
+    "url": "https://services1.arcgis.com/xnOV358bj0tLwxji/arcgis/rest/services/Castaldi_Final/FeatureServer",
+    "owner": "jsc41487"
+  },
+  {
+    "title": "Hutto_Parcels",
+    "url": "https://services.arcgis.com/YZhxlqU7ABWQBGTG/arcgis/rest/services/Hutto_Parcels/FeatureServer",
+    "owner": "sneuman2012"
+  },
+  {
+    "title": "Sunnyvale_Base_Map",
+    "url": "https://services5.arcgis.com/ecWT8iam2AWjfm3E/arcgis/rest/services/Sunnyvale_Base_Map/FeatureServer",
+    "owner": "LJahn_Sunn"
+  },
+  {
+    "title": "SSEP Interactive Map_WFL1",
+    "url": "https://services2.arcgis.com/wdQEqhSQSuYA89VW/arcgis/rest/services/SSEP_Interactive_Map_WFL1/FeatureServer",
+    "owner": "pearsonwf"
+  },
+  {
+    "title": "City_Use_Overview_Map_WFL1",
+    "url": "https://services8.arcgis.com/OgRe4OZB9AeIkKmc/arcgis/rest/services/City_Use_Overview_Map_WFL1/FeatureServer",
+    "owner": "SunsetValleyTX"
+  },
+  {
+    "title": "Abilene Taylor County_WFL1",
+    "url": "https://services6.arcgis.com/iBFmWI3dYPQqS1KF/arcgis/rest/services/Abilene_Taylor_County_WFL1/FeatureServer",
+    "owner": "AbileneGIS"
+  },
+  {
+    "title": "TX_County_Parcels",
+    "url": "https://services.arcgis.com/NX9oirWWrUw2AYDS/arcgis/rest/services/TX_County_Parcels/FeatureServer",
+    "owner": "genericUser01"
+  },
+  {
+    "title": "Parcel_Attachments",
+    "url": "https://services7.arcgis.com/SQVxkeGOcRYhZqOD/arcgis/rest/services/Parcel_Attachments/FeatureServer",
+    "owner": "CityOfTaylorGIS"
+  },
+  {
+    "title": "Parcels",
+    "url": "https://services5.arcgis.com/FkDUU6xkZJTbBa9X/arcgis/rest/services/Parcels/FeatureServer",
+    "owner": "Belton"
+  },
+  {
+    "title": "RUSKCOUNTY",
+    "url": "https://services1.arcgis.com/m0KwjhIqrCrtPsZV/arcgis/rest/services/RUSKCOUNTY/FeatureServer",
+    "owner": "michellecahal1"
+  },
+  {
+    "title": "Parcels for NHHIP",
+    "url": "https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/Parcels_for_NHHIP/FeatureServer",
+    "owner": "Aaron.Butterer@hdrinc.com_HDR"
+  },
+  {
+    "title": "AndrewsCADWebService",
+    "url": "https://services7.arcgis.com/ihDsRGnlJz5F4xyl/arcgis/rest/services/AndrewsCADWebService/FeatureServer",
+    "owner": "bis_andrewscad"
+  }
+]

@@ -128,7 +128,8 @@ The published site is [https://kzap.github.io/learning/](https://kzap.github.io/
 ## Current library
 
 - `decks/satellite-supply-chain-2026/` — Commercial Satellite Construction Supply Chain (2026–2036), prepared 28 December 2026. Figures and the 30 sources come from that verified briefing. It is research, not investment advice.
-- `apps/giga-texas/` — Giga Texas & the Bastrop cluster interactive learning map. Research current as of 2 September 2026. The Python scripts and JSON dumps in that folder rebuild OSM footprints and parcel overlays; the published map itself is static.
+- `apps/tesla-spacex-map/` — Tesla & SpaceX Interactive Map covering Giga Texas, the Bastrop cluster, Terafab at Gibbons Creek, Starbase Texas and Starbase Louisiana. Corridor research current as of 29 December 2026. Austin / Bastrop parcel scripts remain in `apps/giga-texas/`.
+- `apps/giga-texas/` — Redirects to `apps/tesla-spacex-map/` so older links keep working. The Python scripts and JSON dumps in that folder still rebuild the original OSM footprints and parcel overlays.
 
 ## License
 

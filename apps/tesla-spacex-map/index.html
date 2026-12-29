@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla &amp; SpaceX Interactive Map — Texas &amp; Louisiana Gulf Coast</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d1118'/><text x='16' y='22' text-anchor='middle' font-size='16' fill='%23d4a054'>L</text></svg>">
+</head>
+<body>
+
+<div id="app">
+
+  <aside id="sidebar">
+    <header>
+      <p class="back"><a href="../../">← Learning</a></p>
+      <h1>Tesla &amp; SpaceX Interactive Map</h1>
+      <p class="sub">Giga Texas, Terafab, Starbase TX and Starbase LA along the Gulf Coast corridor</p>
+    </header>
+
+    <div class="panel warn">
+      <strong>Read this first.</strong>
+      Four hubs sit hundreds of miles apart: Austin / Giga Texas, Terafab at
+      Gibbons Creek, Starbase at Boca Chica, and Starbase Louisiana at Pecan
+      Island. Dashed gold outlines are <b>approximate boundaries</b>, not surveys.
+    </div>
+
+    <nav class="jump" aria-label="Site switcher">
+      <button data-jump="overview">Overview</button>
+      <button data-jump="giga">Giga Texas</button>
+      <button data-jump="bastrop">Bastrop</button>
+      <button data-jump="terafab">Terafab</button>
+      <button data-jump="starbase_tx">Starbase, TX</button>
+      <button data-jump="starbase_la">Starbase, LA</button>
+    </nav>
+
+    <section>
+      <h2>Company</h2>
+      <label class="chk"><input type="checkbox" data-company value="tesla" checked> Tesla</label>
+      <label class="chk"><input type="checkbox" data-company value="spacex" checked> SpaceX</label>
+      <label class="chk"><input type="checkbox" data-company value="joint" checked> Joint Tesla / SpaceX</label>
+      <label class="chk"><input type="checkbox" data-company value="other" checked> Other / context</label>
+    </section>
+
+    <section>
+      <h2>Category</h2>
+      <label class="chk"><input type="checkbox" data-category value="manufacturing" checked> Manufacturing</label>
+      <label class="chk"><input type="checkbox" data-category value="launch" checked> Launch &amp; Test</label>
+      <label class="chk"><input type="checkbox" data-category value="semiconductor" checked> Semiconductor Fab</label>
+      <label class="chk"><input type="checkbox" data-category value="compute" checked> AI Compute &amp; Power</label>
+      <label class="chk"><input type="checkbox" data-category value="logistics" checked> Logistics &amp; Community</label>
+    </section>
+
+    <section>
+      <h2>Status</h2>
+      <div id="legend-status" class="legend"></div>
+    </section>
+
+    <section>
+      <h2>Position accuracy</h2>
+      <div class="legend">
+        <div class="row"><span class="swatch pos-exact"></span>
+          <span><b>Exact</b> — OSM footprint or published lat/long</span></div>
+        <div class="row"><span class="swatch pos-approx"></span>
+          <span><b>Approximate</b> — right site, estimated spot</span></div>
+        <div class="row"><span class="swatch pos-cluster"></span>
+          <span><b>Placeholder</b> — only the cluster is known</span></div>
+      </div>
+      <p class="fine">Hollow, dashed markers are placeholders. Dashed gold polygons
+        are approximate boundaries for the Grimes County reinvestment zone and the
+        Louisiana marshland footprint.</p>
+    </section>
+
+    <section>
+      <h2>Filter</h2>
+      <label class="chk"><input type="checkbox" id="f-context" checked>
+        Show context / non-Musk sites</label>
+      <label class="chk"><input type="checkbox" id="f-placeholder" checked>
+        Show placeholder-position sites</label>
+      <label class="chk"><input type="checkbox" id="f-thin" checked>
+        Show thin / unverified claims</label>
+    </section>
+
+    <section>
+      <h2>Sites <span id="count" class="count"></span></h2>
+      <div id="site-list"></div>
+    </section>
+
+    <section>
+      <h2>Also on the corridor</h2>
+      <p class="fine">Sites that used to sit off this map, plus places that still do:</p>
+      <div id="elsewhere" class="notelist"></div>
+    </section>
+
+    <section>
+      <h2>Checked and rejected</h2>
+      <p class="fine">Claims that did not survive sourcing — listed so they don't
+        get quietly re-added:</p>
+      <div id="debunked" class="notelist"></div>
+    </section>
+
+    <section>
+      <h2>Parcel data (live CAD)</h2>
+      <div id="parcel-findings"></div>
+    </section>
+
+    <section>
+      <h2>Ground truth / parcel data</h2>
+      <p class="fine">To replace the placeholder pins with real parcel boundaries:</p>
+      <div id="parcels" class="notelist"></div>
+    </section>
+
+    <footer>
+      <p class="fine">
+        Footprints for Giga Texas, Bastrop, the Terafab research fab, Starbase
+        buildings, Massey’s, the launch site and Gibbons Creek are pulled from
+        <b>OpenStreetMap</b> (ODbL) — not hand-drawn. Louisiana marsh and the
+        Grimes County reinvestment zone are labeled approximate.
+      </p>
+      <p class="fine">Austin / Bastrop research current as of 2026-09-02.
+        Corridor sites updated 2026-12-29. Figures marked
+        <span class="pill conflict">conflict</span> have sources that disagree;
+        <span class="pill thin">thin</span> means a single weak source.</p>
+    </footer>
+  </aside>
+
+  <main id="map"></main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+<script src="osm.js"></script>
+<script src="osm_corridor.js"></script>
+<script src="parcels.js"></script>
+<script src="data.js"></script>
+<script src="corridor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
