@@ -80,7 +80,11 @@
       filter: function (f) { return f.properties._tier === tier; },
       style: style,
       onEachFeature: function (f, l) {
-        l.bindPopup(parcelPopup(f.properties), { maxWidth: 350, minWidth: 320 });
+        l.bindPopup(parcelPopup(f.properties), {
+          maxWidth: 350,
+          minWidth: 320,
+          autoPanPadding: [24, 24],
+        });
         l.on('mouseover', function () { l.setStyle({ weight: 3, fillOpacity: 0.35 }); });
         l.on('mouseout', function () { l.setStyle(style); });
       },
@@ -189,7 +193,11 @@
     });
 
     var m = L.marker(site.latlng, { icon: icon, title: site.name, riseOnHover: true });
-    m.bindPopup(popupHtml(site), { maxWidth: 350, minWidth: 320 });
+    m.bindPopup(popupHtml(site), {
+      maxWidth: 350,
+      minWidth: 320,
+      autoPanPadding: [24, 24],
+    });
 
     // Highlight the site's own OSM footprint on hover, if it has one.
     var keys = site.osm ? [].concat(site.osm) : [];
@@ -309,7 +317,9 @@
 
         row.addEventListener('click', function () {
           map.flyTo(s.latlng, s.context ? 14 : 16, { duration: 0.7 });
-          markers[s.id].openPopup();
+          map.once('moveend', function () {
+            markers[s.id].openPopup();
+          });
         });
         listEl.appendChild(row);
       });
@@ -417,7 +427,7 @@
   L.control.layers(
     { 'Satellite': imagery, 'Street map': streets },
     overlays,
-    { position: 'topright', collapsed: false }
+    { position: 'topright', collapsed: window.matchMedia('(max-width: 860px)').matches }
   ).addTo(map);
 
   function esc(s) {

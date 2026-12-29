@@ -197,7 +197,15 @@ code {
   box-shadow: 0 8px 28px rgba(0,0,0,.6);
 }
 .leaflet-popup-tip { background: var(--panel); border: 1px solid var(--line); }
-.leaflet-popup-content { margin: 12px 14px; width: 320px !important; font-size: 12.5px; line-height: 1.55; }
+.leaflet-popup-pane { z-index: 1100; }
+.leaflet-popup-content {
+  margin: 12px 14px;
+  width: 320px !important;
+  max-height: min(58vh, 420px);
+  overflow-y: auto;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
 .leaflet-popup-close-button { color: var(--dim) !important; }
 
 .pop h3 { margin: 0 0 2px; font-size: 14px; }
@@ -231,4 +239,8 @@ code {
   #app { flex-direction: column; }
   #sidebar { width: 100%; min-width: 0; height: auto; max-height: 46%; }
   #map { height: 54%; }
+  .leaflet-popup-content {
+    width: min(320px, calc(100vw - 72px)) !important;
+    max-height: min(28vh, 180px);
+  }
 }
