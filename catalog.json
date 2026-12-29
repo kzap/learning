@@ -18,14 +18,14 @@
       "summary": "Where satellite output is actually constrained as launch capacity grows, who supplies the scarce parts, and what published forecasts say for 2031 and 2036."
     },
     {
-      "id": "giga-texas",
+      "id": "tesla-spacex-map",
       "type": "app",
-      "title": "Giga Texas Interactive Learning Map",
-      "subtitle": "Austin ↔ Bastrop",
-      "date": "2026-09-02",
-      "topic": "Tesla · SpaceX · Central Texas",
-      "href": "apps/giga-texas/",
-      "summary": "An interactive map of Giga Texas and the Bastrop cluster: sourced sites, OSM footprints, CAD parcels, and claims that did not survive checking."
+      "title": "Tesla & SpaceX Interactive Map",
+      "subtitle": "Texas & Louisiana Gulf Coast",
+      "date": "2026-12-29",
+      "topic": "Tesla · SpaceX · Terafab · Starbase",
+      "href": "apps/tesla-spacex-map/",
+      "summary": "An interactive map of Giga Texas, Terafab, Starbase Texas and Starbase Louisiana: sourced sites, OSM footprints, CAD parcels, company and category filters, and claims that did not survive checking."
     }
   ]
 }
