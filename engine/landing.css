@@ -1,0 +1,165 @@
+:root {
+  --bg: #0d1118;
+  --bg-elev: #151b26;
+  --ink: #efe8db;
+  --ink-soft: #c9c0b0;
+  --muted: #8f97a6;
+  --line: rgba(239, 232, 219, 0.12);
+  --brass: #d4a054;
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html[data-theme="light"] {
+  --bg: #f4efe6;
+  --bg-elev: #fffaf2;
+  --ink: #1c1914;
+  --ink-soft: #3d372e;
+  --muted: #6b6458;
+  --line: rgba(28, 25, 20, 0.12);
+  --brass: #9a6a22;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.wrap {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 36px 0 64px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  color: var(--brass);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 560;
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.05;
+  margin: 0 0 12px;
+}
+
+.lede {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--ink-soft);
+  font-size: 18px;
+}
+
+.theme-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.decks {
+  display: grid;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.deck-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-elev);
+  text-decoration: none;
+  color: inherit;
+}
+
+.deck-card:hover,
+.deck-card:focus-visible {
+  border-color: var(--brass);
+  outline: none;
+}
+
+.deck-card h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  margin: 0 0 6px;
+  font-weight: 560;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.summary {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.open {
+  align-self: center;
+  color: var(--brass);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.site-foot {
+  margin-top: 40px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.site-foot a {
+  color: var(--brass);
+  text-decoration: none;
+}
+
+.site-foot a:hover,
+.site-foot a:focus-visible {
+  text-decoration: underline;
+}
+
+.empty,
+.error {
+  padding: 20px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 700px) {
+  .deck-card {
+    grid-template-columns: 1fr;
+  }
+}

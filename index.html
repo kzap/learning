@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learning · Research decks</title>
+    <meta name="description" content="Interactive research presentations from Andre Marcelo-Tanner." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="engine/landing.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d1118'/><text x='16' y='22' text-anchor='middle' font-size='16' fill='%23d4a054'>L</text></svg>" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <p class="kicker" data-kicker>Research decks</p>
+        <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle theme">☀</button>
+      </div>
+      <h1 data-site-title>Learning</h1>
+      <p class="lede" data-site-desc>Interactive briefings. Each deck is a self-contained HTML presentation.</p>
+      <div data-status></div>
+      <div class="decks" data-deck-list></div>
+      <p class="site-foot">Published at <a href="https://kzap.github.io/learning/">kzap.github.io/learning</a>. Add a deck by registering it in <code>decks.json</code>.</p>
+    </div>
+    <script src="engine/landing.js"></script>
+  </body>
+</html>
