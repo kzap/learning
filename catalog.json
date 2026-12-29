@@ -20,12 +20,12 @@
     {
       "id": "tesla-spacex-map",
       "type": "app",
-      "title": "Tesla & SpaceX Interactive Map",
-      "subtitle": "Texas & Louisiana Gulf Coast",
+      "title": "US Aerospace, Defense & Hard-Tech Manufacturing Map",
+      "subtitle": "Tesla, SpaceX, Anduril, Rocket Lab, Saronic & Wallops",
       "date": "2026-12-29",
-      "topic": "Tesla · SpaceX · Terafab · Starbase",
+      "topic": "Tesla · SpaceX · Anduril · Rocket Lab · Saronic · NASA",
       "href": "apps/tesla-spacex-map/",
-      "summary": "An interactive map of Giga Texas, Terafab, Starbase Texas and Starbase Louisiana: sourced sites, OSM footprints, CAD parcels, company and category filters, and claims that did not survive checking."
+      "summary": "An interactive US map of Tesla and SpaceX factories and launch sites, plus Saronic shipyards, Anduril plants, Rocket Lab facilities and Wallops / MARS. Keeps Giga Texas, Terafab, Starbase Texas and Starbase Louisiana, with company and category filters and a Global view for overseas sites."
     }
   ]
 }
