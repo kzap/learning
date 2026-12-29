@@ -1,8 +1,8 @@
 # learning
 
-Interactive research decks for [kzap.github.io/learning](https://kzap.github.io/learning/).
+Presentations and interactive apps for [kzap.github.io/learning](https://kzap.github.io/learning/).
 
-This repository is a small static presentation framework. The landing page lists every deck from `decks.json`. Each deck is a folder of HTML that uses the shared engine in `engine/`.
+This repository is a small static learning library. The landing page lists every item from `catalog.json`. Presentations live under `decks/` and use the shared engine in `engine/`. Interactive apps live under `apps/` and are self-contained HTML/CSS/JS.
 
 ## View locally
 
@@ -12,7 +12,7 @@ From the repository root:
 python3 -m http.server 8080
 ```
 
-Then open [http://localhost:8080/](http://localhost:8080/). GitHub Pages serves the same files under `/learning/`, so keep links relative (`engine/...`, `decks/...`, `../../engine/...`) and never assume the site lives at `/`.
+Then open [http://localhost:8080/](http://localhost:8080/). GitHub Pages serves the same files under `/learning/`, so keep links relative (`engine/...`, `decks/...`, `apps/...`, `../../engine/...`, `../../`) and never assume the site lives at `/`.
 
 To preview the GitHub Pages subpath:
 
@@ -24,7 +24,18 @@ python3 -m http.server 8080 --directory /tmp/pages-preview
 
 Open [http://localhost:8080/learning/](http://localhost:8080/learning/).
 
-## Add a new deck
+## Catalog
+
+`catalog.json` is the library index. Each item needs an `id`, `type`, `title`, `href`, and `summary`.
+
+| `type` | Folder | Landing label |
+| --- | --- | --- |
+| `presentation` | `decks/<id>/` | Presentation |
+| `app` | `apps/<id>/` | Interactive App |
+
+The landing page reads `catalog.json` at runtime, so a new registry entry is enough for an item to appear. Filter controls on the index show All, Presentations, or Interactive Apps.
+
+## Add a new presentation
 
 1. Copy `decks/satellite-supply-chain-2026/` to `decks/<your-deck-id>/`.
 2. Edit `index.html` slides. Keep the shared engine tags:
@@ -38,11 +49,12 @@ Open [http://localhost:8080/learning/](http://localhost:8080/learning/).
    <script src="../../engine/presentation.js"></script>
    ```
 
-3. Register the deck in `decks.json`:
+3. Register the presentation in `catalog.json`:
 
    ```json
    {
      "id": "your-deck-id",
+     "type": "presentation",
      "title": "Deck title",
      "subtitle": "Optional subtitle",
      "date": "2026-12-28",
@@ -55,7 +67,26 @@ Open [http://localhost:8080/learning/](http://localhost:8080/learning/).
 
 4. Commit and push to `main`. GitHub Pages republishes automatically.
 
-The landing page reads `decks.json` at runtime, so a new registry entry is enough for the deck to appear.
+## Add a new interactive app
+
+1. Create `apps/<your-app-id>/` with at least an `index.html`. Keep every asset path relative to that folder (`style.css`, `app.js`, `data.json`, images).
+2. If the app should send people back to the library, link to `../../`.
+3. Register the app in `catalog.json`:
+
+   ```json
+   {
+     "id": "your-app-id",
+     "type": "app",
+     "title": "App title",
+     "subtitle": "Optional subtitle",
+     "date": "2026-12-28",
+     "topic": "Topic label",
+     "href": "apps/your-app-id/",
+     "summary": "One or two sentences for the landing page."
+   }
+   ```
+
+4. Commit and push to `main`. Static apps need no extra Pages configuration. If a future app needs a build step (Vite, npm, and so on), add that build to `.github/workflows/pages.yml` and upload the built files together with the rest of the site.
 
 ## Authoring slides
 
@@ -94,9 +125,10 @@ The published site is [https://kzap.github.io/learning/](https://kzap.github.io/
 
 `.nojekyll` keeps GitHub from rewriting the static files.
 
-## First deck
+## Current library
 
-`decks/satellite-supply-chain-2026/` is the Commercial Satellite Construction Supply Chain Report (2026–2036), prepared 28 December 2026. Figures and the 30 sources come from that verified briefing. It is research, not investment advice.
+- `decks/satellite-supply-chain-2026/` — Commercial Satellite Construction Supply Chain (2026–2036), prepared 28 December 2026. Figures and the 30 sources come from that verified briefing. It is research, not investment advice.
+- `apps/giga-texas/` — Giga Texas & the Bastrop cluster interactive learning map. Research current as of 2 September 2026. The Python scripts and JSON dumps in that folder rebuild OSM footprints and parcel overlays; the published map itself is static.
 
 ## License
 
