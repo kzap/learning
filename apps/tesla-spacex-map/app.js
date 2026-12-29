@@ -1,7 +1,6 @@
 /* ------------------------------------------------------------------------
    Leaflet app: US aerospace, defense and hard-tech manufacturing map.
-   Data in data.js, corridor.js, expansion.js, osm.js, osm_corridor.js,
-   parcels.js.
+   Data in data.js, corridor.js, expansion.js, specs.js, osm*.js, parcels.js.
    ------------------------------------------------------------------------ */
 
 (function () {
@@ -11,6 +10,10 @@
   var STATUS = window.STATUS;
   var COMPANIES = window.COMPANIES;
   var CATEGORIES = window.CATEGORIES;
+  var COMPANY_COLORS = window.COMPANY_COLORS || {};
+  var HEADLINE = window.HEADLINE_SITES || {};
+  var SITE_OSM = window.SITE_OSM || {};
+  var SITE_SPECS = window.SITE_SPECS || {};
 
   (window.CORRIDOR_SITES || []).forEach(function (s) {
     window.SITES.push(s);
@@ -22,6 +25,21 @@
     var meta = (window.SITE_META || {})[s.id] || {};
     if (!s.company) s.company = meta.company || 'other';
     if (!s.category) s.category = meta.category || 'logistics';
+    if (!s.osm && SITE_OSM[s.id]) s.osm = SITE_OSM[s.id];
+    if (s.sub == null) {
+      var dense = s.cluster === 'giga' || s.cluster === 'bastrop' ||
+        s.cluster === 'starbase_tx' || s.cluster === 'starbase_la' ||
+        s.cluster === 'terafab';
+      s.sub = !!(dense && !HEADLINE[s.id] && !s.context);
+    }
+    var specs = SITE_SPECS[s.id] || {};
+    s.specs = {
+      address: specs.address || s.size || '',
+      size: specs.size || s.size || '',
+      investment: specs.investment || '',
+      workforce: specs.workforce || '',
+      products: specs.products || '',
+    };
   });
   var SITES = window.SITES;
 
@@ -148,15 +166,63 @@
     onEachFeature: bindFootprintPopup,
   }).addTo(map);
 
+  var expansionLayer = L.geoJSON(window.OSM_EXPANSION || { type: 'FeatureCollection', features: [] }, {
+    style: footprintStyle,
+    onEachFeature: bindFootprintPopup,
+  }).addTo(map);
+
   var byKey = {};
+  var bySite = {};
   function indexFootprints(layerGroup) {
     layerGroup.eachLayer(function (l) {
-      var k = l.feature && l.feature.properties && l.feature.properties.key;
-      if (k) byKey[k] = l;
+      var p = l.feature && l.feature.properties;
+      if (!p) return;
+      if (p.key) byKey[p.key] = l;
+      if (p.site) {
+        if (!bySite[p.site]) bySite[p.site] = [];
+        bySite[p.site].push(l);
+      }
     });
   }
   indexFootprints(footprintLayer);
   indexFootprints(corridorLayer);
+  indexFootprints(expansionLayer);
+
+  function layersForSite(site) {
+    var keys = site.osm ? [].concat(site.osm) : [];
+    var found = [];
+    keys.forEach(function (k) {
+      if (byKey[k]) found.push(byKey[k]);
+    });
+    var alias = SITE_OSM[site.id] || site.id;
+    (bySite[alias] || []).forEach(function (l) {
+      if (found.indexOf(l) === -1) found.push(l);
+    });
+    (bySite[site.id] || []).forEach(function (l) {
+      if (found.indexOf(l) === -1) found.push(l);
+    });
+    return found;
+  }
+
+  function highlightSite(site, on) {
+    layersForSite(site).forEach(function (l) {
+      if (on) l.setStyle({ weight: 4, opacity: 1, fillOpacity: 0.3, color: '#ffd479' });
+      else resetFootprint(l);
+    });
+  }
+
+  function resetFootprint(l) {
+    var k = l.feature && l.feature.properties && l.feature.properties.key;
+    var inCorridor = (window.OSM_CORRIDOR.features || []).some(function (f) {
+      return f.properties.key === k;
+    });
+    var inExpansion = (window.OSM_EXPANSION && window.OSM_EXPANSION.features || []).some(function (f) {
+      return f.properties.key === k || f.properties.osm_id === (l.feature.properties.osm_id);
+    });
+    if (inCorridor) corridorLayer.resetStyle(l);
+    else if (inExpansion) expansionLayer.resetStyle(l);
+    else footprintLayer.resetStyle(l);
+  }
 
   var approxLayer = L.geoJSON(window.APPROX_BOUNDARIES, {
     style: {
@@ -224,6 +290,9 @@
 
   var markerLayer = L.layerGroup().addTo(map);
   var markers = {};
+  var activeSiteId = null;
+  var activeHub = null;
+  var visibleOrder = [];
 
   function radiusFor(site) {
     if (site.context) return 6;
@@ -233,13 +302,14 @@
   function buildMarker(site) {
     var color = STATUS[site.status].color;
     var r = radiusFor(site);
+    var ring = COMPANY_COLORS[site.company] || '#ffffff';
     var cls = 'mk ' + site.pos;
 
     var icon = L.divIcon({
       className: '',
       html:
-        '<div class="' + cls + '" style="width:' + r * 2 + 'px;height:' + r * 2 +
-        'px;background:' + color + ';"></div>',
+        '<div class="' + cls + '" data-id="' + esc(site.id) + '" style="width:' + r * 2 + 'px;height:' + r * 2 +
+        'px;background:' + color + ';--ring:' + ring + ';"></div>',
       iconSize: [r * 2, r * 2],
       iconAnchor: [r, r],
     });
@@ -253,21 +323,12 @@
       autoPanPaddingBottomRight: [28, 56],
     });
 
-    var keys = site.osm ? [].concat(site.osm) : [];
-    m.on('mouseover', function () {
-      keys.forEach(function (k) {
-        if (byKey[k]) byKey[k].setStyle({ weight: 4, opacity: 1, fillOpacity: 0.3, color: '#ffd479' });
-      });
-    });
-    m.on('mouseout', function () {
-      keys.forEach(function (k) {
-        if (!byKey[k]) return;
-        var inCorridor = (window.OSM_CORRIDOR.features || []).some(function (f) {
-          return f.properties.key === k;
-        });
-        if (inCorridor) corridorLayer.resetStyle(byKey[k]);
-        else footprintLayer.resetStyle(byKey[k]);
-      });
+    m.on('mouseover', function () { highlightSite(site, true); });
+    m.on('mouseout', function () { highlightSite(site, false); });
+    m.on('click', function () { openDossier(site.id, false); });
+    m.on('popupopen', function () {
+      var btn = document.querySelector('.leaflet-popup .more');
+      if (btn) btn.addEventListener('click', function () { openDossier(site.id, false); });
     });
 
     if (!site.context) {
@@ -275,7 +336,7 @@
         permanent: true,
         direction: 'right',
         offset: [r + 3, 0],
-        className: 'lbl',
+        className: 'lbl ' + (site.sub ? 'sub' : 'primary'),
         opacity: 1,
       });
     }
@@ -308,18 +369,7 @@
 
     if (s.size) h += '<div class="sz">' + esc(s.size) + '</div>';
     if (s.detail) h += '<div class="body">' + s.detail + '</div>';
-    if (s.caveat) h += '<div class="cav"><b>Caveat.</b> ' + s.caveat + '</div>';
-
-    if (s.sources && s.sources.length) {
-      h += '<div class="src">';
-      s.sources.forEach(function (x) {
-        h += '<div><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' +
-             esc(x[0]) + ' &rarr;</a></div>';
-      });
-      h += '</div>';
-    } else {
-      h += '<div class="src"><div class="nosrc">No source located for this entry.</div></div>';
-    }
+    h += '<button type="button" class="more">Open full site dossier &rarr;</button>';
     h += '</div>';
     return h;
   }
@@ -343,6 +393,17 @@
 
   var listEl = document.getElementById('site-list');
   var countEl = document.getElementById('count');
+  var searchEl = document.getElementById('site-search');
+  var hubSummaryEl = document.getElementById('hub-summary');
+
+  function searchBlob(s) {
+    return [
+      s.name, s.entity, s.size, s.company, s.category, s.cluster,
+      (CLUSTERS[s.cluster] && CLUSTERS[s.cluster].name) || '',
+      (COMPANIES[s.company] && COMPANIES[s.company].label) || '',
+      s.specs && s.specs.products, s.specs && s.specs.address,
+    ].join(' ').toLowerCase();
+  }
 
   function siteVisible(s) {
     var showCtx = document.getElementById('f-context').checked;
@@ -351,70 +412,230 @@
     var showIntl = document.getElementById('f-intl').checked;
     var companies = selectedValues('data-company');
     var categories = selectedValues('data-category');
+    var q = (searchEl && searchEl.value || '').trim().toLowerCase();
     if (s.context && !showCtx) return false;
     if (s.pos === 'cluster' && !showPh) return false;
     if ((s.conf === 'thin' || s.conf === 'unverified') && !showThin) return false;
     if (s.intl && !showIntl) return false;
     if (companies.indexOf(s.company) === -1) return false;
     if (categories.indexOf(s.category) === -1) return false;
+    if (q && searchBlob(s).indexOf(q) === -1) return false;
     return true;
+  }
+
+  function companyOrder() {
+    return ['tesla', 'spacex', 'joint', 'anduril', 'rocketlab', 'saronic', 'nasa', 'other'];
+  }
+
+  function renderHubSummary(visible) {
+    if (!activeHub) {
+      hubSummaryEl.hidden = true;
+      hubSummaryEl.innerHTML = '';
+      return;
+    }
+    var hubSites = visible.filter(function (s) { return siteInHub(s, activeHub); });
+    var companies = {};
+    hubSites.forEach(function (s) {
+      companies[s.company] = (COMPANIES[s.company] && COMPANIES[s.company].label) || s.company;
+    });
+    var title = hubTitle(activeHub);
+    var html = '<h3>' + esc(title) + '</h3>';
+    html += '<div class="meta">' + hubSites.length + ' sites in this view';
+    var coNames = Object.keys(companies).map(function (k) { return companies[k]; });
+    if (coNames.length) html += ' · ' + esc(coNames.join(', '));
+    html += '</div><div class="links">';
+    hubSites.slice(0, 12).forEach(function (s) {
+      html += '<button type="button" data-site="' + esc(s.id) + '">' + esc(s.name) + '</button>';
+    });
+    html += '</div>';
+    hubSummaryEl.hidden = false;
+    hubSummaryEl.innerHTML = html;
+    hubSummaryEl.querySelectorAll('button[data-site]').forEach(function (b) {
+      b.addEventListener('click', function () { openDossier(b.getAttribute('data-site'), true); });
+    });
+  }
+
+  function hubTitle(key) {
+    var labels = {
+      overview: 'US Overview', global: 'Global', texas: 'Texas / Gulf Coast',
+      wallops: 'Wallops VA', florida: 'Florida Space Coast', california: 'California',
+      ohio: 'Ohio / Arsenal-1', west_east: 'PNW / Nevada / NY', giga: 'Giga Texas',
+      bastrop: 'Bastrop', terafab: 'Terafab', starbase_tx: 'Starbase TX / Port Alpha',
+      starbase_la: 'Starbase LA', franklin: 'Saronic Franklin', mars: 'Wallops / MARS',
+      ksc: 'KSC / Cape Canaveral', arsenal: 'Arsenal-1', fremont: 'Fremont',
+      hawthorne: 'Hawthorne / Long Beach', mcgregor: 'McGregor', nevada: 'Giga Nevada',
+      bay_socal: 'Fremont / Hawthorne / Long Beach',
+    };
+    return labels[key] || (CLUSTERS[key] && CLUSTERS[key].name) || key;
+  }
+
+  function siteInHub(s, hub) {
+    var mapHub = {
+      giga: ['giga'],
+      bastrop: ['bastrop'],
+      terafab: ['terafab'],
+      starbase_tx: ['starbase_tx'],
+      port_alpha: ['starbase_tx'],
+      starbase_la: ['starbase_la'],
+      franklin: ['franklin'],
+      wallops: ['wallops'],
+      mars: ['wallops'],
+      florida: ['florida'],
+      ksc: ['florida'],
+      arsenal: ['arsenal'],
+      ohio: ['arsenal'],
+      fremont: ['fremont'],
+      hawthorne: ['socal'],
+      nevada: ['nevada'],
+      mcgregor: ['mcgregor'],
+      texas: ['giga', 'bastrop', 'terafab', 'starbase_tx', 'starbase_la', 'franklin', 'brookshire', 'crystal_sun', 'lithium', 'mcgregor', 'saronic_hq'],
+      california: ['fremont', 'lathrop', 'socal', 'vandenberg'],
+      west_east: ['redmond', 'nevada', 'buffalo', 'lathrop'],
+      bay_socal: ['fremont', 'socal'],
+    };
+    var clusters = mapHub[hub];
+    if (!clusters) return true;
+    return clusters.indexOf(s.cluster) !== -1;
   }
 
   function render() {
     markerLayer.clearLayers();
     listEl.innerHTML = '';
-    var n = 0;
+    visibleOrder = [];
+    var visible = SITES.filter(siteVisible);
+    var n = visible.length;
 
-    Object.keys(CLUSTERS).forEach(function (ck) {
-      var group = SITES.filter(function (s) { return s.cluster === ck; })
-        .filter(siteVisible);
-      if (!group.length) return;
+    visible.forEach(function (s) {
+      if (!markers[s.id]) markers[s.id] = buildMarker(s);
+      markerLayer.addLayer(markers[s.id]);
+    });
 
-      var head = document.createElement('h2');
-      head.textContent = CLUSTERS[ck].name;
-      head.style.marginTop = '14px';
-      listEl.appendChild(head);
+    renderHubSummary(visible);
 
-      group.forEach(function (s) {
-        n++;
-        if (!markers[s.id]) markers[s.id] = buildMarker(s);
-        markerLayer.addLayer(markers[s.id]);
+    var grouped = {};
+    visible.forEach(function (s) {
+      var key = s.company || 'other';
+      if (!grouped[key]) grouped[key] = [];
+      grouped[key].push(s);
+    });
 
-        var st = STATUS[s.status];
-        var row = document.createElement('div');
-        row.className = 'site' + (s.context ? ' ctx' : '');
-        row.style.borderLeftColor = st.color;
+    var hubFirst = [];
+    if (activeHub) {
+      hubFirst = visible.filter(function (s) { return siteInHub(s, activeHub); });
+    }
 
-        var pills = '';
-        if (s.conf === 'conflict') pills += ' <span class="pill conflict">conflict</span>';
-        if (s.conf === 'thin') pills += ' <span class="pill thin">thin</span>';
-        if (s.conf === 'unverified') pills += ' <span class="pill unverified">unverified</span>';
-        if (s.pos === 'cluster') pills += ' <span class="pill ph">placeholder</span>';
-        if (s.boundary === 'approx') pills += ' <span class="pill approx">approx. boundary</span>';
+    function addRow(s) {
+      visibleOrder.push(s.id);
+      var st = STATUS[s.status];
+      var row = document.createElement('div');
+      row.className = 'site' + (s.context ? ' ctx' : '') + (s.id === activeSiteId ? ' is-active' : '');
+      row.setAttribute('data-site', s.id);
+      row.style.borderLeftColor = st.color;
+      var ring = COMPANY_COLORS[s.company] || '#8a8f98';
 
-        row.innerHTML =
-          '<div class="nm">' + esc(s.name) + pills + '</div>' +
-          '<div class="meta">' + st.label +
-          (s.size ? ' &middot; ' + esc(s.size) : '') + '</div>';
+      var pills = '';
+      if (s.conf === 'conflict') pills += ' <span class="pill conflict">conflict</span>';
+      if (s.conf === 'thin') pills += ' <span class="pill thin">thin</span>';
+      if (s.conf === 'unverified') pills += ' <span class="pill unverified">unverified</span>';
+      if (s.pos === 'cluster') pills += ' <span class="pill ph">placeholder</span>';
+      if (s.boundary === 'approx') pills += ' <span class="pill approx">approx. boundary</span>';
+      if (s.sub) pills += ' <span class="pill cat">sub-site</span>';
 
-        row.addEventListener('click', function () {
-          map.flyTo(s.latlng, s.context ? 14 : 16, { duration: 0.7 });
-          map.once('moveend', function () {
-            markers[s.id].openPopup();
-          });
-        });
-        listEl.appendChild(row);
+      row.innerHTML =
+        '<div class="nm"><span class="co" style="background:' + ring + '"></span>' +
+        esc(s.name) + pills + '</div>' +
+        '<div class="meta">' + st.label +
+        (s.size ? ' &middot; ' + esc(s.size) : '') + '</div>';
+
+      row.addEventListener('click', function () {
+        openDossier(s.id, true);
       });
+      listEl.appendChild(row);
+    }
+
+    if (hubFirst.length) {
+      var hh = document.createElement('div');
+      hh.className = 'group-head';
+      hh.innerHTML = '<span>In this view</span><span class="n">' + hubFirst.length + '</span>';
+      listEl.appendChild(hh);
+      hubFirst.forEach(addRow);
+    }
+
+    companyOrder().forEach(function (ck) {
+      var group = grouped[ck];
+      if (!group || !group.length) return;
+      var head = document.createElement('div');
+      head.className = 'group-head';
+      var label = (COMPANIES[ck] && COMPANIES[ck].label) || ck;
+      head.innerHTML = '<span>' + esc(label) + '</span><span class="n">' + group.length + '</span>';
+      listEl.appendChild(head);
+      group.forEach(addRow);
     });
 
     countEl.textContent = '(' + n + ')';
+    syncMarkerActive();
+  }
+
+  function syncMarkerActive() {
+    Object.keys(markers).forEach(function (id) {
+      var el = markers[id].getElement && markers[id].getElement();
+      if (!el) return;
+      var dot = el.querySelector('.mk');
+      if (dot) dot.classList.toggle('is-active', id === activeSiteId);
+    });
   }
 
   ['f-context', 'f-placeholder', 'f-thin', 'f-intl'].forEach(function (id) {
     document.getElementById(id).addEventListener('change', render);
   });
   document.querySelectorAll('input[data-company], input[data-category]').forEach(function (el) {
-    el.addEventListener('change', render);
+    el.addEventListener('change', function () {
+      syncPillsFromChecks();
+      render();
+    });
+  });
+  if (searchEl) searchEl.addEventListener('input', render);
+
+  function setCompanyChecks(only) {
+    document.querySelectorAll('input[data-company]').forEach(function (el) {
+      el.checked = !only || el.value === only;
+    });
+  }
+
+  function syncPillsFromChecks() {
+    var checked = selectedValues('data-company');
+    var all = document.querySelectorAll('input[data-company]').length;
+    var pill = checked.length === all ? 'all' : (checked.length === 1 ? checked[0] : '');
+    document.querySelectorAll('#company-pills .pill-btn').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-pill') === pill);
+    });
+  }
+
+  document.querySelectorAll('#company-pills .pill-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var pill = b.getAttribute('data-pill');
+      setCompanyChecks(pill === 'all' ? null : pill);
+      document.querySelectorAll('#company-pills .pill-btn').forEach(function (x) {
+        x.classList.toggle('is-active', x === b);
+      });
+      render();
+    });
+  });
+
+  document.querySelectorAll('.tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var id = tab.getAttribute('data-tab');
+      document.querySelectorAll('.tab').forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.tab-panel').forEach(function (p) {
+        var on = p.id === 'tab-' + id;
+        p.classList.toggle('is-active', on);
+        p.hidden = !on;
+      });
+    });
   });
 
   fillNotes('elsewhere', window.ELSEWHERE);
@@ -455,6 +676,122 @@
       el.appendChild(d);
     });
   }
+
+  var dossierEl = document.getElementById('dossier');
+  var dossierBody = document.getElementById('dossier-body');
+
+  function siteById(id) {
+    for (var i = 0; i < SITES.length; i++) if (SITES[i].id === id) return SITES[i];
+    return null;
+  }
+
+  function specCell(label, value) {
+    return '<div class="cell"><span class="k">' + esc(label) + '</span><span class="v">' +
+      (value ? esc(value) : 'Not published in cited sources') + '</span></div>';
+  }
+
+  function openDossier(id, fly) {
+    var s = siteById(id);
+    if (!s) return;
+    activeSiteId = id;
+    var st = STATUS[s.status];
+    var specs = s.specs || {};
+    var h = '<h2>' + esc(s.name) + '</h2>';
+    h += '<div class="ent">' + esc(s.entity) + '</div>';
+    h += '<div class="tags">';
+    h += '<span class="stat" style="background:' + st.color + '">' + st.label + '</span>';
+    if (s.company && COMPANIES[s.company]) h += '<span class="pill co">' + esc(COMPANIES[s.company].label) + '</span>';
+    if (s.category && CATEGORIES[s.category]) h += '<span class="pill cat">' + esc(CATEGORIES[s.category].label) + '</span>';
+    if (s.conf === 'conflict') h += '<span class="pill conflict">sources conflict</span>';
+    if (s.conf === 'thin') h += '<span class="pill thin">thin sourcing</span>';
+    if (s.pos === 'approx' || s.boundary === 'approx') h += '<span class="pill approx">approximate</span>';
+    h += '</div>';
+    h += '<div class="specs">';
+    h += specCell('Location / address', specs.address);
+    h += specCell('Size / acreage / sq ft', specs.size);
+    h += specCell('Investment / capex', specs.investment);
+    h += specCell('Workforce / jobs', specs.workforce);
+    h += specCell('Products / programs', specs.products);
+    h += specCell('Position', s.pos === 'exact' ? 'Exact' : (s.pos === 'approx' ? 'Approximate' : 'Placeholder'));
+    h += '</div>';
+    h += '<div class="actions">';
+    h += '<button type="button" id="zoom-footprint">Zoom to footprint</button>';
+    h += '</div>';
+    if (s.detail) h += '<div class="body">' + s.detail + '</div>';
+    h += '<div class="cav"><b>Sourcing.</b> Confidence: ' + esc(s.conf || 'unspecified') +
+      '. Position: ' + esc(s.pos || 'unspecified') + '.';
+    if (s.caveat) h += ' ' + s.caveat;
+    h += '</div>';
+    if (s.sources && s.sources.length) {
+      h += '<div class="src">';
+      s.sources.forEach(function (x) {
+        h += '<div><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' +
+             esc(x[0]) + ' &rarr;</a></div>';
+      });
+      h += '</div>';
+    } else {
+      h += '<div class="src"><div class="nosrc">No source located for this entry.</div></div>';
+    }
+    dossierBody.innerHTML = h;
+    dossierEl.hidden = false;
+    document.getElementById('zoom-footprint').addEventListener('click', function () {
+      zoomToFootprint(s);
+    });
+    if (fly) {
+      map.flyTo(s.latlng, s.sub || s.context ? 16 : 15, { duration: 0.7 });
+    }
+    render();
+    setTimeout(function () { map.invalidateSize(); }, 80);
+  }
+
+  function closeDossier() {
+    activeSiteId = null;
+    dossierEl.hidden = true;
+    dossierBody.innerHTML = '';
+    render();
+    setTimeout(function () { map.invalidateSize(); }, 80);
+  }
+
+  function zoomToFootprint(s) {
+    var layers = layersForSite(s);
+    if (layers.length) {
+      var bounds = layers[0].getBounds ? layers[0].getBounds() : null;
+      layers.forEach(function (l) {
+        if (l.getBounds) {
+          if (!bounds) bounds = l.getBounds();
+          else bounds.extend(l.getBounds());
+        }
+      });
+      if (bounds && bounds.isValid()) {
+        map.flyToBounds(bounds.pad(0.25), { duration: 0.7 });
+        return;
+      }
+    }
+    map.flyTo(s.latlng, 17, { duration: 0.7 });
+  }
+
+  function stepSite(dir) {
+    if (!visibleOrder.length) return;
+    var pool = visibleOrder;
+    if (activeSiteId) {
+      var current = siteById(activeSiteId);
+      if (current) {
+        var same = visibleOrder.filter(function (id) {
+          var s = siteById(id);
+          return s && s.cluster === current.cluster;
+        });
+        if (same.length) pool = same;
+      }
+    }
+    var idx = pool.indexOf(activeSiteId);
+    if (idx === -1) idx = 0;
+    else idx = (idx + dir + pool.length) % pool.length;
+    openDossier(pool[idx], true);
+  }
+
+  document.getElementById('dossier-close').addEventListener('click', closeDossier);
+  document.getElementById('dossier-prev').addEventListener('click', function () { stepSite(-1); });
+  document.getElementById('dossier-next').addEventListener('click', function () { stepSite(1); });
 
   var overviewBounds = L.latLngBounds(window.US_BOUNDS || [[24.4, -124.8], [49.4, -66.8]]);
   var globalBounds = L.latLngBounds(window.GLOBAL_BOUNDS || [[-40.0, -125.0], [55.0, 178.0]]);
@@ -510,7 +847,20 @@
 
   function goto(target, setHash) {
     var active = applyView(target, true);
+    activeHub = (active === 'overview' || active === 'global') ? null : active;
+    activeSiteId = null;
+    dossierEl.hidden = true;
+    dossierBody.innerHTML = '';
+    if (activeHub) {
+      setCompanyChecks(null);
+      document.querySelectorAll('#company-pills .pill-btn').forEach(function (b) {
+        b.classList.toggle('is-active', b.getAttribute('data-pill') === 'all');
+      });
+    }
     setActiveJump(active);
+    document.querySelector('.tab[data-tab="sites"]').click();
+    render();
+    setTimeout(function () { map.invalidateSize(); }, 80);
     if (setHash) history.replaceState(null, '', '#' + active);
   }
 
@@ -524,20 +874,17 @@
     goto((location.hash || '').replace('#', '') || 'overview', false);
   });
 
-  var LABEL_MIN_ZOOM = 14;
-  var DENSE_LABEL_ZOOM = 16;
-  var HUB_MAX_ZOOM = 7;
+  var PRIMARY_LABEL_MIN = 9;
+  var SUB_LABEL_MIN = 14;
+  var HUB_MAX_ZOOM = 8;
   var DIST_MIN_ZOOM = 11;
-  function inStarbaseTx() {
-    var c = map.getCenter();
-    return c.lat > 25.93 && c.lat < 26.02 && c.lng > -97.40 && c.lng < -97.14;
-  }
   function syncLabels() {
     var c = map.getContainer();
     var z = map.getZoom();
-    var hideLabels = z < LABEL_MIN_ZOOM || (inStarbaseTx() && z < DENSE_LABEL_ZOOM);
-    if (hideLabels) c.classList.add('hide-labels');
-    else c.classList.remove('hide-labels');
+    if (z < PRIMARY_LABEL_MIN) c.classList.add('hide-primary-labels');
+    else c.classList.remove('hide-primary-labels');
+    if (z < SUB_LABEL_MIN) c.classList.add('hide-sub-labels');
+    else c.classList.remove('hide-sub-labels');
     if (z > HUB_MAX_ZOOM) c.classList.add('hide-hubs');
     else c.classList.remove('hide-hubs');
     if (z < DIST_MIN_ZOOM) c.classList.add('hide-dist');
@@ -558,6 +905,7 @@
     'Place labels': labels,
     'OSM footprints': footprintLayer,
     'Corridor OSM footprints': corridorLayer,
+    'Expansion OSM footprints': expansionLayer,
     'Approximate boundaries': approxLayer,
     'Austin\u2013Bastrop link': link,
   };
@@ -581,7 +929,7 @@
     if (!toggle) return;
     var collapsed = document.body.classList.contains('sidebar-collapsed');
     toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-    toggle.textContent = collapsed ? 'Show filters' : 'Hide filters';
+    toggle.textContent = collapsed ? 'Show directory' : 'Hide directory';
   }
   if (toggle) {
     if (window.matchMedia('(max-width: 860px)').matches) {
@@ -601,6 +949,7 @@
   if (initial === 'both') {
     map.fitBounds(bothBounds);
     setActiveJump('giga');
+    activeHub = 'giga';
   } else if (initial === 'global') {
     setIntlVisible(true);
     map.fitBounds(globalBounds);
@@ -608,9 +957,11 @@
   } else if (VIEWS[initial] || CLUSTERS[initial]) {
     applyView(initial, false);
     setActiveJump(initial);
+    activeHub = initial;
   } else {
     map.fitBounds(overviewBounds);
     setActiveJump('overview');
   }
+  render();
   syncLabels();
 })();

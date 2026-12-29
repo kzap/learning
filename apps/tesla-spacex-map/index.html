@@ -18,146 +18,185 @@
     <header>
       <p class="back"><a href="../../">← Learning</a></p>
       <h1>US Aerospace, Defense &amp; Hard-Tech Map</h1>
-      <p class="sub">Tesla, SpaceX, Anduril, Rocket Lab, Saronic and Wallops / MARS</p>
-      <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-expanded="true">Hide filters</button>
+      <p class="sub">Sites, specs and OSM footprints — Tesla, SpaceX, Anduril, Rocket Lab, Saronic, Wallops</p>
+      <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-expanded="true">Hide directory</button>
     </header>
 
-    <div class="panel warn">
-      <strong>Read this first.</strong>
-      The default view is the contiguous United States. Use <b>Global</b> for
-      Berlin, Shanghai, New Zealand, Sydney and Toronto. Dashed gold outlines
-      are <b>approximate boundaries</b>, not surveys. Existing Giga Texas,
-      Terafab, Starbase TX and Starbase LA sites remain on the map.
-    </div>
-
     <div id="sidebar-body">
-    <nav class="jump" aria-label="Site switcher">
-      <p class="jump-label">Views</p>
-      <button data-jump="overview">US Overview</button>
-      <button data-jump="global">Global</button>
-      <p class="jump-label">Regions</p>
-      <button data-jump="texas">Texas / Gulf Coast</button>
-      <button data-jump="wallops">Wallops VA</button>
-      <button data-jump="florida">Florida Space Coast</button>
-      <button data-jump="california">California</button>
-      <button data-jump="ohio">Ohio (Arsenal-1)</button>
-      <button data-jump="west_east">PNW / Nevada / NY</button>
-      <p class="jump-label">Complexes</p>
-      <button data-jump="giga">Giga Texas</button>
-      <button data-jump="bastrop">Bastrop</button>
-      <button data-jump="terafab">Terafab</button>
-      <button data-jump="starbase_tx">Starbase TX / Port Alpha</button>
-      <button data-jump="starbase_la">Starbase LA</button>
-      <button data-jump="franklin">Saronic Franklin</button>
-      <button data-jump="mars">Wallops / MARS</button>
-      <button data-jump="ksc">KSC / Cape Canaveral</button>
-      <button data-jump="arsenal">Arsenal-1</button>
-      <button data-jump="bay_socal">Fremont / Hawthorne / Long Beach</button>
-    </nav>
+      <label class="search-wrap">
+        <span class="sr-only">Search sites</span>
+        <input id="site-search" type="search" placeholder="Search sites, companies, programs…" autocomplete="off">
+      </label>
 
-    <section>
-      <h2>Company</h2>
-      <label class="chk"><input type="checkbox" data-company value="tesla" checked> Tesla</label>
-      <label class="chk"><input type="checkbox" data-company value="spacex" checked> SpaceX</label>
-      <label class="chk"><input type="checkbox" data-company value="joint" checked> Joint Tesla / SpaceX</label>
-      <label class="chk"><input type="checkbox" data-company value="anduril" checked> Anduril</label>
-      <label class="chk"><input type="checkbox" data-company value="rocketlab" checked> Rocket Lab</label>
-      <label class="chk"><input type="checkbox" data-company value="saronic" checked> Saronic</label>
-      <label class="chk"><input type="checkbox" data-company value="nasa" checked> NASA / MARS (Wallops)</label>
-      <label class="chk"><input type="checkbox" data-company value="other" checked> Other / context</label>
-    </section>
-
-    <section>
-      <h2>Category</h2>
-      <label class="chk"><input type="checkbox" data-category value="manufacturing" checked> Manufacturing / Factories</label>
-      <label class="chk"><input type="checkbox" data-category value="shipyard" checked> Shipyards</label>
-      <label class="chk"><input type="checkbox" data-category value="launch" checked> Launch &amp; Test</label>
-      <label class="chk"><input type="checkbox" data-category value="semiconductor" checked> Semiconductor Fab</label>
-      <label class="chk"><input type="checkbox" data-category value="compute" checked> AI Compute &amp; Power</label>
-      <label class="chk"><input type="checkbox" data-category value="energy" checked> Energy / Refining / Solar</label>
-      <label class="chk"><input type="checkbox" data-category value="hq" checked> HQ &amp; R&amp;D</label>
-      <label class="chk"><input type="checkbox" data-category value="logistics" checked> Logistics &amp; Community</label>
-    </section>
-
-    <section>
-      <h2>Status</h2>
-      <div id="legend-status" class="legend"></div>
-    </section>
-
-    <section>
-      <h2>Position accuracy</h2>
-      <div class="legend">
-        <div class="row"><span class="swatch pos-exact"></span>
-          <span><b>Exact</b> — OSM footprint or published lat/long</span></div>
-        <div class="row"><span class="swatch pos-approx"></span>
-          <span><b>Approximate</b> — right site, estimated spot</span></div>
-        <div class="row"><span class="swatch pos-cluster"></span>
-          <span><b>Placeholder</b> — only the cluster is known</span></div>
+      <div id="company-pills" class="pills" role="toolbar" aria-label="Company quick filters">
+        <button type="button" class="pill-btn is-active" data-pill="all">All</button>
+        <button type="button" class="pill-btn" data-pill="tesla">Tesla</button>
+        <button type="button" class="pill-btn" data-pill="spacex">SpaceX</button>
+        <button type="button" class="pill-btn" data-pill="joint">Joint</button>
+        <button type="button" class="pill-btn" data-pill="anduril">Anduril</button>
+        <button type="button" class="pill-btn" data-pill="rocketlab">Rocket Lab</button>
+        <button type="button" class="pill-btn" data-pill="saronic">Saronic</button>
+        <button type="button" class="pill-btn" data-pill="nasa">NASA/MARS</button>
       </div>
-      <p class="fine">Hollow, dashed markers are placeholders. Dashed gold polygons
-        are <b>approximate boundaries</b> for unsurveyed sites such as the Grimes
-        County reinvestment zone, Starbase Louisiana marsh, Port Alpha,
-        Arsenal-1 and Project Crystal Sun.</p>
-    </section>
 
-    <section>
-      <h2>Filter</h2>
-      <label class="chk"><input type="checkbox" id="f-context" checked>
-        Show context / non-Musk sites</label>
-      <label class="chk"><input type="checkbox" id="f-placeholder" checked>
-        Show placeholder-position sites</label>
-      <label class="chk"><input type="checkbox" id="f-thin" checked>
-        Show thin / unverified claims</label>
-      <label class="chk"><input type="checkbox" id="f-intl">
-        Show international sites</label>
-    </section>
+      <div class="tabs" role="tablist" aria-label="Sidebar sections">
+        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="sites">Sites</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="hubs">Hubs &amp; Filters</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="notes">Notes / CAD</button>
+      </div>
 
-    <section>
-      <h2>Sites <span id="count" class="count"></span></h2>
-      <div id="site-list"></div>
-    </section>
+      <div id="tab-sites" class="tab-panel is-active" role="tabpanel">
+        <div id="hub-summary" class="hub-summary" hidden></div>
+        <div class="sites-head">
+          <h2>Sites <span id="count" class="count"></span></h2>
+        </div>
+        <div id="site-list"></div>
+      </div>
 
-    <section>
-      <h2>Also on the corridor</h2>
-      <p class="fine">Sites that sit off the default US Overview, plus places that still do:</p>
-      <div id="elsewhere" class="notelist"></div>
-    </section>
+      <div id="tab-hubs" class="tab-panel" role="tabpanel" hidden>
+        <nav class="jump" aria-label="Site switcher">
+          <p class="jump-label">Views</p>
+          <button data-jump="overview">US Overview</button>
+          <button data-jump="global">Global</button>
+          <p class="jump-label">Regions</p>
+          <button data-jump="texas">Texas / Gulf Coast</button>
+          <button data-jump="wallops">Wallops VA</button>
+          <button data-jump="florida">Florida Space Coast</button>
+          <button data-jump="california">California</button>
+          <button data-jump="ohio">Ohio (Arsenal-1)</button>
+          <button data-jump="west_east">PNW / Nevada / NY</button>
+          <p class="jump-label">Complexes</p>
+          <button data-jump="giga">Giga Texas</button>
+          <button data-jump="bastrop">Bastrop</button>
+          <button data-jump="terafab">Terafab</button>
+          <button data-jump="starbase_tx">Starbase TX / Port Alpha</button>
+          <button data-jump="starbase_la">Starbase LA</button>
+          <button data-jump="franklin">Saronic Franklin</button>
+          <button data-jump="mars">Wallops / MARS</button>
+          <button data-jump="ksc">KSC / Cape Canaveral</button>
+          <button data-jump="arsenal">Arsenal-1</button>
+          <button data-jump="fremont">Fremont</button>
+          <button data-jump="hawthorne">Hawthorne / Long Beach</button>
+          <button data-jump="mcgregor">McGregor</button>
+          <button data-jump="nevada">Giga Nevada</button>
+        </nav>
 
-    <section>
-      <h2>Checked and rejected</h2>
-      <p class="fine">Claims that did not survive sourcing — listed so they don't
-        get quietly re-added:</p>
-      <div id="debunked" class="notelist"></div>
-    </section>
+        <section>
+          <h2>Company</h2>
+          <label class="chk"><input type="checkbox" data-company value="tesla" checked> Tesla</label>
+          <label class="chk"><input type="checkbox" data-company value="spacex" checked> SpaceX</label>
+          <label class="chk"><input type="checkbox" data-company value="joint" checked> Joint Tesla / SpaceX</label>
+          <label class="chk"><input type="checkbox" data-company value="anduril" checked> Anduril</label>
+          <label class="chk"><input type="checkbox" data-company value="rocketlab" checked> Rocket Lab</label>
+          <label class="chk"><input type="checkbox" data-company value="saronic" checked> Saronic</label>
+          <label class="chk"><input type="checkbox" data-company value="nasa" checked> NASA / MARS (Wallops)</label>
+          <label class="chk"><input type="checkbox" data-company value="other" checked> Other / context</label>
+        </section>
 
-    <section>
-      <h2>Parcel data (live CAD)</h2>
-      <div id="parcel-findings"></div>
-    </section>
+        <section>
+          <h2>Category</h2>
+          <label class="chk"><input type="checkbox" data-category value="manufacturing" checked> Manufacturing / Factories</label>
+          <label class="chk"><input type="checkbox" data-category value="shipyard" checked> Shipyards</label>
+          <label class="chk"><input type="checkbox" data-category value="launch" checked> Launch &amp; Test</label>
+          <label class="chk"><input type="checkbox" data-category value="semiconductor" checked> Semiconductor Fab</label>
+          <label class="chk"><input type="checkbox" data-category value="compute" checked> AI Compute &amp; Power</label>
+          <label class="chk"><input type="checkbox" data-category value="energy" checked> Energy / Refining / Solar</label>
+          <label class="chk"><input type="checkbox" data-category value="hq" checked> HQ &amp; R&amp;D</label>
+          <label class="chk"><input type="checkbox" data-category value="logistics" checked> Logistics &amp; Community</label>
+        </section>
 
-    <section>
-      <h2>Ground truth / parcel data</h2>
-      <p class="fine">To replace the placeholder pins with real parcel boundaries:</p>
-      <div id="parcels" class="notelist"></div>
-    </section>
+        <section>
+          <h2>Status</h2>
+          <div id="legend-status" class="legend"></div>
+        </section>
 
-    <footer>
-      <p class="fine">
-        Footprints for Giga Texas, Bastrop, the Terafab research fab, Starbase
-        buildings, Massey’s, the launch site and Gibbons Creek are pulled from
-        <b>OpenStreetMap</b> (ODbL) — not hand-drawn. Louisiana marsh, the
-        Grimes County reinvestment zone, Port Alpha, Arsenal-1 and Crystal Sun
-        are labeled approximate.
-      </p>
-      <p class="fine">Austin / Bastrop research current as of 2026-09-02.
-        Corridor and nationwide sites updated 2026-12-29. Figures marked
-        <span class="pill conflict">conflict</span> have sources that disagree;
-        <span class="pill thin">thin</span> means a single weak source.</p>
-    </footer>
+        <section>
+          <h2>Position accuracy</h2>
+          <div class="legend">
+            <div class="row"><span class="swatch pos-exact"></span>
+              <span><b>Exact</b> — OSM footprint or published lat/long</span></div>
+            <div class="row"><span class="swatch pos-approx"></span>
+              <span><b>Approximate</b> — right site, estimated spot</span></div>
+            <div class="row"><span class="swatch pos-cluster"></span>
+              <span><b>Placeholder</b> — only the cluster is known</span></div>
+          </div>
+          <p class="fine">Hollow, dashed markers are placeholders. Dashed gold polygons
+            are <b>approximate boundaries</b> for unsurveyed sites such as the Grimes
+            County reinvestment zone, Starbase Louisiana marsh, Port Alpha,
+            Arsenal-1 and Project Crystal Sun.</p>
+        </section>
+
+        <section>
+          <h2>Filter</h2>
+          <label class="chk"><input type="checkbox" id="f-context" checked>
+            Show context / non-Musk sites</label>
+          <label class="chk"><input type="checkbox" id="f-placeholder" checked>
+            Show placeholder-position sites</label>
+          <label class="chk"><input type="checkbox" id="f-thin" checked>
+            Show thin / unverified claims</label>
+          <label class="chk"><input type="checkbox" id="f-intl">
+            Show international sites</label>
+        </section>
+      </div>
+
+      <div id="tab-notes" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel warn">
+          <strong>Read this first.</strong>
+          The default view is the contiguous United States. Use <b>Global</b> for
+          Berlin, Shanghai, New Zealand, Sydney and Toronto. Dashed gold outlines
+          are <b>approximate boundaries</b>, not surveys.
+        </div>
+
+        <section>
+          <h2>Also on the corridor</h2>
+          <p class="fine">Sites that sit off the default US Overview, plus places that still do:</p>
+          <div id="elsewhere" class="notelist"></div>
+        </section>
+
+        <section>
+          <h2>Checked and rejected</h2>
+          <p class="fine">Claims that did not survive sourcing — listed so they don't
+            get quietly re-added:</p>
+          <div id="debunked" class="notelist"></div>
+        </section>
+
+        <section>
+          <h2>Parcel data (live CAD)</h2>
+          <div id="parcel-findings"></div>
+        </section>
+
+        <section>
+          <h2>Ground truth / parcel data</h2>
+          <p class="fine">To replace the placeholder pins with real parcel boundaries:</p>
+          <div id="parcels" class="notelist"></div>
+        </section>
+
+        <footer>
+          <p class="fine">
+            Footprints for Giga Texas, Bastrop, Starbase, and the nationwide
+            expansion campuses are pulled from <b>OpenStreetMap</b> (ODbL) — not
+            hand-drawn. Louisiana marsh, the Grimes County reinvestment zone,
+            Port Alpha, Arsenal-1 and Crystal Sun are labeled approximate.
+          </p>
+          <p class="fine">Austin / Bastrop research current as of 2026-09-02.
+            Corridor and nationwide sites updated 2026-12-29. Figures marked
+            <span class="pill conflict">conflict</span> have sources that disagree;
+            <span class="pill thin">thin</span> means a single weak source.</p>
+        </footer>
+      </div>
     </div>
   </aside>
 
   <main id="map"></main>
+
+  <aside id="dossier" class="dossier" hidden aria-live="polite">
+    <div class="dossier-bar">
+      <button type="button" id="dossier-prev" class="ghost">Prev</button>
+      <button type="button" id="dossier-next" class="ghost">Next</button>
+      <button type="button" id="dossier-close" class="ghost" aria-label="Close details">Close</button>
+    </div>
+    <div id="dossier-body"></div>
+  </aside>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -165,10 +204,12 @@
         crossorigin=""></script>
 <script src="osm.js"></script>
 <script src="osm_corridor.js"></script>
+<script src="osm_expansion.js"></script>
 <script src="parcels.js"></script>
 <script src="data.js"></script>
 <script src="corridor.js"></script>
 <script src="expansion.js"></script>
+<script src="specs.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
