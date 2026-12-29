@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------------
-   Leaflet app: Tesla & SpaceX corridor map — Austin, Grimes County,
-   Starbase TX, Starbase LA. Data in data.js, corridor.js, osm.js,
-   osm_corridor.js, parcels.js.
+   Leaflet app: US aerospace, defense and hard-tech manufacturing map.
+   Data in data.js, corridor.js, expansion.js, osm.js, osm_corridor.js,
+   parcels.js.
    ------------------------------------------------------------------------ */
 
 (function () {
@@ -13,6 +13,9 @@
   var CATEGORIES = window.CATEGORIES;
 
   (window.CORRIDOR_SITES || []).forEach(function (s) {
+    window.SITES.push(s);
+  });
+  (window.EXPANSION_SITES || []).forEach(function (s) {
     window.SITES.push(s);
   });
   window.SITES.forEach(function (s) {
@@ -38,8 +41,8 @@
   );
 
   var map = L.map('map', {
-    center: [28.6, -95.0],
-    zoom: 7,
+    center: [39.5, -98.3],
+    zoom: 4,
     layers: [imagery, labels],
     zoomControl: true,
   });
@@ -296,7 +299,9 @@
     if (s.conf === 'thin') h += '<span class="pill thin">thin sourcing</span>';
     if (s.conf === 'unverified') h += '<span class="pill unverified">unverified</span>';
     if (s.pos === 'cluster') h += '<span class="pill ph">placeholder position</span>';
-    if (s.boundary === 'approx' || s.pos === 'approx') {
+    if (s.boundary === 'approx') {
+      h += '<span class="pill approx">approximate boundary</span>';
+    } else if (s.pos === 'approx') {
       h += '<span class="pill approx">approximate</span>';
     }
     h += '</div>';
@@ -343,11 +348,13 @@
     var showCtx = document.getElementById('f-context').checked;
     var showPh = document.getElementById('f-placeholder').checked;
     var showThin = document.getElementById('f-thin').checked;
+    var showIntl = document.getElementById('f-intl').checked;
     var companies = selectedValues('data-company');
     var categories = selectedValues('data-category');
     if (s.context && !showCtx) return false;
     if (s.pos === 'cluster' && !showPh) return false;
     if ((s.conf === 'thin' || s.conf === 'unverified') && !showThin) return false;
+    if (s.intl && !showIntl) return false;
     if (companies.indexOf(s.company) === -1) return false;
     if (categories.indexOf(s.category) === -1) return false;
     return true;
@@ -403,7 +410,7 @@
     countEl.textContent = '(' + n + ')';
   }
 
-  ['f-context', 'f-placeholder', 'f-thin'].forEach(function (id) {
+  ['f-context', 'f-placeholder', 'f-thin', 'f-intl'].forEach(function (id) {
     document.getElementById(id).addEventListener('change', render);
   });
   document.querySelectorAll('input[data-company], input[data-category]').forEach(function (el) {
@@ -449,10 +456,10 @@
     });
   }
 
-  var overviewBounds = L.latLngBounds(
-    (window.HUBS || []).map(function (h) { return h.latlng; })
-  ).pad(0.18);
+  var overviewBounds = L.latLngBounds(window.US_BOUNDS || [[24.4, -124.8], [49.4, -66.8]]);
+  var globalBounds = L.latLngBounds(window.GLOBAL_BOUNDS || [[-40.0, -125.0], [55.0, 178.0]]);
   var bothBounds = L.latLngBounds([A, B]).pad(0.35);
+  var VIEWS = window.VIEWS || {};
 
   function setActiveJump(target) {
     document.querySelectorAll('[data-jump]').forEach(function (b) {
@@ -460,17 +467,51 @@
     });
   }
 
-  function goto(target, setHash) {
-    if (target === 'both') {
-      map.flyToBounds(bothBounds, { duration: 0.8 });
-    } else if (target === 'overview' || !CLUSTERS[target]) {
-      map.flyToBounds(overviewBounds, { duration: 0.9 });
-      target = 'overview';
-    } else {
-      map.flyTo(CLUSTERS[target].center, CLUSTERS[target].zoom, { duration: 0.8 });
+  function setIntlVisible(on) {
+    var box = document.getElementById('f-intl');
+    if (box && box.checked !== on) {
+      box.checked = on;
+      render();
     }
-    setActiveJump(target === 'both' ? 'giga' : target);
-    if (setHash) history.replaceState(null, '', '#' + target);
+  }
+
+  function applyView(target, animate) {
+    var view = VIEWS[target];
+    var fly = animate ? { duration: 0.85 } : { animate: false };
+    if (target === 'both') {
+      map.flyToBounds(bothBounds, fly);
+      return 'giga';
+    }
+    if (target === 'global') {
+      setIntlVisible(true);
+      map.flyToBounds(globalBounds, fly);
+      return 'global';
+    }
+    if (!view || target === 'overview') {
+      setIntlVisible(false);
+      map.flyToBounds(overviewBounds, fly);
+      return 'overview';
+    }
+    if (view.type === 'bounds') {
+      map.flyToBounds(L.latLngBounds(view.bounds).pad(0.08), fly);
+      return target;
+    }
+    if (view.type === 'cluster' && CLUSTERS[view.cluster]) {
+      map.flyTo(CLUSTERS[view.cluster].center, CLUSTERS[view.cluster].zoom, fly);
+      return target;
+    }
+    if (CLUSTERS[target]) {
+      map.flyTo(CLUSTERS[target].center, CLUSTERS[target].zoom, fly);
+      return target;
+    }
+    map.flyToBounds(overviewBounds, fly);
+    return 'overview';
+  }
+
+  function goto(target, setHash) {
+    var active = applyView(target, true);
+    setActiveJump(active);
+    if (setHash) history.replaceState(null, '', '#' + active);
   }
 
   document.querySelectorAll('[data-jump]').forEach(function (b) {
@@ -483,9 +524,9 @@
     goto((location.hash || '').replace('#', '') || 'overview', false);
   });
 
-  var LABEL_MIN_ZOOM = 12;
+  var LABEL_MIN_ZOOM = 14;
   var DENSE_LABEL_ZOOM = 16;
-  var HUB_MAX_ZOOM = 9;
+  var HUB_MAX_ZOOM = 7;
   var DIST_MIN_ZOOM = 11;
   function inStarbaseTx() {
     var c = map.getCenter();
@@ -535,14 +576,37 @@
     });
   }
 
+  var toggle = document.getElementById('sidebar-toggle');
+  function syncToggle() {
+    if (!toggle) return;
+    var collapsed = document.body.classList.contains('sidebar-collapsed');
+    toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    toggle.textContent = collapsed ? 'Show filters' : 'Hide filters';
+  }
+  if (toggle) {
+    if (window.matchMedia('(max-width: 860px)').matches) {
+      document.body.classList.add('sidebar-collapsed');
+    }
+    syncToggle();
+    toggle.addEventListener('click', function () {
+      document.body.classList.toggle('sidebar-collapsed');
+      syncToggle();
+      setTimeout(function () { map.invalidateSize(); }, 220);
+    });
+  }
+
   render();
 
   var initial = (location.hash || '').replace('#', '');
   if (initial === 'both') {
     map.fitBounds(bothBounds);
     setActiveJump('giga');
-  } else if (CLUSTERS[initial]) {
-    map.setView(CLUSTERS[initial].center, CLUSTERS[initial].zoom);
+  } else if (initial === 'global') {
+    setIntlVisible(true);
+    map.fitBounds(globalBounds);
+    setActiveJump('global');
+  } else if (VIEWS[initial] || CLUSTERS[initial]) {
+    applyView(initial, false);
     setActiveJump(initial);
   } else {
     map.fitBounds(overviewBounds);

@@ -556,12 +556,13 @@ window.SITES = [
 // Rendered as a sidebar note so the map isn't misread.
 // ---------------------------------------------------------------------------
 window.ELSEWHERE = [
-  ['Tesla lithium refinery', 'Robstown, Nueces County (~200 mi from Austin)'],
-  ['xAI Colossus 1/2/3', 'Memphis TN + Southaven MS — there is NO Colossus on this corridor map'],
+  ['Tesla lithium refinery', 'Now mapped at Robstown, Nueces County — use Texas / Gulf Coast'],
+  ['xAI Colossus 1/2/3', 'Memphis TN + Southaven MS — there is NO Colossus on this map'],
   ['Tesla Diner', 'Hollywood CA; a Starbase diner has been discussed, not Austin'],
-  ['Starfactory / launch pads', 'Now mapped under Starbase, Texas — use the site switcher'],
-  ['Terafab production fab', 'Now mapped at Gibbons Creek, Grimes County'],
-  ['Starbase, Louisiana', 'Now mapped at Pecan Island, Vermilion Parish'],
+  ['International factories and pads', 'Berlin, Shanghai, Prüm, Auckland, Māhia, Sydney and Toronto appear in Global view'],
+  ['Starfactory / launch pads', 'Mapped under Starbase, Texas — use the site switcher'],
+  ['Terafab production fab', 'Mapped at Gibbons Creek, Grimes County'],
+  ['Starbase, Louisiana', 'Mapped at Pecan Island, Vermilion Parish'],
 ];
 
 // Claims that did NOT survive checking. Shown so they don't get re-added.
