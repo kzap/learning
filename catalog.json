@@ -20,12 +20,12 @@
     {
       "id": "tesla-spacex-map",
       "type": "app",
-      "title": "US Aerospace, Defense & Hard-Tech Manufacturing Map",
-      "subtitle": "Tesla, SpaceX, Anduril, Rocket Lab, Saronic & Wallops",
+      "title": "US & Canada Space, Data Center & Hard-Tech Map",
+      "subtitle": "Space launch, satellites, data centers, defense, EV/energy & shipyards",
       "date": "2026-12-29",
-      "topic": "Tesla · SpaceX · Anduril · Rocket Lab · Saronic · NASA",
+      "topic": "Space · Data centers · Tesla · Defense · Maritime",
       "href": "apps/tesla-spacex-map/",
-      "summary": "An interactive US map of Tesla, SpaceX, Saronic, Anduril, Rocket Lab and Wallops / MARS sites. Opens on a searchable Sites directory with a detail dossier for each facility, OSM building footprints, and a Global view for overseas sites."
+      "summary": "An interactive US and Canada map of space launch and satellite companies, data-center campuses (existing, under construction and planned), and the original Tesla, SpaceX, Anduril, Rocket Lab, Saronic and Wallops sites. Industry, status and country filters, site dossiers, and OSM footprints."
     }
   ]
 }

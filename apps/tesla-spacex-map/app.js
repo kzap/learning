@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------------
-   Leaflet app: US aerospace, defense and hard-tech manufacturing map.
-   Data in data.js, corridor.js, expansion.js, specs.js, osm*.js, parcels.js.
+   Leaflet app: unified US & Canada space, data-center and hard-tech map.
+   Data in data.js, corridor.js, expansion.js, specs.js, data/*.js, osm*.js.
    ------------------------------------------------------------------------ */
 
 (function () {
@@ -14,6 +14,10 @@
   var HEADLINE = window.HEADLINE_SITES || {};
   var SITE_OSM = window.SITE_OSM || {};
   var SITE_SPECS = window.SITE_SPECS || {};
+  var INDUSTRIES = window.INDUSTRIES || {};
+  var PHASES = window.PHASES || {};
+  var INDUSTRY_BY_COMPANY = window.INDUSTRY_BY_COMPANY || {};
+  var PHASE_BY_STATUS = window.PHASE_BY_STATUS || {};
 
   (window.CORRIDOR_SITES || []).forEach(function (s) {
     window.SITES.push(s);
@@ -21,6 +25,29 @@
   (window.EXPANSION_SITES || []).forEach(function (s) {
     window.SITES.push(s);
   });
+  (window.SPACE_SITES || []).forEach(function (s) {
+    window.SITES.push(s);
+  });
+  (window.DATACENTER_US_SITES || []).forEach(function (s) {
+    window.SITES.push(s);
+  });
+  (window.DATACENTER_CA_SITES || []).forEach(function (s) {
+    window.SITES.push(s);
+  });
+
+  function inferCountry(s) {
+    if (s.country) return s.country;
+    if (s.id === 'rl-toronto') return 'canada';
+    if (s.intl) return 'global';
+    return 'us';
+  }
+
+  function inferRegion(s) {
+    if (s.region) return s.region;
+    var addr = (s.specs && s.specs.address) || s.size || s.name || '';
+    return addr;
+  }
+
   window.SITES.forEach(function (s) {
     var meta = (window.SITE_META || {})[s.id] || {};
     if (!s.company) s.company = meta.company || 'other';
@@ -32,14 +59,31 @@
         s.cluster === 'terafab';
       s.sub = !!(dense && !HEADLINE[s.id] && !s.context);
     }
-    var specs = SITE_SPECS[s.id] || {};
+    if (!s.industry) s.industry = INDUSTRY_BY_COMPANY[s.company] || 'ev';
+    if (!s.phase) s.phase = PHASE_BY_STATUS[s.status] || 'existing';
+    s.country = inferCountry(s);
+    if (s.country === 'canada' || s.country === 'global') s.intl = true;
+    if (!s.operator) {
+      s.operator = (COMPANIES[s.company] && COMPANIES[s.company].label) || s.entity || s.company;
+    }
+    var specs = SITE_SPECS[s.id] || s.specs || {};
     s.specs = {
-      address: specs.address || s.size || '',
-      size: specs.size || s.size || '',
-      investment: specs.investment || '',
-      workforce: specs.workforce || '',
-      products: specs.products || '',
+      address: specs.address || s.city || s.size || '',
+      size: specs.size || s.land || s.size || '',
+      investment: specs.investment || s.investment || '',
+      workforce: specs.workforce || s.workforce || '',
+      products: specs.products || s.tenants || s.programs || '',
+      operator: specs.operator || s.operator || '',
+      industry: specs.industry || ((INDUSTRIES[s.industry] && INDUSTRIES[s.industry].label) || s.industry),
+      phase: specs.phase || ((PHASES[s.phase] && PHASES[s.phase].label) || s.phase),
+      location: specs.location || [s.city, s.region, (CLUSTERS[s.cluster] && CLUSTERS[s.cluster].name) || '', s.country === 'canada' ? 'Canada' : (s.country === 'global' ? 'Overseas' : 'United States')].filter(Boolean).join(', '),
+      power: specs.power || s.power || '',
+      land: specs.land || s.land || specs.size || s.size || '',
+      tenants: specs.tenants || s.tenants || specs.products || '',
+      grid: specs.grid || s.grid || '',
     };
+    if (!s.city && s.specs.address) s.city = s.specs.address;
+    s.region = inferRegion(s);
   });
   var SITES = window.SITES;
 
@@ -171,6 +215,11 @@
     onEachFeature: bindFootprintPopup,
   }).addTo(map);
 
+  var industryLayer = L.geoJSON(window.OSM_INDUSTRY || { type: 'FeatureCollection', features: [] }, {
+    style: footprintStyle,
+    onEachFeature: bindFootprintPopup,
+  }).addTo(map);
+
   var byKey = {};
   var bySite = {};
   function indexFootprints(layerGroup) {
@@ -187,6 +236,7 @@
   indexFootprints(footprintLayer);
   indexFootprints(corridorLayer);
   indexFootprints(expansionLayer);
+  indexFootprints(industryLayer);
 
   function layersForSite(site) {
     var keys = site.osm ? [].concat(site.osm) : [];
@@ -219,10 +269,32 @@
     var inExpansion = (window.OSM_EXPANSION && window.OSM_EXPANSION.features || []).some(function (f) {
       return f.properties.key === k || f.properties.osm_id === (l.feature.properties.osm_id);
     });
+    var inIndustry = (window.OSM_INDUSTRY && window.OSM_INDUSTRY.features || []).some(function (f) {
+      return f.properties.key === k || f.properties.osm_id === (l.feature.properties.osm_id);
+    });
     if (inCorridor) corridorLayer.resetStyle(l);
     else if (inExpansion) expansionLayer.resetStyle(l);
+    else if (inIndustry) industryLayer.resetStyle(l);
     else footprintLayer.resetStyle(l);
   }
+
+  var industryBoundsLayer = L.geoJSON(window.INDUSTRY_BOUNDARIES || { type: 'FeatureCollection', features: [] }, {
+    style: {
+      color: '#f0b232',
+      weight: 2,
+      opacity: 0.95,
+      fillColor: '#f0b232',
+      fillOpacity: 0.08,
+      dashArray: '8,6',
+    },
+    onEachFeature: function (f, layer) {
+      layer.bindPopup(
+        '<div class="pop"><h3>' + esc(f.properties.label) + '</h3>' +
+        '<div class="cav"><b>Approximate campus / land boundary.</b> This dashed outline is a ' +
+        'locator for education, not a surveyed parcel or official site plan.</div></div>'
+      );
+    },
+  }).addTo(map);
 
   var approxLayer = L.geoJSON(window.APPROX_BOUNDARIES, {
     style: {
@@ -288,11 +360,22 @@
     hubLayer.addLayer(m);
   });
 
-  var markerLayer = L.layerGroup().addTo(map);
+  var markerLayer = (typeof L.markerClusterGroup === 'function')
+    ? L.markerClusterGroup({
+        showCoverageOnHover: false,
+        maxClusterRadius: 46,
+        disableClusteringAtZoom: 11,
+        spiderfyOnMaxZoom: true,
+        chunkedLoading: true,
+      }).addTo(map)
+    : L.layerGroup().addTo(map);
   var markers = {};
   var activeSiteId = null;
   var activeHub = null;
   var visibleOrder = [];
+  var activeIndustry = 'all';
+  var activePhase = 'all';
+  var activeCompanyPill = 'all';
 
   function radiusFor(site) {
     if (site.context) return 6;
@@ -300,10 +383,11 @@
   }
 
   function buildMarker(site) {
-    var color = STATUS[site.status].color;
+    var industry = INDUSTRIES[site.industry] || {};
+    var color = industry.color || (STATUS[site.status] && STATUS[site.status].color) || '#8a8f98';
     var r = radiusFor(site);
-    var ring = COMPANY_COLORS[site.company] || '#ffffff';
-    var cls = 'mk ' + site.pos;
+    var ring = COMPANY_COLORS[site.company] || industry.color || '#ffffff';
+    var cls = 'mk ' + site.pos + ' phase-' + (site.phase || 'existing');
 
     var icon = L.divIcon({
       className: '',
@@ -344,14 +428,19 @@
   }
 
   function popupHtml(s) {
-    var st = STATUS[s.status];
+    var st = STATUS[s.status] || { label: s.status || 'Unknown', color: '#8a8f98' };
     var h = '<div class="pop"><h3>' + esc(s.name) + '</h3>';
     h += '<div class="ent">' + esc(s.entity) + '</div>';
 
     h += '<div class="tags">';
     h += '<span class="stat" style="background:' + st.color + '">' + st.label + '</span>';
+    if (s.industry && INDUSTRIES[s.industry]) {
+      h += '<span class="pill co">' + esc(INDUSTRIES[s.industry].short) + '</span>';
+    }
     if (s.company && COMPANIES[s.company]) {
       h += '<span class="pill co">' + esc(COMPANIES[s.company].label) + '</span>';
+    } else if (s.operator) {
+      h += '<span class="pill co">' + esc(s.operator) + '</span>';
     }
     if (s.category && CATEGORIES[s.category]) {
       h += '<span class="pill cat">' + esc(CATEGORIES[s.category].label) + '</span>';
@@ -383,6 +472,17 @@
       ';border-color:#fff"></span><span>' + STATUS[k].label + '</span>';
     legend.appendChild(d);
   });
+  var industryLegend = document.getElementById('legend-industry');
+  if (industryLegend) {
+    Object.keys(INDUSTRIES).forEach(function (k) {
+      var d = document.createElement('div');
+      d.className = 'row';
+      d.innerHTML =
+        '<span class="swatch" style="background:' + INDUSTRIES[k].color +
+        ';border-color:#fff"></span><span>' + INDUSTRIES[k].label + '</span>';
+      industryLegend.appendChild(d);
+    });
+  }
 
   function selectedValues(attr) {
     return Array.prototype.map.call(
@@ -398,11 +498,25 @@
 
   function searchBlob(s) {
     return [
-      s.name, s.entity, s.size, s.company, s.category, s.cluster,
+      s.name, s.entity, s.size, s.company, s.category, s.cluster, s.operator,
+      s.city, s.region, s.country, s.power, s.land, s.tenants, s.grid, s.industry, s.phase,
       (CLUSTERS[s.cluster] && CLUSTERS[s.cluster].name) || '',
       (COMPANIES[s.company] && COMPANIES[s.company].label) || '',
-      s.specs && s.specs.products, s.specs && s.specs.address,
+      (INDUSTRIES[s.industry] && INDUSTRIES[s.industry].label) || '',
+      s.specs && s.specs.products, s.specs && s.specs.address, s.specs && s.specs.power,
+      s.specs && s.specs.land, s.specs && s.specs.tenants, s.specs && s.specs.grid,
+      s.detail,
     ].join(' ').toLowerCase();
+  }
+
+  function countryFilterValue() {
+    var el = document.getElementById('country-filter');
+    return (el && el.value) || 'all';
+  }
+
+  function operatorFilterValue() {
+    var el = document.getElementById('operator-filter');
+    return (el && el.value) || 'all';
   }
 
   function siteVisible(s) {
@@ -413,18 +527,69 @@
     var companies = selectedValues('data-company');
     var categories = selectedValues('data-category');
     var q = (searchEl && searchEl.value || '').trim().toLowerCase();
+    var country = countryFilterValue();
+    var operator = operatorFilterValue();
     if (s.context && !showCtx) return false;
     if (s.pos === 'cluster' && !showPh) return false;
     if ((s.conf === 'thin' || s.conf === 'unverified') && !showThin) return false;
-    if (s.intl && !showIntl) return false;
-    if (companies.indexOf(s.company) === -1) return false;
+    if (country === 'us' && s.country !== 'us') return false;
+    if (country === 'canada' && s.country !== 'canada') return false;
+    if (country === 'global' && s.country !== 'global') return false;
+    if (country === 'all' && s.country === 'global' && !showIntl) return false;
+    if (activeIndustry !== 'all' && s.industry !== activeIndustry) return false;
+    if (activePhase !== 'all' && s.phase !== activePhase) return false;
+    if (operator !== 'all' && s.operator !== operator) return false;
+    if (activeCompanyPill !== 'all' && s.company !== activeCompanyPill) return false;
+    if (document.querySelector('input[data-company][value="' + s.company + '"]') &&
+        companies.indexOf(s.company) === -1) return false;
     if (categories.indexOf(s.category) === -1) return false;
     if (q && searchBlob(s).indexOf(q) === -1) return false;
     return true;
   }
 
   function companyOrder() {
-    return ['tesla', 'spacex', 'joint', 'anduril', 'rocketlab', 'saronic', 'nasa', 'other'];
+    var base = ['tesla', 'spacex', 'joint', 'anduril', 'rocketlab', 'saronic', 'nasa', 'other'];
+    var extra = [];
+    SITES.forEach(function (s) {
+      if (s.company && base.indexOf(s.company) === -1 && extra.indexOf(s.company) === -1) extra.push(s.company);
+    });
+    extra.sort();
+    return base.concat(extra);
+  }
+
+  function fillOperatorFilter() {
+    var sel = document.getElementById('operator-filter');
+    if (!sel) return;
+    var current = sel.value || 'all';
+    var ops = [];
+    SITES.forEach(function (s) {
+      if (s.operator && ops.indexOf(s.operator) === -1) ops.push(s.operator);
+    });
+    ops.sort(function (a, b) { return a.localeCompare(b); });
+    sel.innerHTML = '<option value="all">All operators</option>';
+    ops.forEach(function (op) {
+      var o = document.createElement('option');
+      o.value = op;
+      o.textContent = op;
+      sel.appendChild(o);
+    });
+    sel.value = ops.indexOf(current) !== -1 || current === 'all' ? current : 'all';
+  }
+
+  function updateIndustryCounts() {
+    var counts = { all: 0, space: 0, datacenters: 0, defense: 0, ev: 0, shipbuilding: 0 };
+    var savedIndustry = activeIndustry;
+    activeIndustry = 'all';
+    SITES.forEach(function (s) {
+      if (!siteVisible(s)) return;
+      counts.all += 1;
+      if (counts[s.industry] != null) counts[s.industry] += 1;
+    });
+    activeIndustry = savedIndustry;
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var key = el.getAttribute('data-count');
+      el.textContent = counts[key] != null ? '(' + counts[key] + ')' : '';
+    });
   }
 
   function renderHubSummary(visible) {
@@ -457,7 +622,8 @@
 
   function hubTitle(key) {
     var labels = {
-      overview: 'US Overview', global: 'Global', texas: 'Texas / Gulf Coast',
+      overview: 'US & Canada Overview', global: 'Global', texas: 'Texas / Gulf Coast',
+      nova: 'Northern Virginia', canada: 'Canada',
       wallops: 'Wallops VA', florida: 'Florida Space Coast', california: 'California',
       ohio: 'Ohio / Arsenal-1', west_east: 'PNW / Nevada / NY', giga: 'Giga Texas',
       bastrop: 'Bastrop', terafab: 'Terafab', starbase_tx: 'Starbase TX / Port Alpha',
@@ -514,7 +680,7 @@
 
     var grouped = {};
     visible.forEach(function (s) {
-      var key = s.company || 'other';
+      var key = s.industry || 'ev';
       if (!grouped[key]) grouped[key] = [];
       grouped[key].push(s);
     });
@@ -526,7 +692,7 @@
 
     function addRow(s) {
       visibleOrder.push(s.id);
-      var st = STATUS[s.status];
+      var st = STATUS[s.status] || { label: s.status || 'Unknown', color: '#8a8f98' };
       var row = document.createElement('div');
       row.className = 'site' + (s.context ? ' ctx' : '') + (s.id === activeSiteId ? ' is-active' : '');
       row.setAttribute('data-site', s.id);
@@ -544,8 +710,9 @@
       row.innerHTML =
         '<div class="nm"><span class="co" style="background:' + ring + '"></span>' +
         esc(s.name) + pills + '</div>' +
-        '<div class="meta">' + st.label +
-        (s.size ? ' &middot; ' + esc(s.size) : '') + '</div>';
+        '<div class="meta">' + ((PHASES[s.phase] && PHASES[s.phase].label) || st.label) +
+        (s.operator ? ' &middot; ' + esc(s.operator) : '') +
+        (s.power ? ' &middot; ' + esc(s.power) : (s.size ? ' &middot; ' + esc(s.size) : '')) + '</div>';
 
       row.addEventListener('click', function () {
         openDossier(s.id, true);
@@ -561,18 +728,19 @@
       hubFirst.forEach(addRow);
     }
 
-    companyOrder().forEach(function (ck) {
-      var group = grouped[ck];
+    ['space', 'datacenters', 'defense', 'ev', 'shipbuilding'].forEach(function (ik) {
+      var group = grouped[ik];
       if (!group || !group.length) return;
       var head = document.createElement('div');
       head.className = 'group-head';
-      var label = (COMPANIES[ck] && COMPANIES[ck].label) || ck;
+      var label = (INDUSTRIES[ik] && INDUSTRIES[ik].label) || ik;
       head.innerHTML = '<span>' + esc(label) + '</span><span class="n">' + group.length + '</span>';
       listEl.appendChild(head);
       group.forEach(addRow);
     });
 
     countEl.textContent = '(' + n + ')';
+    updateIndustryCounts();
     syncMarkerActive();
   }
 
@@ -614,10 +782,48 @@
   document.querySelectorAll('#company-pills .pill-btn').forEach(function (b) {
     b.addEventListener('click', function () {
       var pill = b.getAttribute('data-pill');
+      activeCompanyPill = pill;
       setCompanyChecks(pill === 'all' ? null : pill);
       document.querySelectorAll('#company-pills .pill-btn').forEach(function (x) {
         x.classList.toggle('is-active', x === b);
       });
+      render();
+    });
+  });
+
+  document.querySelectorAll('#industry-pills .pill-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      activeIndustry = b.getAttribute('data-industry');
+      document.querySelectorAll('#industry-pills .pill-btn').forEach(function (x) {
+        x.classList.toggle('is-active', x === b);
+      });
+      writeFilterQuery();
+      render();
+    });
+  });
+  document.querySelectorAll('#status-pills .pill-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      activePhase = b.getAttribute('data-phase');
+      document.querySelectorAll('#status-pills .pill-btn').forEach(function (x) {
+        x.classList.toggle('is-active', x === b);
+      });
+      writeFilterQuery();
+      render();
+    });
+  });
+  ['country-filter', 'operator-filter'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('change', function () {
+      if (id === 'country-filter') {
+        var v = el.value;
+        var intlBox = document.getElementById('f-intl');
+        if (intlBox) intlBox.checked = (v === 'global');
+        if (v === 'canada') map.flyToBounds(L.latLngBounds([[41.6, -141.0], [60.0, -52.0]]), { duration: 0.7 });
+        if (v === 'us') map.flyToBounds(L.latLngBounds(window.US_BOUNDS || [[24.4, -124.8], [49.4, -66.8]]), { duration: 0.7 });
+        if (v === 'global') map.flyToBounds(L.latLngBounds(window.GLOBAL_BOUNDS || [[-40.0, -125.0], [55.0, 178.0]]), { duration: 0.7 });
+      }
+      writeFilterQuery();
       render();
     });
   });
@@ -694,12 +900,14 @@
     var s = siteById(id);
     if (!s) return;
     activeSiteId = id;
-    var st = STATUS[s.status];
+    var st = STATUS[s.status] || { label: s.status || 'Unknown', color: '#8a8f98' };
     var specs = s.specs || {};
     var h = '<h2>' + esc(s.name) + '</h2>';
     h += '<div class="ent">' + esc(s.entity) + '</div>';
     h += '<div class="tags">';
     h += '<span class="stat" style="background:' + st.color + '">' + st.label + '</span>';
+    if (s.industry && INDUSTRIES[s.industry]) h += '<span class="pill co">' + esc(INDUSTRIES[s.industry].label) + '</span>';
+    if (s.phase && PHASES[s.phase]) h += '<span class="pill cat">' + esc(PHASES[s.phase].label) + '</span>';
     if (s.company && COMPANIES[s.company]) h += '<span class="pill co">' + esc(COMPANIES[s.company].label) + '</span>';
     if (s.category && CATEGORIES[s.category]) h += '<span class="pill cat">' + esc(CATEGORIES[s.category].label) + '</span>';
     if (s.conf === 'conflict') h += '<span class="pill conflict">sources conflict</span>';
@@ -707,11 +915,16 @@
     if (s.pos === 'approx' || s.boundary === 'approx') h += '<span class="pill approx">approximate</span>';
     h += '</div>';
     h += '<div class="specs">';
-    h += specCell('Location / address', specs.address);
-    h += specCell('Size / acreage / sq ft', specs.size);
+    h += specCell('Operator', specs.operator || s.operator);
+    h += specCell('Industry', specs.industry);
+    h += specCell('Lifecycle status', specs.phase);
+    h += specCell('Location / address', specs.location || specs.address);
+    h += specCell('Power capacity', specs.power);
+    h += specCell('Land / acreage / sq ft', specs.land || specs.size);
     h += specCell('Investment / capex', specs.investment);
     h += specCell('Workforce / jobs', specs.workforce);
-    h += specCell('Products / programs', specs.products);
+    h += specCell('Programs / tenants', specs.tenants || specs.products);
+    h += specCell('Power / grid / water', specs.grid);
     h += specCell('Position', s.pos === 'exact' ? 'Exact' : (s.pos === 'approx' ? 'Approximate' : 'Placeholder'));
     h += '</div>';
     h += '<div class="actions">';
@@ -793,7 +1006,7 @@
   document.getElementById('dossier-prev').addEventListener('click', function () { stepSite(-1); });
   document.getElementById('dossier-next').addEventListener('click', function () { stepSite(1); });
 
-  var overviewBounds = L.latLngBounds(window.US_BOUNDS || [[24.4, -124.8], [49.4, -66.8]]);
+  var overviewBounds = L.latLngBounds(window.NA_BOUNDS || [[24.4, -128.0], [56.0, -52.0]]);
   var globalBounds = L.latLngBounds(window.GLOBAL_BOUNDS || [[-40.0, -125.0], [55.0, 178.0]]);
   var bothBounds = L.latLngBounds([A, B]).pad(0.35);
   var VIEWS = window.VIEWS || {};
@@ -828,6 +1041,16 @@
       setIntlVisible(false);
       map.flyToBounds(overviewBounds, fly);
       return 'overview';
+    }
+    if (target === 'canada') {
+      var countryEl = document.getElementById('country-filter');
+      if (countryEl) countryEl.value = 'canada';
+      map.flyToBounds(L.latLngBounds([[41.6, -141.0], [60.0, -52.0]]), fly);
+      return 'canada';
+    }
+    if (target === 'nova') {
+      map.flyToBounds(L.latLngBounds([[38.70, -77.70], [39.15, -77.20]]), fly);
+      return 'nova';
     }
     if (view.type === 'bounds') {
       map.flyToBounds(L.latLngBounds(view.bounds).pad(0.08), fly);
@@ -906,7 +1129,9 @@
     'OSM footprints': footprintLayer,
     'Corridor OSM footprints': corridorLayer,
     'Expansion OSM footprints': expansionLayer,
+    'Space / data-center OSM footprints': industryLayer,
     'Approximate boundaries': approxLayer,
+    'Mega-site land boundaries': industryBoundsLayer,
     'Austin\u2013Bastrop link': link,
   };
   overlays['CAD parcels under sites (' + siteN + ', ' + ac(siteAc) + ' ac)'] = siteParcels;
@@ -943,6 +1168,52 @@
     });
   }
 
+  function writeFilterQuery() {
+    var params = new URLSearchParams(location.search);
+    if (activeIndustry && activeIndustry !== 'all') params.set('industry', activeIndustry);
+    else params.delete('industry');
+    if (activePhase && activePhase !== 'all') params.set('status', activePhase === 'construction' ? 'construction' : activePhase);
+    else params.delete('status');
+    var country = countryFilterValue();
+    if (country && country !== 'all') params.set('country', country);
+    else params.delete('country');
+    var q = (searchEl && searchEl.value || '').trim();
+    if (q) params.set('q', q);
+    else params.delete('q');
+    var qs = params.toString();
+    var next = location.pathname + (qs ? '?' + qs : '') + (location.hash || '');
+    history.replaceState(null, '', next);
+  }
+
+  function applyQueryFilters() {
+    var params = new URLSearchParams(location.search);
+    var industry = (params.get('industry') || 'all').toLowerCase();
+    if (industry === 'datacenter' || industry === 'data' || industry === 'dc') industry = 'datacenters';
+    if (industry === 'satellite' || industry === 'satellites' || industry === 'launch') industry = 'space';
+    if (INDUSTRIES[industry] || industry === 'all') activeIndustry = industry === 'all' ? 'all' : industry;
+    var status = (params.get('status') || 'all').toLowerCase();
+    if (status === 'under-construction' || status === 'under_construction' || status === 'uc') status = 'construction';
+    if (status === 'operating' || status === 'live') status = 'existing';
+    if (status === 'announced' || status === 'permitted') status = 'planned';
+    if (PHASES[status] || status === 'all') activePhase = status;
+    var country = (params.get('country') || 'all').toLowerCase();
+    var countryEl = document.getElementById('country-filter');
+    if (countryEl && (country === 'all' || country === 'us' || country === 'canada' || country === 'global')) {
+      countryEl.value = country;
+    }
+    var q = params.get('q');
+    if (q && searchEl) searchEl.value = q;
+    document.querySelectorAll('#industry-pills .pill-btn').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-industry') === activeIndustry);
+    });
+    document.querySelectorAll('#status-pills .pill-btn').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-phase') === activePhase);
+    });
+  }
+
+  fillOperatorFilter();
+  applyQueryFilters();
+  if (searchEl) searchEl.addEventListener('input', writeFilterQuery);
   render();
 
   var initial = (location.hash || '').replace('#', '');

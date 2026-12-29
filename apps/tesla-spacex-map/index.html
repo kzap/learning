@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>US Aerospace, Defense &amp; Hard-Tech Manufacturing Map</title>
+<title>US &amp; Canada Space, Data Center &amp; Hard-Tech Map</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
       crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d1118'/><text x='16' y='22' text-anchor='middle' font-size='16' fill='%23d4a054'>L</text></svg>">
 </head>
@@ -17,16 +19,54 @@
   <aside id="sidebar">
     <header>
       <p class="back"><a href="../../">← Learning</a></p>
-      <h1>US Aerospace, Defense &amp; Hard-Tech Map</h1>
-      <p class="sub">Sites, specs and OSM footprints — Tesla, SpaceX, Anduril, Rocket Lab, Saronic, Wallops</p>
+      <h1>US &amp; Canada Space, Data Center &amp; Hard-Tech Map</h1>
+      <p class="sub">Sites, specs and OSM footprints — space launch, satellites, data centers, defense, EV/energy and shipyards</p>
       <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-expanded="true">Hide directory</button>
     </header>
 
     <div id="sidebar-body">
       <label class="search-wrap">
         <span class="sr-only">Search sites</span>
-        <input id="site-search" type="search" placeholder="Search sites, companies, programs…" autocomplete="off">
+        <input id="site-search" type="search" placeholder="Search name, operator, city, MW, notes…" autocomplete="off">
       </label>
+
+      <div class="filter-block">
+        <p class="filter-label">Industry</p>
+        <div id="industry-pills" class="pills" role="toolbar" aria-label="Industry filters">
+          <button type="button" class="pill-btn is-active" data-industry="all">All <span class="n" data-count="all"></span></button>
+          <button type="button" class="pill-btn" data-industry="space">Space Launch &amp; Satellites <span class="n" data-count="space"></span></button>
+          <button type="button" class="pill-btn" data-industry="datacenters">Data Centers <span class="n" data-count="datacenters"></span></button>
+          <button type="button" class="pill-btn" data-industry="defense">Defense &amp; Autonomy <span class="n" data-count="defense"></span></button>
+          <button type="button" class="pill-btn" data-industry="ev">EV, Energy &amp; Chips <span class="n" data-count="ev"></span></button>
+          <button type="button" class="pill-btn" data-industry="shipbuilding">Shipbuilding &amp; Maritime <span class="n" data-count="shipbuilding"></span></button>
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <p class="filter-label">Status</p>
+        <div id="status-pills" class="pills" role="toolbar" aria-label="Status filters">
+          <button type="button" class="pill-btn is-active" data-phase="all">All Statuses</button>
+          <button type="button" class="pill-btn" data-phase="existing">Existing</button>
+          <button type="button" class="pill-btn" data-phase="construction">Under Construction</button>
+          <button type="button" class="pill-btn" data-phase="planned">Planned</button>
+        </div>
+      </div>
+
+      <div class="filter-block filter-row">
+        <label>Country
+          <select id="country-filter" aria-label="Country filter">
+            <option value="all">All</option>
+            <option value="us">US</option>
+            <option value="canada">Canada</option>
+            <option value="global">Global</option>
+          </select>
+        </label>
+        <label>Operator
+          <select id="operator-filter" aria-label="Operator filter">
+            <option value="all">All operators</option>
+          </select>
+        </label>
+      </div>
 
       <div id="company-pills" class="pills" role="toolbar" aria-label="Company quick filters">
         <button type="button" class="pill-btn is-active" data-pill="all">All</button>
@@ -56,7 +96,7 @@
       <div id="tab-hubs" class="tab-panel" role="tabpanel" hidden>
         <nav class="jump" aria-label="Site switcher">
           <p class="jump-label">Views</p>
-          <button data-jump="overview">US Overview</button>
+          <button data-jump="overview">US &amp; Canada Overview</button>
           <button data-jump="global">Global</button>
           <p class="jump-label">Regions</p>
           <button data-jump="texas">Texas / Gulf Coast</button>
@@ -65,6 +105,8 @@
           <button data-jump="california">California</button>
           <button data-jump="ohio">Ohio (Arsenal-1)</button>
           <button data-jump="west_east">PNW / Nevada / NY</button>
+          <button data-jump="nova">Northern Virginia</button>
+          <button data-jump="canada">Canada</button>
           <p class="jump-label">Complexes</p>
           <button data-jump="giga">Giga Texas</button>
           <button data-jump="bastrop">Bastrop</button>
@@ -100,9 +142,21 @@
           <label class="chk"><input type="checkbox" data-category value="launch" checked> Launch &amp; Test</label>
           <label class="chk"><input type="checkbox" data-category value="semiconductor" checked> Semiconductor Fab</label>
           <label class="chk"><input type="checkbox" data-category value="compute" checked> AI Compute &amp; Power</label>
+          <label class="chk"><input type="checkbox" data-category value="datacenter" checked> Data Centers</label>
+          <label class="chk"><input type="checkbox" data-category value="satellite" checked> Satellites</label>
           <label class="chk"><input type="checkbox" data-category value="energy" checked> Energy / Refining / Solar</label>
           <label class="chk"><input type="checkbox" data-category value="hq" checked> HQ &amp; R&amp;D</label>
           <label class="chk"><input type="checkbox" data-category value="logistics" checked> Logistics &amp; Community</label>
+        </section>
+
+        <section>
+          <h2>Marker legend</h2>
+          <div id="legend-industry" class="legend"></div>
+          <div class="legend">
+            <div class="row"><span class="swatch phase-existing"></span><span><b>Existing</b> — solid fill</span></div>
+            <div class="row"><span class="swatch phase-construction"></span><span><b>Under Construction</b> — amber dashed ring</span></div>
+            <div class="row"><span class="swatch phase-planned"></span><span><b>Planned</b> — cyan hollow outline</span></div>
+          </div>
         </section>
 
         <section>
@@ -123,7 +177,8 @@
           <p class="fine">Hollow, dashed markers are placeholders. Dashed gold polygons
             are <b>approximate boundaries</b> for unsurveyed sites such as the Grimes
             County reinvestment zone, Starbase Louisiana marsh, Port Alpha,
-            Arsenal-1 and Project Crystal Sun.</p>
+            Arsenal-1 and Project Crystal Sun. Data-center land banks use the same
+            dashed locator style when a surveyed parcel is not public.</p>
         </section>
 
         <section>
@@ -142,9 +197,11 @@
       <div id="tab-notes" class="tab-panel" role="tabpanel" hidden>
         <div class="panel warn">
           <strong>Read this first.</strong>
-          The default view is the contiguous United States. Use <b>Global</b> for
-          Berlin, Shanghai, New Zealand, Sydney and Toronto. Dashed gold outlines
-          are <b>approximate boundaries</b>, not surveys.
+          The default view covers the contiguous United States and southern Canada.
+          Use <b>Global</b> for Berlin, Shanghai, New Zealand, Sydney and other
+          overseas sites. Dashed gold outlines are <b>approximate boundaries</b>,
+          not surveys. Power, acreage and square-footage figures are shown only
+          when a public source published them.
         </div>
 
         <section>
@@ -173,13 +230,15 @@
 
         <footer>
           <p class="fine">
-            Footprints for Giga Texas, Bastrop, Starbase, and the nationwide
-            expansion campuses are pulled from <b>OpenStreetMap</b> (ODbL) — not
-            hand-drawn. Louisiana marsh, the Grimes County reinvestment zone,
-            Port Alpha, Arsenal-1 and Crystal Sun are labeled approximate.
+            Footprints for Giga Texas, Bastrop, Starbase, nationwide expansion
+            campuses, and mapped space / data-center campuses are pulled from
+            <b>OpenStreetMap</b> (ODbL) — not hand-drawn. Louisiana marsh, the
+            Grimes County reinvestment zone, Port Alpha, Arsenal-1, Crystal Sun
+            and unsurveyed mega-site land banks are labeled approximate.
           </p>
           <p class="fine">Austin / Bastrop research current as of 2026-09-02.
-            Corridor and nationwide sites updated 2026-12-29. Figures marked
+            Corridor, nationwide, space and data-center sites updated 2026-12-29.
+            Figures marked
             <span class="pill conflict">conflict</span> have sources that disagree;
             <span class="pill thin">thin</span> means a single weak source.</p>
         </footer>
@@ -202,14 +261,20 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
         crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="osm.js"></script>
 <script src="osm_corridor.js"></script>
 <script src="osm_expansion.js"></script>
+<script src="osm_industry.js"></script>
 <script src="parcels.js"></script>
 <script src="data.js"></script>
 <script src="corridor.js"></script>
 <script src="expansion.js"></script>
 <script src="specs.js"></script>
+<script src="data/taxonomy.js"></script>
+<script src="data/space.js"></script>
+<script src="data/datacenters_us.js"></script>
+<script src="data/datacenters_ca.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
