@@ -142,6 +142,149 @@
     },
   ];
 
+  const INVESTABLE = [
+    {
+      name: "ESPEC",
+      ticker: "TYO: 6859",
+      bucket: "Low-hanging fruit",
+      snapshot: "¥82.06B mkt cap (~$504M); 6.81x EV/EBITDA",
+      why: "#1 thermal-chamber franchise on a real TVAC bottleneck. Reasonable multiple, though electronics and auto still dominate the order book.",
+    },
+    {
+      name: "IMV",
+      ticker: "TYO: 7760",
+      bucket: "Low-hanging fruit",
+      snapshot: "¥29.97B mkt cap (~$184M); 7.19x EV/EBITDA",
+      why: "Pure-play vibration systems. Small, profitable, and tied to aerospace and defence shaker demand without a space-stock premium.",
+    },
+    {
+      name: "5N Plus",
+      ticker: "TSX: VNP",
+      bucket: "Low-hanging fruit",
+      snapshot: "C$3.25B mkt cap; +100% over 52 weeks; 22.2x EV/EBITDA",
+      why: "Owns Azur Space solar cells and Western germanium refining — the most direct bottleneck moat. The shares have already doubled.",
+    },
+    {
+      name: "MDA Space",
+      ticker: "TSX: MDA",
+      bucket: "Low-hanging fruit",
+      snapshot: "C$7.56B mkt cap; +73% over 52 weeks",
+      why: "Constellation manufacturing exposure with a rising backlog. Not a cheap multiple, but a cleaner builder than the launch names.",
+    },
+    {
+      name: "Suzhou Sushi Testing",
+      ticker: "SZSE: 300416",
+      bucket: "Low-hanging fruit",
+      snapshot: "CNY 6.80B mkt cap (~$1.02B); 13.4x EV/EBITDA",
+      why: "Environmental and vibration test equipment. Larger than ESPEC or IMV, still a picks-and-shovels name rather than a launch story.",
+    },
+    {
+      name: "SpaceX",
+      ticker: "SPCX",
+      bucket: "Crowded / richly valued",
+      snapshot: "$2.13T mkt cap; 179x EV/EBITDA",
+      why: "Launch and Starlink scarcity is real. The equity already prices that scarcity at a mega-cap multiple.",
+    },
+    {
+      name: "Rocket Lab",
+      ticker: "RKLB",
+      bucket: "Crowded / richly valued",
+      snapshot: "$34.2B mkt cap; 39x sales",
+      why: "Closed the Iridium acquisition on 17 Dec 2026. Broad space platform, not a cheap bottleneck stub.",
+    },
+    {
+      name: "AST SpaceMobile",
+      ticker: "ASTS",
+      bucket: "Crowded / richly valued",
+      snapshot: "$10.31B mkt cap",
+      why: "Direct-to-device constellation story. High narrative beta versus current revenue.",
+    },
+    {
+      name: "Redwire",
+      ticker: "RDW",
+      bucket: "Crowded / richly valued",
+      snapshot: "$1.52B mkt cap",
+      why: "Space infrastructure and solar arrays. Public, liquid, and already treated as a space-theme name.",
+    },
+    {
+      name: "SiTime",
+      ticker: "SITM",
+      bucket: "Crowded / richly valued",
+      snapshot: "$13.58B mkt cap; 479x trailing PE",
+      why: "Precision timing for satellites and AI hardware. Quality franchise, crowded valuation.",
+    },
+    {
+      name: "Frequency Electronics",
+      ticker: "FEIM",
+      bucket: "Crowded / richly valued",
+      snapshot: "$1.10B mkt cap; +100% over 52 weeks",
+      why: "Space timing and frequency control. Small revenue base after a sharp re-rating.",
+    },
+    {
+      name: "Filtronic",
+      ticker: "AIM: FTC",
+      bucket: "Crowded / richly valued",
+      snapshot: "£462M mkt cap; 71.8x EV/EBITDA",
+      why: "Space and defence RF. The multiple already assumes the bottleneck persists.",
+    },
+    {
+      name: "Karman",
+      ticker: "KRMN",
+      bucket: "Crowded / richly valued",
+      snapshot: "$4.92B mkt cap",
+      why: "Launch and missile structures. Defence-space hybrid, not a quiet supplier.",
+    },
+    {
+      name: "OHB",
+      ticker: "ETR: OHB",
+      bucket: "Crowded / richly valued",
+      snapshot: "€4.60B mkt cap; +104% over one year",
+      why: "European satellite prime. Real backlog, already re-rated with the space tape.",
+    },
+    {
+      name: "Umicore",
+      ticker: "EBR: UMI",
+      bucket: "Conglomerate-diluted",
+      snapshot: "€4.43B mkt cap",
+      why: "Germanium wafers sit inside a materials and recycling group. Space is not the equity story.",
+    },
+    {
+      name: "Microchip",
+      ticker: "MCHP",
+      bucket: "Conglomerate-diluted",
+      snapshot: "Space revenue not broken out",
+      why: "Rad-hard and space FPGAs matter, but they are a slice of a broad microcontroller company.",
+    },
+    {
+      name: "Teledyne",
+      ticker: "TDY",
+      bucket: "Conglomerate-diluted",
+      snapshot: "Space revenue not broken out",
+      why: "Sensors, imaging and space electronics inside a diversified instruments group.",
+    },
+    {
+      name: "Boeing",
+      ticker: "BA",
+      bucket: "Conglomerate-diluted",
+      snapshot: "Spectrolab is a small unit",
+      why: "III-V solar cells via Spectrolab. The parent equity is an aerospace conglomerate.",
+    },
+    {
+      name: "Northrop Grumman",
+      ticker: "NOC",
+      bucket: "Conglomerate-diluted",
+      snapshot: "Space is one segment",
+      why: "Prime contractor exposure. Satellite bottlenecks do not drive the consolidated multiple.",
+    },
+    {
+      name: "L3Harris",
+      ticker: "LHX",
+      bucket: "Conglomerate-diluted",
+      snapshot: "Includes Aerojet Rocketdyne",
+      why: "Propulsion and space payloads inside a defence electronics prime.",
+    },
+  ];
+
   const SOURCES = [
     { title: "67,300 Satellites to Launch by 2035", site: "Novaspace", date: "Dec 2026", href: "https://nova.space/press-release/67300-satellites-to-launch-by-2035-reshaping-global-space-economy/" },
     { title: "Novaspace Projects $665B in Satellite Build and Launch Activity", site: "Novaspace", date: "Oct 2025", href: "https://nova.space/press-release/novaspace-projects-665b-in-satellite-build-and-launch-activity/" },
@@ -173,6 +316,15 @@
     { title: "Suzhou Sushi Testing market cap", site: "StockAnalysis", date: "Dec 2026", href: "https://stockanalysis.com/quote/she/300416/market-cap/" },
     { title: "Satellite Manufacturing Market 2026–2035", site: "GMI", date: "Nov 2026", href: "https://www.gminsights.com/toc/details/satellite-manufacturing-market" },
     { title: "Satellite Manufacturing Market Forecast 2026–2036", site: "Future Market Insights", date: "Dec 2026", href: "https://www.futuremarketinsights.com/reports/satellite-manufacturing-market" },
+    { title: "ESPEC statistics and EV/EBITDA", site: "StockAnalysis", date: "29 Dec 2026", href: "https://stockanalysis.com/quote/tyo/6859/statistics/" },
+    { title: "IMV statistics and EV/EBITDA", site: "StockAnalysis", date: "29 Dec 2026", href: "https://stockanalysis.com/quote/tyo/7760/statistics/" },
+    { title: "5N Plus statistics", site: "StockAnalysis", date: "29 Dec 2026", href: "https://stockanalysis.com/quote/tsx/vnp/statistics/" },
+    { title: "MDA Space statistics", site: "StockAnalysis", date: "29 Dec 2026", href: "https://stockanalysis.com/quote/tsx/mda/statistics/" },
+    { title: "Suzhou Sushi Testing statistics", site: "StockAnalysis", date: "29 Dec 2026", href: "https://stockanalysis.com/quote/she/300416/statistics/" },
+    { title: "SpaceX SPCX statistics", site: "StockAnalysis", date: "29 Dec 2026", href: "https://stockanalysis.com/stocks/spcx/statistics/" },
+    { title: "Rocket Lab statistics", site: "StockAnalysis", date: "29 Dec 2026", href: "https://stockanalysis.com/stocks/rklb/statistics/" },
+    { title: "Filtronic statistics and EV/EBITDA", site: "StockAnalysis", date: "29 Dec 2026", href: "https://stockanalysis.com/quote/aim/FTC/statistics/" },
+    { title: "Rocket Lab completes Iridium acquisition", site: "Rocket Lab", date: "17 Dec 2026", href: "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-completes-iridium-acquisition-creating-end-end-space" },
   ];
 
   const stageSel = document.querySelector("[data-matrix-stage]");
@@ -281,4 +433,44 @@
 
   sourceFilter?.addEventListener("input", renderSources);
   renderSources();
+
+  const investSel = document.querySelector("[data-invest-bucket]");
+  const investBody = document.querySelector("[data-invest-body]");
+  const investCards = document.querySelector("[data-invest-cards]");
+  const investCount = document.querySelector("[data-invest-count]");
+
+  function bucketClass(bucket) {
+    if (bucket === "Low-hanging fruit") return "tier tier-watch";
+    if (bucket === "Crowded / richly valued") return "tier tier-serious";
+    return "tier";
+  }
+
+  function renderInvestable() {
+    if (!investBody) return;
+    const bucket = investSel.value;
+    const rows = INVESTABLE.filter((row) => bucket === "All buckets" || row.bucket === bucket);
+    investCount.textContent = `${rows.length} of ${INVESTABLE.length} names shown. Market data from StockAnalysis on 29 December 2026. Research only, not financial advice.`;
+    if (!rows.length) {
+      investBody.innerHTML = `<tr><td colspan="5">No names match this bucket. Choose All buckets to see the full list.</td></tr>`;
+      if (investCards) investCards.innerHTML = `<article class="matrix-card"><p>No names match this bucket. Choose All buckets to see the full list.</p></article>`;
+      return;
+    }
+    investBody.innerHTML = rows
+      .map(
+        (row) =>
+          `<tr><td>${escapeHtml(row.name)}</td><td>${escapeHtml(row.ticker)}</td><td><span class="${bucketClass(row.bucket)}">${escapeHtml(row.bucket)}</span></td><td>${escapeHtml(row.snapshot)}</td><td>${escapeHtml(row.why)}</td></tr>`
+      )
+      .join("");
+    if (investCards) {
+      investCards.innerHTML = rows
+        .map(
+          (row) =>
+            `<article class="matrix-card"><span class="${bucketClass(row.bucket)}">${escapeHtml(row.bucket)}</span><h3>${escapeHtml(row.name)} · ${escapeHtml(row.ticker)}</h3><p>${escapeHtml(row.snapshot)}</p><p>${escapeHtml(row.why)}</p></article>`
+        )
+        .join("");
+    }
+  }
+
+  investSel?.addEventListener("change", renderInvestable);
+  renderInvestable();
 })();
