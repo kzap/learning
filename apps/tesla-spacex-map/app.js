@@ -926,6 +926,7 @@
     h += specCell('Programs / tenants', specs.tenants || specs.products);
     h += specCell('Power / grid / water', specs.grid);
     h += specCell('Position', s.pos === 'exact' ? 'Exact' : (s.pos === 'approx' ? 'Approximate' : 'Placeholder'));
+    h += specCell('Geometry source', s.geometry_source || (layersForSite(s).length ? 'osm_campus' : 'point_only'));
     h += '</div>';
     h += '<div class="actions">';
     h += '<button type="button" id="zoom-footprint">Zoom to footprint</button>';

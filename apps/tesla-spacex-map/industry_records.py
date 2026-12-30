@@ -1369,7 +1369,7 @@ DC_CA = [
          grid="AESO",
          size="Edmonton, AB",
          detail="Edmonton and the surrounding industrial counties have attracted planned AI and data-center proposals tied to Alberta power.",
-         sources=[("Alberta Major Projects", "https://majorprojects.alberta.ca/")]),
+         sources=[("Alberta Major Projects", "https://www.alberta.ca/major-projects")]),
     dict(id="leduc-dc", cluster="edmonton", company="other", category="datacenter", industry="datacenters", phase="planned",
          country="canada", name="Leduc / Nisku planned data-center land", entity="Multiple developers", operator="Multiple operators",
          status="announced", city="Leduc, AB", region="Alberta", power="Not published",

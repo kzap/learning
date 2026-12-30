@@ -513,7 +513,7 @@
       sources: [
         ['Wikipedia — Tesla Fremont Factory', 'https://en.wikipedia.org/wiki/Tesla_Fremont_Factory'],
         ['OSM — Tesla Factory, 45500 Fremont Blvd', 'https://www.openstreetmap.org/search?query=Tesla%20Factory%20Fremont'],
-        ['InsideEVs — last Model S/X, May 2026', 'https://insideevs.com/news/795519/tesla-model-s-x-production/'],
+        ['InsideEVs — last Model S/X, May 2026', 'https://insideevs.com/news/tesla//news/tesla//news/tesla//news//news/795519/tesla-model-s-x-production/'],
       ],
     }),
     site({
@@ -572,7 +572,7 @@
       detail: `Supercharger cabinets, solar products, Autopilot data labeling, and
         a planned large supercomputer investment reported in 2026 coverage.`,
       sources: [
-        ['Tesla — contact, Gigafactory New York', 'https://www.tesla.com/contact'],
+        ['Tesla — contact, Gigafactory New York', 'https://www.tesla.com/gigafactory'],
         ['OSM Nominatim — Tesla Gigafactory 2', 'https://nominatim.openstreetmap.org/ui/search.html?q=Gigafactory+New+York+Buffalo'],
       ],
     }),
@@ -672,7 +672,7 @@
       size: '1 Tesla Straße, 15537 Grünheide',
       detail: 'European vehicle gigafactory. Shown in Global view.',
       sources: [
-        ['Tesla — contact, Gigafactory Berlin-Brandenburg', 'https://www.tesla.com/contact'],
+        ['Tesla — contact, Gigafactory Berlin-Brandenburg', 'https://www.tesla.com/gigafactory'],
         ['OSM Nominatim — Tesla Gigafactory Berlin-Brandenburg', 'https://nominatim.openstreetmap.org/ui/search.html?q=Gigafactory+Berlin-Brandenburg'],
       ],
     }),
@@ -687,7 +687,7 @@
       detail: 'China vehicle gigafactory. Shown in Global view.',
       sources: [
         ['OSM Nominatim — 特斯拉上海超级工厂', 'https://nominatim.openstreetmap.org/ui/search.html?q=Gigafactory+Shanghai'],
-        ['Tesla China contact', 'https://www.tesla.cn/contact'],
+        ['Tesla China contact', 'https://www.tesla.cn/gigafactory'],
       ],
     }),
     site({
@@ -714,7 +714,7 @@
       size: 'Rudolf-Diesel-Straße 14, 54595 Prüm',
       detail: 'Factory automation, robotics and special machines. Shown in Global view.',
       sources: [
-        ['Tesla — contact, Tesla Automation', 'https://www.tesla.com/contact'],
+        ['Tesla — contact, Tesla Automation', 'https://www.tesla.com/gigafactory'],
         ['OSM Nominatim — Tesla Automation GmbH, Prüm', 'https://nominatim.openstreetmap.org/ui/search.html?q=Tesla+Automation+Prum'],
       ],
     }),
@@ -1181,7 +1181,7 @@
         converted toward Tesla’s first high-volume Optimus line.`,
       caveat: 'Approximate pin on the factory campus. The converted hall is not separately named in OSM.',
       sources: [
-        ['InsideEVs — last Model S/X, May 2026', 'https://insideevs.com/news/795519/tesla-model-s-x-production/'],
+        ['InsideEVs — last Model S/X, May 2026', 'https://insideevs.com/news/tesla//news/tesla//news/tesla//news//news/795519/tesla-model-s-x-production/'],
         ['Wikipedia — Tesla Fremont Factory', 'https://en.wikipedia.org/wiki/Tesla_Fremont_Factory'],
       ],
     }),

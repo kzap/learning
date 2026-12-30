@@ -5,6 +5,7 @@
   window.DATACENTER_US_SITES = [
     {
       id: "eq-ashburn",
+      geometry_source: "osm_campus",
       cluster: "ashburn",
       company: "equinix",
       category: "datacenter",
@@ -21,17 +22,19 @@
       city: "Ashburn, VA",
       region: "Virginia",
       power: "Campus MW not published as a single figure",
-      land: "Multiple IBX buildings in Data Center Alley",
+      land: "Filigree Court campus: 31.9 acres \u00b7 1,375,021 sq ft \u00b7 10 buildings (Loudoun County GIS, Sept 2026)",
       tenants: "Carrier-neutral interconnection; cloud on-ramps",
       grid: "Dominion Energy; Loudoun County is the densest US interconnection market",
       size: "Ashburn, Loudoun County, VA",
       detail: "Equinix operates a dense cluster of Ashburn IBX data centers that anchor Data Center Alley, the largest interconnection market in the United States.",
       sources: [
-        ["OSM Nominatim — Equinix Ashburn", "https://nominatim.openstreetmap.org/ui/search.html?q=Equinix+Ashburn"],
+        ["United Loudoun \u2014 Equinix Filigree Court campus", "https://unitedloudoun.org/data/data-centers/equinix"],
+        ["Equinix \u2014 Ashburn data centers", "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers"],
       ],
     },
     {
       id: "dlr-ashburn",
+      geometry_source: "osm_campus",
       cluster: "ashburn",
       company: "digitalrealty",
       category: "datacenter",
@@ -47,18 +50,20 @@
       latlng: [39.007636, -77.467472],
       city: "Ashburn, VA",
       region: "Virginia",
-      power: "Not published as a campus total",
-      land: "Multiple Ashburn data halls",
+      power: "230 MW campus capacity cited by Highland Associates after the Enterprise substation",
+      land: "Digital Ashburn campus: nearly 2 million sq ft; Highland Associates cites 98 acres and 1.7 million sq ft",
       tenants: "Hyperscale and enterprise colocation",
       grid: "Dominion Energy",
       size: "Ashburn, VA",
       detail: "Digital Realty's Ashburn portfolio is one of the core wholesale/colocation footprints in Northern Virginia.",
       sources: [
-        ["OSM Nominatim — Digital Realty Ashburn", "https://nominatim.openstreetmap.org/ui/search.html?q=Digital+Realty+Ashburn"],
+        ["Digital Realty \u2014 Northern Virginia data centers", "https://www.digitalrealty.com/data-centers/americas/northern-virginia"],
+        ["Digital Realty \u2014 Digital Ashburn virtual tour", "https://www.digitalrealty.com/resources/videos/digital-ashburn-virtual-tour"],
       ],
     },
     {
       id: "aws-ashburn",
+      geometry_source: "point_only",
       cluster: "ashburn",
       company: "aws",
       category: "datacenter",
@@ -86,6 +91,7 @@
     },
     {
       id: "qts-ashburn",
+      geometry_source: "point_only",
       cluster: "ashburn",
       company: "qts",
       category: "datacenter",
@@ -113,6 +119,7 @@
     },
     {
       id: "vantage-ashburn",
+      geometry_source: "point_only",
       cluster: "ashburn",
       company: "vantage",
       category: "datacenter",
@@ -135,11 +142,12 @@
       size: "Ashburn, VA",
       detail: "Vantage operates wholesale data-center capacity in the Ashburn market.",
       sources: [
-        ["Vantage — North America campuses", "https://vantage-dc.com/"],
+        ["Vantage — North America campuses", "https://vantage-dc.com/data-center-locations/north-america/"],
       ],
     },
     {
       id: "cloudhq-ashburn",
+      geometry_source: "point_only",
       cluster: "ashburn",
       company: "cloudhq",
       category: "datacenter",
@@ -167,6 +175,7 @@
     },
     {
       id: "manassas-dc",
+      geometry_source: "point_only",
       cluster: "nova",
       company: "digitalrealty",
       category: "datacenter",
@@ -189,11 +198,12 @@
       size: "Manassas, VA",
       detail: "Manassas is the western extension of the Northern Virginia data-center market, with several wholesale and colocation campuses.",
       sources: [
-        ["Prince William County — data centers", "https://www.pwcva.gov/"],
+        ["Prince William County — data centers", "https://www.pwcgov.org/government/dept/planning/Pages/Data-Centers.aspx"],
       ],
     },
     {
       id: "pw-digital-gateway",
+      geometry_source: "point_only",
       cluster: "nova",
       company: "qts",
       category: "datacenter",
@@ -222,6 +232,7 @@
     },
     {
       id: "culpeper-dc",
+      geometry_source: "point_only",
       cluster: "culpeper",
       company: "aws",
       category: "datacenter",
@@ -244,11 +255,12 @@
       size: "Culpeper, VA",
       detail: "Culpeper hosts a Northern Virginia spillover cloud cluster used by AWS and other operators.",
       sources: [
-        ["Culpeper County economic development", "https://web.culpepercounty.gov/"],
+        ["Culpeper County economic development", "https://web.culpepercounty.gov/economicdevelopment"],
       ],
     },
     {
       id: "meta-henrico",
+      geometry_source: "osm_campus",
       cluster: "richmond",
       company: "meta",
       category: "datacenter",
@@ -270,12 +282,15 @@
       grid: "Dominion Energy",
       size: "Portugee Road area, Henrico County, VA",
       detail: "Meta's Henrico County data center serves the Richmond market, east of the Northern Virginia cluster.",
+      investment: "$1 billion+",
+      workforce: "200+ operational jobs",
       sources: [
-        ["OSM Nominatim — Meta Henrico", "https://nominatim.openstreetmap.org/ui/search.html?q=Meta+data+center+Henrico"],
+        ["Meta \u2014 US data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "qts-richmond",
+      geometry_source: "point_only",
       cluster: "richmond",
       company: "qts",
       category: "datacenter",
@@ -291,18 +306,19 @@
       latlng: [37.487385, -77.246375],
       city: "Sandston / Henrico, VA",
       region: "Virginia",
-      power: "Not published",
-      land: "Richmond wholesale campus",
+      power: "238 MW critical campus capacity",
+      land: "207-acre campus \u00b7 2.3 million sq ft current space \u00b7 master-planned for 6 facilities",
       tenants: "Hyperscale and enterprise",
       grid: "Dominion Energy",
       size: "6000 Technology Blvd area, Sandston, VA",
       detail: "QTS Richmond is a large wholesale campus in the Richmond / Henrico market.",
       sources: [
-        ["OSM Nominatim — QTS Richmond", "https://nominatim.openstreetmap.org/ui/search.html?q=QTS+Richmond"],
+        ["QTS \u2014 Richmond 1 campus", "https://q.com/data-centers/richmond-1/"],
       ],
     },
     {
       id: "stargate-abilene",
+      geometry_source: "osm_campus",
       cluster: "abilene",
       company: "crusoe",
       category: "datacenter",
@@ -331,6 +347,7 @@
     },
     {
       id: "crusoe-abilene-ms",
+      geometry_source: "point_only",
       cluster: "abilene",
       company: "microsoft",
       category: "datacenter",
@@ -358,6 +375,7 @@
     },
     {
       id: "google-midlothian",
+      geometry_source: "osm_campus",
       cluster: "dfw",
       company: "google",
       category: "datacenter",
@@ -380,11 +398,12 @@
       size: "Midlothian, Ellis County, TX",
       detail: "Google's Midlothian campus is a major DFW-area hyperscale site.",
       sources: [
-        ["OSM Nominatim — Google Midlothian", "https://nominatim.openstreetmap.org/ui/search.html?q=Google+data+center+Midlothian"],
+        ["Google Data Centers \u2014 Texas", "https://datacenters.google/locations/texas/"],
       ],
     },
     {
       id: "ms-dfw",
+      geometry_source: "point_only",
       cluster: "dfw",
       company: "microsoft",
       category: "datacenter",
@@ -407,11 +426,12 @@
       size: "Dallas–Fort Worth, TX",
       detail: "Microsoft operates a multi-building Azure footprint across the DFW market.",
       sources: [
-        ["Microsoft — datacenter regions", "https://datacenters.microsoft.com/"],
+        ["Microsoft — datacenter regions", "https://datacenters.microsoft.com/globe/explore"],
       ],
     },
     {
       id: "compass-red-oak",
+      geometry_source: "point_only",
       cluster: "dfw",
       company: "compass",
       category: "datacenter",
@@ -439,6 +459,7 @@
     },
     {
       id: "qts-dfw",
+      geometry_source: "point_only",
       cluster: "dfw",
       company: "qts",
       category: "datacenter",
@@ -466,6 +487,7 @@
     },
     {
       id: "eq-dallas",
+      geometry_source: "point_only",
       cluster: "dfw",
       company: "equinix",
       category: "datacenter",
@@ -493,6 +515,7 @@
     },
     {
       id: "meta-temple",
+      geometry_source: "osm_campus",
       cluster: "temple",
       company: "meta",
       category: "datacenter",
@@ -514,12 +537,15 @@
       grid: "Oncor / ERCOT",
       size: "Temple, Bell County, TX",
       detail: "Meta's Temple, Texas data center sits on the I-35 corridor between Austin and DFW.",
+      investment: "$1.2 billion",
+      workforce: "~100 operational jobs",
       sources: [
-        ["OSM Nominatim — Meta Temple", "https://nominatim.openstreetmap.org/ui/search.html?q=Meta+data+center+Temple"],
+        ["Meta \u2014 US data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "ms-san-antonio",
+      geometry_source: "osm_campus",
       cluster: "sanantonio",
       company: "microsoft",
       category: "datacenter",
@@ -542,11 +568,12 @@
       size: "San Antonio, TX",
       detail: "Microsoft operates Azure capacity in San Antonio, a long-standing Texas cloud market.",
       sources: [
-        ["Microsoft — datacenter regions", "https://datacenters.microsoft.com/"],
+        ["Microsoft — datacenter regions", "https://datacenters.microsoft.com/globe/explore"],
       ],
     },
     {
       id: "cyrusone-sa",
+      geometry_source: "point_only",
       cluster: "sanantonio",
       company: "cyrusone",
       category: "datacenter",
@@ -574,6 +601,7 @@
     },
     {
       id: "meta-el-paso",
+      geometry_source: "point_only",
       cluster: "elpaso",
       company: "meta",
       category: "datacenter",
@@ -595,13 +623,15 @@
       grid: "El Paso Electric up to 1.0–1.4 GW; 366 MW McCloud gas bridge approved Dec 2026",
       size: "7001 Stan Roberts Sr Ave, El Paso, TX",
       detail: "Meta broke ground in October 2025. The campus is under construction toward 1 GW, with a BlackRock-affiliated JV financing the build and rent commencement targeted for December 2028.",
+      investment: "$10 billion+",
       sources: [
-        ["Meta — El Paso expansion to 1 GW", "https://datacenters.atmeta.com/2026/03/big-things-are-happening-el-paso/"],
-        ["TexasDataCenter.org — El Paso Meta record", "https://texasdatacenter.org/facility/meta-el-paso-data-center-el-paso/"],
+        ["Meta \u2014 El Paso expansion to 1 GW", "https://datacenters.atmeta.com/2026/03/big-things-are-happening-el-paso/"],
+        ["Meta \u2014 US data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "vantage-frontier",
+      geometry_source: "point_only",
       cluster: "abilene",
       company: "vantage",
       category: "datacenter",
@@ -624,11 +654,12 @@
       size: "PR 1604, Shackelford County, TX",
       detail: "Vantage's $25B+ Frontier campus is under construction west of Fort Worth. First buildings were scheduled for 2026–2027 delivery, with the full 10-building campus phased through 2028.",
       sources: [
-        ["Vantage — Frontier announcement", "https://vantage-dc.com/news/vantage-data-centers-unveils-plans-for-frontier-a-25b-mega-campus-in-texas-to-meet-unprecedented-ai-demand/"],
+        ["Vantage — Frontier announcement", "https://vantage-dc.com/data-center-locations/north-america/news/vantage-data-centers-unveils-plans-for-frontier-a-25b-mega-campus-in-texas-to-meet-unprecedented-ai-demand/"],
       ],
     },
     {
       id: "matador-amarillo",
+      geometry_source: "point_only",
       cluster: "amarillo",
       company: "fermi",
       category: "datacenter",
@@ -657,6 +688,7 @@
     },
     {
       id: "colossus-memphis",
+      geometry_source: "osm_campus",
       cluster: "memphis",
       company: "xai",
       category: "datacenter",
@@ -684,6 +716,7 @@
     },
     {
       id: "colossus2-memphis",
+      geometry_source: "point_only",
       cluster: "memphis",
       company: "xai",
       category: "datacenter",
@@ -712,6 +745,7 @@
     },
     {
       id: "meta-hyperion",
+      geometry_source: "point_only",
       cluster: "louisiana",
       company: "meta",
       category: "datacenter",
@@ -736,12 +770,13 @@
       workforce: "7,500 peak construction · 1,000 operational roles",
       detail: "Meta's largest planned campus. Groundbreaking was December 2024. In July 2026 Meta expanded Hyperion to 5 GW and more than $50 billion, with completion targeted around 2030.",
       sources: [
-        ["Meta — Richland Parish expansion, July 2026", "https://datacenters.atmeta.com/2026/07/deepening-our-investment-in-richland-parish-louisiana/"],
-        ["Louisiana Economic Development — $50B Meta project", "https://www.opportunitylouisiana.gov/news/meta-commits-more-than-50-billion-for-north-louisiana-project-becoming-one-of-the-largest-data-centers-in-history"],
+        ["Meta \u2014 Richland Parish expansion, July 2026", "https://datacenters.atmeta.com/2026/07/deepening-our-investment-in-richland-parish-louisiana/"],
+        ["Meta \u2014 US data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "google-douglasville",
+      geometry_source: "point_only",
       cluster: "atlanta",
       company: "google",
       category: "datacenter",
@@ -764,11 +799,12 @@
       size: "Douglasville, GA",
       detail: "Google's Douglasville campus is a long-standing Atlanta-west hyperscale site.",
       sources: [
-        ["Google — data center locations", "https://www.google.com/about/datacenters/"],
+        ["Google Data Centers \u2014 Douglas County, Georgia", "https://datacenters.google/locations/georgia/"],
       ],
     },
     {
       id: "meta-social-circle",
+      geometry_source: "point_only",
       cluster: "atlanta",
       company: "meta",
       category: "datacenter",
@@ -790,12 +826,15 @@
       grid: "Georgia Power / Walton EMC area",
       size: "Stanton Springs, Social Circle, GA",
       detail: "Meta's Stanton Springs data center east of Atlanta.",
+      investment: "$1.5 billion+",
+      workforce: "200+ operational jobs",
       sources: [
-        ["OSM Nominatim — Meta Stanton Springs", "https://nominatim.openstreetmap.org/ui/search.html?q=Meta+Social+Circle"],
+        ["Meta \u2014 US data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "qts-atlanta",
+      geometry_source: "point_only",
       cluster: "atlanta",
       company: "qts",
       category: "datacenter",
@@ -823,6 +862,7 @@
     },
     {
       id: "switch-atlanta",
+      geometry_source: "point_only",
       cluster: "atlanta",
       company: "switch",
       category: "datacenter",
@@ -845,11 +885,12 @@
       size: "Atlanta, GA",
       detail: "Switch operates an Atlanta-area campus as part of its eastern US expansion.",
       sources: [
-        ["Switch", "https://www.switch.com/"],
+        ["Switch", "https://www.switch.com/switch-campuses/"],
       ],
     },
     {
       id: "ms-atlanta",
+      geometry_source: "point_only",
       cluster: "atlanta",
       company: "microsoft",
       category: "datacenter",
@@ -872,11 +913,12 @@
       size: "Atlanta, GA",
       detail: "Microsoft operates Azure capacity in the Atlanta market.",
       sources: [
-        ["Microsoft — datacenter regions", "https://datacenters.microsoft.com/"],
+        ["Microsoft — datacenter regions", "https://datacenters.microsoft.com/globe/explore"],
       ],
     },
     {
       id: "aws-new-albany",
+      geometry_source: "point_only",
       cluster: "newalbany",
       company: "aws",
       category: "datacenter",
@@ -904,6 +946,7 @@
     },
     {
       id: "meta-new-albany",
+      geometry_source: "osm_campus",
       cluster: "newalbany",
       company: "meta",
       category: "datacenter",
@@ -925,12 +968,15 @@
       grid: "AEP Ohio",
       size: "New Albany, OH",
       detail: "Meta's New Albany campus sits in the same Licking County cluster as AWS and Google.",
+      investment: "$1.5 billion+",
+      workforce: "300+ operational jobs",
       sources: [
-        ["OSM Nominatim — Meta New Albany", "https://nominatim.openstreetmap.org/ui/search.html?q=Meta+data+center+New+Albany"],
+        ["Meta \u2014 US data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "google-new-albany",
+      geometry_source: "osm_campus",
       cluster: "newalbany",
       company: "google",
       category: "datacenter",
@@ -958,6 +1004,7 @@
     },
     {
       id: "ms-columbus",
+      geometry_source: "point_only",
       cluster: "newalbany",
       company: "microsoft",
       category: "datacenter",
@@ -980,11 +1027,12 @@
       size: "Columbus, OH",
       detail: "Microsoft operates Azure capacity in the Columbus market alongside the New Albany hyperscale cluster.",
       sources: [
-        ["Microsoft — datacenter regions", "https://datacenters.microsoft.com/"],
+        ["Microsoft — datacenter regions", "https://datacenters.microsoft.com/globe/explore"],
       ],
     },
     {
       id: "meta-huntsville",
+      geometry_source: "point_only",
       cluster: "huntsville",
       company: "meta",
       category: "datacenter",
@@ -1006,12 +1054,15 @@
       grid: "Huntsville Utilities / TVA",
       size: "Huntsville, AL",
       detail: "Meta's Huntsville data center serves the Tennessee Valley market.",
+      investment: "$1.5 billion+",
+      workforce: "300+ operational jobs",
       sources: [
-        ["OSM Nominatim — Meta Huntsville", "https://nominatim.openstreetmap.org/ui/search.html?q=Meta+data+center+Huntsville"],
+        ["Meta \u2014 US data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "apple-maiden",
+      geometry_source: "point_only",
       cluster: "nc",
       company: "apple",
       category: "datacenter",
@@ -1028,17 +1079,19 @@
       city: "Maiden, NC",
       region: "North Carolina",
       power: "Not published",
-      land: "Maiden campus",
+      land: "183-acre campus \u00b7 more than 1 million sq ft across multiple buildings; 237,600 sq ft expansion announced 2025",
       tenants: "iCloud and Apple services",
       grid: "Duke Energy",
       size: "Maiden, NC",
       detail: "Apple's Maiden, North Carolina data center is one of the company's original East Coast campuses.",
       sources: [
-        ["Apple — Maiden data center", "https://www.apple.com/environment/"],
+        ["Baxtel \u2014 Apple Maiden 1", "https://baxtel.com/data-center/apple-maiden-1"],
+        ["DCD \u2014 Apple $175m Maiden expansion, April 2025", "https://www.datacenterdynamics.com/en/news/apple-to-invest-175m-in-expanding-north-carolina-data-center/"],
       ],
     },
     {
       id: "google-lenoir",
+      geometry_source: "point_only",
       cluster: "nc",
       company: "google",
       category: "datacenter",
@@ -1061,11 +1114,12 @@
       size: "Lenoir, Caldwell County, NC",
       detail: "Google's Lenoir campus is a long-running North Carolina hyperscale site.",
       sources: [
-        ["OSM Nominatim — Google Lenoir", "https://nominatim.openstreetmap.org/ui/search.html?q=Google+Lenoir"],
+        ["Google Data Centers \u2014 Lenoir, North Carolina", "https://datacenters.google/locations/north-carolina/"],
       ],
     },
     {
       id: "ms-fairwater",
+      geometry_source: "point_only",
       cluster: "wisconsin",
       company: "microsoft",
       category: "datacenter",
@@ -1093,6 +1147,7 @@
     },
     {
       id: "vantage-port-washington",
+      geometry_source: "point_only",
       cluster: "wisconsin",
       company: "vantage",
       category: "datacenter",
@@ -1115,11 +1170,12 @@
       size: "Port Washington, WI",
       detail: "A planned Wisconsin AI campus associated with Vantage and Oracle reporting. Treat as planned until buildings are under construction.",
       sources: [
-        ["Local reporting — Port Washington data center plans", "https://www.wpr.org/"],
+        ["Local reporting — Port Washington data center plans", "https://www.wpr.org/news"],
       ],
     },
     {
       id: "aws-new-carlisle",
+      geometry_source: "point_only",
       cluster: "indiana",
       company: "aws",
       category: "datacenter",
@@ -1147,6 +1203,7 @@
     },
     {
       id: "meta-lebanon",
+      geometry_source: "point_only",
       cluster: "indiana",
       company: "meta",
       category: "datacenter",
@@ -1168,12 +1225,15 @@
       grid: "Duke Energy Indiana",
       size: "Lebanon, Boone County, IN",
       detail: "Meta's Lebanon, Indiana campus is under construction as part of the company's Midwest expansion.",
+      investment: "$10 billion+",
+      workforce: "~300 operational jobs",
       sources: [
-        ["Meta — data center locations", "https://datacenters.atmeta.com/"],
+        ["Meta \u2014 US data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "google-fort-wayne",
+      geometry_source: "point_only",
       cluster: "indiana",
       company: "google",
       category: "datacenter",
@@ -1201,6 +1261,7 @@
     },
     {
       id: "meta-altoona",
+      geometry_source: "point_only",
       cluster: "iowa",
       company: "meta",
       category: "datacenter",
@@ -1222,12 +1283,15 @@
       grid: "MidAmerican Energy",
       size: "Altoona, IA",
       detail: "Meta's Altoona campus is part of the Des Moines metro data-center cluster.",
+      investment: "$2.5 billion+",
+      workforce: "400+ operational jobs",
       sources: [
-        ["OSM Nominatim — Meta Altoona", "https://nominatim.openstreetmap.org/ui/search.html?q=Meta+data+center+Altoona"],
+        ["Meta \u2014 US data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "ms-west-des-moines",
+      geometry_source: "point_only",
       cluster: "iowa",
       company: "microsoft",
       category: "datacenter",
@@ -1250,11 +1314,12 @@
       size: "West Des Moines, IA",
       detail: "Microsoft's West Des Moines campus is a long-standing Midwest Azure region.",
       sources: [
-        ["Microsoft — datacenter regions", "https://datacenters.microsoft.com/"],
+        ["Microsoft — datacenter regions", "https://datacenters.microsoft.com/globe/explore"],
       ],
     },
     {
       id: "apple-waukee",
+      geometry_source: "osm_campus",
       cluster: "iowa",
       company: "apple",
       category: "datacenter",
@@ -1282,6 +1347,7 @@
     },
     {
       id: "google-papillion",
+      geometry_source: "point_only",
       cluster: "omaha",
       company: "google",
       category: "datacenter",
@@ -1309,6 +1375,7 @@
     },
     {
       id: "meta-papillion",
+      geometry_source: "osm_campus",
       cluster: "omaha",
       company: "meta",
       category: "datacenter",
@@ -1330,12 +1397,15 @@
       grid: "OPPD",
       size: "Papillion, NE",
       detail: "Meta's Sarpy County / Papillion campus sits next to Google in the Omaha metro.",
+      investment: "$2.5 billion+",
+      workforce: "300+ operational jobs",
       sources: [
-        ["OSM Nominatim — Meta Papillion", "https://nominatim.openstreetmap.org/ui/search.html?q=Meta+data+center+Papillion"],
+        ["Meta \u2014 US data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "meta-dekalb",
+      geometry_source: "osm_campus",
       cluster: "chicago",
       company: "meta",
       category: "datacenter",
@@ -1357,12 +1427,15 @@
       grid: "ComEd",
       size: "DeKalb, IL",
       detail: "Meta's DeKalb campus is the company's large Chicago-west hyperscale site.",
+      investment: "$1 billion+",
+      workforce: "200+ operational jobs",
       sources: [
-        ["OSM Nominatim — Meta DeKalb", "https://nominatim.openstreetmap.org/ui/search.html?q=Meta+data+center+DeKalb"],
+        ["Meta \u2014 US data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "dlr-chicago",
+      geometry_source: "point_only",
       cluster: "chicago",
       company: "digitalrealty",
       category: "datacenter",
@@ -1385,11 +1458,12 @@
       size: "Chicago, IL",
       detail: "Digital Realty operates a major Chicago colocation portfolio.",
       sources: [
-        ["Digital Realty — Chicago", "https://www.digitalrealty.com/"],
+        ["Digital Realty — Chicago", "https://www.digitalrealty.com/data-centers"],
       ],
     },
     {
       id: "eq-chicago",
+      geometry_source: "point_only",
       cluster: "chicago",
       company: "equinix",
       category: "datacenter",
@@ -1417,6 +1491,7 @@
     },
     {
       id: "elk-grove-dc",
+      geometry_source: "point_only",
       cluster: "chicago",
       company: "digitalrealty",
       category: "datacenter",
@@ -1444,6 +1519,7 @@
     },
     {
       id: "meta-kansas-city",
+      geometry_source: "osm_campus",
       cluster: "kc",
       company: "meta",
       category: "datacenter",
@@ -1465,12 +1541,15 @@
       grid: "Evergy",
       size: "Kansas City, MO",
       detail: "Meta's Kansas City campus is a Midwest hyperscale site.",
+      investment: "$1.2 billion+",
+      workforce: "100+ operational jobs",
       sources: [
-        ["OSM Nominatim — Meta Kansas City", "https://nominatim.openstreetmap.org/ui/search.html?q=Meta+data+center+Kansas+City"],
+        ["Meta \u2014 US data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "meta-mesa",
+      geometry_source: "osm_campus",
       cluster: "phoenix",
       company: "meta",
       category: "datacenter",
@@ -1492,12 +1571,15 @@
       grid: "SRP",
       size: "Mesa, AZ",
       detail: "Meta's Mesa campus is a core Phoenix-east hyperscale site.",
+      investment: "$1 billion+",
+      workforce: "200+ operational jobs",
       sources: [
-        ["OSM Nominatim — Meta Mesa", "https://nominatim.openstreetmap.org/ui/search.html?q=Meta+data+center+Mesa"],
+        ["Meta \u2014 US data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "apple-mesa",
+      geometry_source: "point_only",
       cluster: "phoenix",
       company: "apple",
       category: "datacenter",
@@ -1525,6 +1607,7 @@
     },
     {
       id: "ms-goodyear",
+      geometry_source: "osm_campus",
       cluster: "phoenix",
       company: "microsoft",
       category: "datacenter",
@@ -1552,6 +1635,7 @@
     },
     {
       id: "vantage-phoenix",
+      geometry_source: "osm_campus",
       cluster: "phoenix",
       company: "vantage",
       category: "datacenter",
@@ -1574,11 +1658,12 @@
       size: "Phoenix, AZ",
       detail: "Vantage operates wholesale capacity in the Phoenix market.",
       sources: [
-        ["Vantage — North America", "https://vantage-dc.com/"],
+        ["Vantage — North America", "https://vantage-dc.com/data-center-locations/north-america/"],
       ],
     },
     {
       id: "qts-phoenix",
+      geometry_source: "osm_campus",
       cluster: "phoenix",
       company: "qts",
       category: "datacenter",
@@ -1601,11 +1686,12 @@
       size: "Phoenix, AZ",
       detail: "QTS operates wholesale data-center capacity in Phoenix.",
       sources: [
-        ["QTS — locations", "https://q.com/"],
+        ["QTS — locations", "https://q.com/data-centers/"],
       ],
     },
     {
       id: "tract-buckeye",
+      geometry_source: "osm_campus",
       cluster: "phoenix",
       company: "tract",
       category: "datacenter",
@@ -1628,11 +1714,12 @@
       size: "Buckeye, AZ",
       detail: "Tract is a data-center land developer assembling powered or power-ready sites in Buckeye and other markets.",
       sources: [
-        ["Tract", "https://www.tract.com/"],
+        ["Tract", "https://www.tract.com/about"],
       ],
     },
     {
       id: "switch-citadel",
+      geometry_source: "point_only",
       cluster: "reno",
       company: "switch",
       category: "datacenter",
@@ -1655,11 +1742,12 @@
       size: "Tahoe Reno Industrial Center, NV",
       detail: "Switch Citadel is one of the largest data-center campuses in the world by planned floor area, at the Tahoe Reno Industrial Center.",
       sources: [
-        ["Switch — Citadel", "https://www.switch.com/"],
+        ["Switch — Citadel", "https://www.switch.com/switch-campuses/"],
       ],
     },
     {
       id: "google-reno",
+      geometry_source: "point_only",
       cluster: "reno",
       company: "google",
       category: "datacenter",
@@ -1687,6 +1775,7 @@
     },
     {
       id: "apple-reno",
+      geometry_source: "point_only",
       cluster: "reno",
       company: "apple",
       category: "datacenter",
@@ -1714,6 +1803,7 @@
     },
     {
       id: "tract-reno",
+      geometry_source: "point_only",
       cluster: "reno",
       company: "tract",
       category: "datacenter",
@@ -1741,6 +1831,7 @@
     },
     {
       id: "switch-supernap",
+      geometry_source: "point_only",
       cluster: "vegas",
       company: "switch",
       category: "datacenter",
@@ -1756,18 +1847,20 @@
       latlng: [36.070000, -115.170000],
       city: "Las Vegas, NV",
       region: "Nevada",
-      power: "Not published as a current campus total",
-      land: "Core Campus / SuperNAP",
+      power: "315 MW critical power reported after Las Vegas 10 opened in 2017",
+      land: "Core Campus / SuperNAP: more than 2 million sq ft after Las Vegas 10; later expansion plans published separately",
       tenants: "Enterprise, cloud, government",
       grid: "NV Energy",
       size: "Las Vegas, NV",
       detail: "Switch SuperNAP is the company's original Las Vegas campus and a major western interconnection site.",
       sources: [
-        ["Switch — SuperNAP", "https://www.switch.com/"],
+        ["Data Center Frontier \u2014 Switch Las Vegas campus to 2 million sq ft", "https://www.datacenterfrontier.com/cloud/article/11430710/switch-expands-again-boosting-las-vegas-campus-to-2-million-sf"],
+        ["Guinness World Records \u2014 largest data centre complex", "https://www.guinnessworldrecords.com/world-records/381820-largest-data-centre-complex"],
       ],
     },
     {
       id: "meta-eagle-mountain",
+      geometry_source: "osm_campus",
       cluster: "utah",
       company: "meta",
       category: "datacenter",
@@ -1789,12 +1882,15 @@
       grid: "Rocky Mountain Power",
       size: "Eagle Mountain, UT",
       detail: "Meta's Eagle Mountain campus is the company's Utah hyperscale site.",
+      investment: "$3 billion+",
+      workforce: "300+ operational jobs",
       sources: [
-        ["OSM Nominatim — Meta Eagle Mountain", "https://nominatim.openstreetmap.org/ui/search.html?q=Meta+data+center+Eagle+Mountain"],
+        ["Meta \u2014 US data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "meta-hillsboro",
+      geometry_source: "point_only",
       cluster: "oregon",
       company: "meta",
       category: "datacenter",
@@ -1817,11 +1913,12 @@
       size: "Hillsboro, OR",
       detail: "Meta operates a Hillsboro campus in the Portland-west data-center cluster.",
       sources: [
-        ["Meta — data center locations", "https://datacenters.atmeta.com/"],
+        ["Meta — data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "google-dalles",
+      geometry_source: "osm_campus",
       cluster: "oregon",
       company: "google",
       category: "datacenter",
@@ -1844,11 +1941,12 @@
       size: "The Dalles, OR",
       detail: "Google's The Dalles campus was one of the company's first large data centers, sited for Columbia River hydro and fiber.",
       sources: [
-        ["OSM Nominatim — Google The Dalles", "https://nominatim.openstreetmap.org/ui/search.html?q=Google+The+Dalles"],
+        ["Google Data Centers \u2014 The Dalles, Oregon", "https://datacenters.google/locations/oregon/"],
       ],
     },
     {
       id: "meta-prineville",
+      geometry_source: "point_only",
       cluster: "oregon",
       company: "meta",
       category: "datacenter",
@@ -1865,17 +1963,22 @@
       city: "Prineville, OR",
       region: "Oregon",
       power: "Not published",
-      land: "Prineville campus",
+      land: "11-building campus \u00b7 nearly 4.6 million sq ft; Oregon analysis cites ~363 acres",
       tenants: "Meta compute",
       grid: "Pacific Power",
       size: "Prineville, OR",
       detail: "Meta's Prineville campus was the company's first owned data center.",
+      investment: "More than $2 billion",
+      workforce: "350+ operational jobs",
       sources: [
-        ["Meta — Prineville", "https://datacenters.atmeta.com/"],
+        ["Meta \u2014 Prineville expansion, March 2021", "https://datacenters.atmeta.com/2021/03/facebooks-prineville-data-center-is-growing-again/"],
+        ["Meta \u2014 Prineville 15 years", "https://datacenters.atmeta.com/prineville-15-years-of-investment/"],
+        ["Meta \u2014 US locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "dlr-hillsboro",
+      geometry_source: "point_only",
       cluster: "oregon",
       company: "digitalrealty",
       category: "datacenter",
@@ -1898,11 +2001,12 @@
       size: "Hillsboro, OR",
       detail: "Digital Realty operates Hillsboro capacity in the Portland-west cluster.",
       sources: [
-        ["Digital Realty — Hillsboro", "https://www.digitalrealty.com/"],
+        ["Digital Realty — Hillsboro", "https://www.digitalrealty.com/data-centers"],
       ],
     },
     {
       id: "qts-hillsboro",
+      geometry_source: "osm_campus",
       cluster: "oregon",
       company: "qts",
       category: "datacenter",
@@ -1930,6 +2034,7 @@
     },
     {
       id: "ms-quincy",
+      geometry_source: "osm_campus",
       cluster: "quincy",
       company: "microsoft",
       category: "datacenter",
@@ -1945,18 +2050,20 @@
       latlng: [47.234367, -119.853505],
       city: "Quincy, WA",
       region: "Washington",
-      power: "Not published",
-      land: "Quincy Azure campus",
+      power: "Hundreds of megawatts of IT equipment reported; exact current MW not published as a single official figure",
+      land: "270-acre Columbia Data Center campus \u00b7 about 800,000 sq ft reported by 2015\u20132016",
       tenants: "Azure",
       grid: "Grant County PUD Columbia River hydro",
       size: "Quincy, WA",
       detail: "Microsoft's Quincy campus is a long-standing Pacific Northwest Azure site powered by Columbia River hydro.",
       sources: [
-        ["Microsoft — datacenter regions", "https://datacenters.microsoft.com/"],
+        ["Wikipedia \u2014 Columbia Data Center", "https://en.wikipedia.org/wiki/Columbia_Data_Center"],
+        ["DCD \u2014 Inside Microsoft's Quincy data center", "https://www.datacenterdynamics.com/en/analysis/inside-microsofts-quincy-data-center/"],
       ],
     },
     {
       id: "sabey-quincy",
+      geometry_source: "point_only",
       cluster: "quincy",
       company: "sabey",
       category: "datacenter",
@@ -1972,18 +2079,20 @@
       latlng: [47.233000, -119.853000],
       city: "Quincy, WA",
       region: "Washington",
-      power: "Not published",
-      land: "Intergate Quincy campus",
+      power: "123 MW critical capacity stated for SDC Quincy",
+      land: "Original Intergate.Quincy plan: 40 acres \u00b7 about 525,000\u2013530,000 sq ft across later buildings",
       tenants: "Cloud and enterprise colocation",
       grid: "Grant County PUD",
       size: "Quincy, WA",
       detail: "Sabey's Intergate Quincy campus is a major wholesale/colocation site next to the hyperscalers.",
       sources: [
-        ["Sabey — Quincy", "https://sabeydatacenters.com/"],
+        ["Data Center Knowledge \u2014 Sabey Quincy groundbreaking", "https://www.datacenterknowledge.com/business/sabey-breaks-ground-on-huge-quincy-project"],
+        ["Sabey \u2014 Quincy campus", "https://sabeydatacenters.com/data-centers/quincy-washington/"],
       ],
     },
     {
       id: "eq-santa-clara",
+      geometry_source: "osm_campus",
       cluster: "bay",
       company: "equinix",
       category: "datacenter",
@@ -2006,11 +2115,12 @@
       size: "Santa Clara, CA",
       detail: "Equinix Santa Clara is a core Silicon Valley interconnection campus.",
       sources: [
-        ["Equinix — Santa Clara", "https://www.equinix.com/"],
+        ["Equinix — Santa Clara", "https://www.equinix.com/data-centers"],
       ],
     },
     {
       id: "dlr-santa-clara",
+      geometry_source: "osm_campus",
       cluster: "bay",
       company: "digitalrealty",
       category: "datacenter",
@@ -2038,6 +2148,7 @@
     },
     {
       id: "coresite-santa-clara",
+      geometry_source: "point_only",
       cluster: "bay",
       company: "coresite",
       category: "datacenter",
@@ -2060,11 +2171,12 @@
       size: "Santa Clara, CA",
       detail: "CoreSite operates interconnection-focused data centers in Santa Clara.",
       sources: [
-        ["CoreSite", "https://www.coresite.com/"],
+        ["CoreSite", "https://www.coresite.com/data-centers"],
       ],
     },
     {
       id: "ms-cheyenne",
+      geometry_source: "point_only",
       cluster: "wyoming",
       company: "microsoft",
       category: "datacenter",
@@ -2092,6 +2204,7 @@
     },
     {
       id: "meta-cheyenne",
+      geometry_source: "point_only",
       cluster: "wyoming",
       company: "meta",
       category: "datacenter",
@@ -2113,12 +2226,15 @@
       grid: "Black Hills Energy",
       size: "Cheyenne, WY",
       detail: "Meta's Cheyenne campus is part of the Wyoming hyperscale cluster.",
+      investment: "$1.2 billion",
+      workforce: "~100 operational jobs",
       sources: [
-        ["Meta — data center locations", "https://datacenters.atmeta.com/"],
+        ["Meta \u2014 US data center locations", "https://datacenters.atmeta.com/us-locations/"],
       ],
     },
     {
       id: "aws-susquehanna",
+      geometry_source: "osm_campus",
       cluster: "pennsylvania",
       company: "talen",
       category: "datacenter",
@@ -2146,6 +2262,7 @@
     },
     {
       id: "homer-city",
+      geometry_source: "osm_campus",
       cluster: "pennsylvania",
       company: "aws",
       category: "datacenter",
@@ -2174,6 +2291,7 @@
     },
     {
       id: "secaucus-dc",
+      geometry_source: "point_only",
       cluster: "nj",
       company: "equinix",
       category: "datacenter",
@@ -2196,11 +2314,12 @@
       size: "Secaucus, NJ",
       detail: "Secaucus is a core New York metro interconnection market for finance and cloud.",
       sources: [
-        ["Equinix — New York metro", "https://www.equinix.com/"],
+        ["Equinix — New York metro", "https://www.equinix.com/data-centers"],
       ],
     },
     {
       id: "weehawken-dc",
+      geometry_source: "osm_campus",
       cluster: "nj",
       company: "digitalrealty",
       category: "datacenter",
@@ -2228,6 +2347,7 @@
     },
     {
       id: "buffalo-dc",
+      geometry_source: "point_only",
       cluster: "buffalo",
       company: "microsoft",
       category: "datacenter",
@@ -2250,11 +2370,12 @@
       size: "Buffalo, NY",
       detail: "Western New York hosts cloud and enterprise data centers drawn by hydro-backed NYPA power.",
       sources: [
-        ["Empire State Development", "https://esd.ny.gov/"],
+        ["Empire State Development", "https://esd.ny.gov/industries/tech"],
       ],
     },
     {
       id: "massena-dc",
+      geometry_source: "point_only",
       cluster: "massena",
       company: "other",
       category: "datacenter",
@@ -2277,7 +2398,7 @@
       size: "Massena, NY",
       detail: "Massena's data-center cluster grew around St. Lawrence hydro allocations. Tenant mix has shifted over time.",
       sources: [
-        ["NYPA — economic development power", "https://www.nypa.gov/"],
+        ["NYPA — economic development power", "https://www.nypa.gov/services/economic-development"],
       ],
     },
   ];

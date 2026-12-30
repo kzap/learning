@@ -303,6 +303,7 @@
   window.SPACE_SITES = [
     {
       id: "blue-kent",
+      geometry_source: "osm_campus",
       cluster: "kent",
       company: "blueorigin",
       category: "hq",
@@ -330,6 +331,7 @@
     },
     {
       id: "blue-huntsville",
+      geometry_source: "point_only",
       cluster: "huntsville",
       company: "blueorigin",
       category: "manufacturing",
@@ -357,6 +359,7 @@
     },
     {
       id: "blue-merritt",
+      geometry_source: "point_only",
       cluster: "cape",
       company: "blueorigin",
       category: "manufacturing",
@@ -379,11 +382,12 @@
       size: "Exploration Park, Merritt Island, FL",
       detail: "New Glenn manufacturing campus at Exploration Park next to Kennedy Space Center. Stages move from here to LC-36 for integration and launch.",
       sources: [
-        ["Blue Origin — facilities overview", "https://www.blueorigin.com/"],
+        ["Blue Origin — facilities overview", "https://www.blueorigin.com/about"],
       ],
     },
     {
       id: "blue-lc36",
+      geometry_source: "osm_campus",
       cluster: "cape",
       company: "blueorigin",
       category: "launch",
@@ -411,6 +415,7 @@
     },
     {
       id: "blue-corn-ranch",
+      geometry_source: "osm_campus",
       cluster: "texas_space",
       company: "blueorigin",
       category: "launch",
@@ -438,6 +443,7 @@
     },
     {
       id: "ula-centennial",
+      geometry_source: "point_only",
       cluster: "denver",
       company: "ula",
       category: "hq",
@@ -460,11 +466,12 @@
       size: "9501 E Panorama Cir, Centennial, CO 80112",
       detail: "United Launch Alliance headquarters. Atlas V is retiring; Vulcan Centaur is the current vehicle, with booster production in Decatur and East/West Coast pads.",
       sources: [
-        ["ULA — contact / HQ", "https://www.ulalaunch.com/contact"],
+        ["ULA — contact / HQ", "https://www.ulalaunch.com/aboutcontact"],
       ],
     },
     {
       id: "ula-decatur",
+      geometry_source: "point_only",
       cluster: "decatur",
       company: "ula",
       category: "manufacturing",
@@ -487,11 +494,12 @@
       size: "1000 ULA Drive, Decatur, AL",
       detail: "ULA's primary rocket manufacturing plant. Boosters ship by water and road to Cape Canaveral and Vandenberg.",
       sources: [
-        ["ULA — Decatur factory", "https://www.ulalaunch.com/"],
+        ["ULA — Decatur factory", "https://www.ulalaunch.com/about"],
       ],
     },
     {
       id: "ula-slc41",
+      geometry_source: "osm_campus",
       cluster: "cape",
       company: "ula",
       category: "launch",
@@ -519,6 +527,7 @@
     },
     {
       id: "ula-slc3e",
+      geometry_source: "osm_campus",
       cluster: "vandenberg_x",
       company: "ula",
       category: "launch",
@@ -546,6 +555,7 @@
     },
     {
       id: "relativity-lb",
+      geometry_source: "osm_campus",
       cluster: "socal",
       company: "relativity",
       category: "hq",
@@ -573,6 +583,7 @@
     },
     {
       id: "relativity-stennis",
+      geometry_source: "point_only",
       cluster: "stennis",
       company: "relativity",
       category: "launch",
@@ -600,6 +611,7 @@
     },
     {
       id: "relativity-lc16",
+      geometry_source: "osm_campus",
       cluster: "cape",
       company: "relativity",
       category: "launch",
@@ -627,6 +639,7 @@
     },
     {
       id: "firefly-cedar-park",
+      geometry_source: "point_only",
       cluster: "austin_space",
       company: "firefly",
       category: "hq",
@@ -649,11 +662,12 @@
       size: "Cedar Park, TX headquarters",
       detail: "Firefly headquarters and engineering. Alpha flies from Vandenberg; lunar lander and medium-lift work is centered in Central Texas.",
       sources: [
-        ["Firefly Aerospace", "https://fireflyspace.com/"],
+        ["Firefly Aerospace", "https://fireflyspace.com/about/"],
       ],
     },
     {
       id: "firefly-briggs",
+      geometry_source: "point_only",
       cluster: "austin_space",
       company: "firefly",
       category: "launch",
@@ -681,6 +695,7 @@
     },
     {
       id: "firefly-slc2w",
+      geometry_source: "osm_campus",
       cluster: "vandenberg_x",
       company: "firefly",
       category: "launch",
@@ -708,6 +723,7 @@
     },
     {
       id: "stoke-kent",
+      geometry_source: "osm_campus",
       cluster: "kent",
       company: "stoke",
       category: "hq",
@@ -735,6 +751,7 @@
     },
     {
       id: "stoke-moses-lake",
+      geometry_source: "osm_campus",
       cluster: "moses_lake",
       company: "stoke",
       category: "launch",
@@ -757,11 +774,12 @@
       size: "Moses Lake / Grant County International Airport area",
       detail: "Stoke's Washington test site for hop tests and stage development, away from the Kent factory.",
       sources: [
-        ["Stoke Space", "https://www.stokespace.com/"],
+        ["Stoke Space", "https://www.stokespace.com/nova/"],
       ],
     },
     {
       id: "stoke-lc14",
+      geometry_source: "point_only",
       cluster: "cape",
       company: "stoke",
       category: "launch",
@@ -789,6 +807,7 @@
     },
     {
       id: "impulse-rb",
+      geometry_source: "osm_campus",
       cluster: "socal",
       company: "impulse",
       category: "hq",
@@ -816,6 +835,7 @@
     },
     {
       id: "sierra-louisville",
+      geometry_source: "osm_campus",
       cluster: "denver",
       company: "sierra",
       category: "hq",
@@ -843,6 +863,7 @@
     },
     {
       id: "sierra-ksc",
+      geometry_source: "osm_campus",
       cluster: "cape",
       company: "sierra",
       category: "manufacturing",
@@ -865,11 +886,12 @@
       size: "Kennedy Space Center, FL",
       detail: "Sierra Space maintains a Florida presence at KSC for Dream Chaser processing ahead of Vulcan launches.",
       sources: [
-        ["Sierra Space", "https://www.sierraspace.com/"],
+        ["Sierra Space", "https://www.sierraspace.com/dream-chaser/"],
       ],
     },
     {
       id: "ng-promontory",
+      geometry_source: "point_only",
       cluster: "utah",
       company: "northrop",
       category: "manufacturing",
@@ -897,6 +919,7 @@
     },
     {
       id: "ng-gilbert",
+      geometry_source: "osm_campus",
       cluster: "phoenix",
       company: "northrop",
       category: "manufacturing",
@@ -924,6 +947,7 @@
     },
     {
       id: "ng-dulles",
+      geometry_source: "point_only",
       cluster: "nova",
       company: "northrop",
       category: "hq",
@@ -951,6 +975,7 @@
     },
     {
       id: "boeing-michoud",
+      geometry_source: "osm_campus",
       cluster: "michoud",
       company: "boeing",
       category: "manufacturing",
@@ -978,6 +1003,7 @@
     },
     {
       id: "boeing-el-segundo",
+      geometry_source: "osm_campus",
       cluster: "socal",
       company: "boeing",
       category: "manufacturing",
@@ -1005,6 +1031,7 @@
     },
     {
       id: "lm-waterton",
+      geometry_source: "point_only",
       cluster: "denver",
       company: "lockheed",
       category: "hq",
@@ -1027,11 +1054,12 @@
       size: "Waterton Canyon, Littleton, CO",
       detail: "Lockheed Martin Space headquarters campus southwest of Denver. Orion crew modules and many national-security satellites are associated with this site.",
       sources: [
-        ["Lockheed Martin Space", "https://www.lockheedmartin.com/en-us/capabilities/space.html"],
+        ["Lockheed Martin Space", "https://www.lockheedmartin.com/en-us/capabilities/space.htmlen-us/capabilities/space.html"],
       ],
     },
     {
       id: "lm-sunnyvale",
+      geometry_source: "osm_campus",
       cluster: "bay",
       company: "lockheed",
       category: "manufacturing",
@@ -1054,11 +1082,12 @@
       size: "Sunnyvale, CA",
       detail: "Lockheed Martin's long-standing Sunnyvale space campus for satellites and related defense spacecraft.",
       sources: [
-        ["Lockheed Martin — Sunnyvale", "https://www.lockheedmartin.com/"],
+        ["Lockheed Martin — Sunnyvale", "https://www.lockheedmartin.com/en-us/capabilities/space.html"],
       ],
     },
     {
       id: "kodiak",
+      geometry_source: "point_only",
       cluster: "kodiak",
       company: "spaceport",
       category: "launch",
@@ -1081,11 +1110,12 @@
       size: "Narrow Cape, Kodiak Island, AK",
       detail: "Alaska's commercial spaceport for polar and high-inclination launches, operated by Alaska Aerospace.",
       sources: [
-        ["Alaska Aerospace — Pacific Spaceport Complex", "https://akaerospace.com/"],
+        ["Alaska Aerospace — Pacific Spaceport Complex", "https://akaerospace.com/spaceports/pacific-spaceport-complex-alaska/"],
       ],
     },
     {
       id: "spaceport-america",
+      geometry_source: "osm_campus",
       cluster: "nm",
       company: "spaceport",
       category: "launch",
@@ -1108,11 +1138,12 @@
       size: "Spaceport America, near Truth or Consequences, NM",
       detail: "Purpose-built commercial spaceport in southern New Mexico, best known as Virgin Galactic's operating base.",
       sources: [
-        ["Spaceport America", "https://www.spaceportamerica.com/"],
+        ["Spaceport America", "https://www.spaceportamerica.com/about/"],
       ],
     },
     {
       id: "mls-canso",
+      geometry_source: "point_only",
       cluster: "canso",
       company: "spaceport",
       category: "launch",
@@ -1135,11 +1166,12 @@
       size: "Canso, Guysborough County, NS",
       detail: "Canada's commercial orbital spaceport project on the Nova Scotia coast. Construction has proceeded in phases; treat as under construction until regular orbital operations.",
       sources: [
-        ["Maritime Launch Services", "https://www.maritimelaunch.com/"],
+        ["Maritime Launch Services", "https://www.maritimelaunch.com/spaceport/"],
       ],
     },
     {
       id: "mda-brampton",
+      geometry_source: "osm_campus",
       cluster: "toronto",
       company: "mda",
       category: "hq",
@@ -1167,6 +1199,7 @@
     },
     {
       id: "mda-ste-anne",
+      geometry_source: "point_only",
       cluster: "montreal",
       company: "mda",
       category: "manufacturing",
@@ -1194,6 +1227,7 @@
     },
     {
       id: "telesat-ottawa",
+      geometry_source: "osm_campus",
       cluster: "ottawa",
       company: "telesat",
       category: "hq",
@@ -1221,6 +1255,7 @@
     },
     {
       id: "kepler-toronto",
+      geometry_source: "point_only",
       cluster: "toronto",
       company: "kepler",
       category: "hq",
@@ -1243,11 +1278,12 @@
       size: "Toronto, ON",
       detail: "Canadian LEO communications operator building a Ku-band constellation for enterprise and government users.",
       sources: [
-        ["Kepler Communications", "https://www.kepler.space/"],
+        ["Kepler Communications", "https://www.kepler.space/network/"],
       ],
     },
     {
       id: "ghgsat-montreal",
+      geometry_source: "point_only",
       cluster: "montreal",
       company: "ghgsat",
       category: "hq",
@@ -1270,11 +1306,12 @@
       size: "Montreal, QC",
       detail: "Montreal-based operator of commercial greenhouse-gas monitoring satellites.",
       sources: [
-        ["GHGSat", "https://www.ghgsat.com/"],
+        ["GHGSat", "https://www.ghgsat.com/en/about/"],
       ],
     },
     {
       id: "maxar-palo-alto",
+      geometry_source: "point_only",
       cluster: "bay",
       company: "maxar",
       category: "manufacturing",
@@ -1297,11 +1334,12 @@
       size: "Palo Alto, CA",
       detail: "Maxar's Bay Area spacecraft site. Corporate structure has used the Lanteris name for the manufacturing business; the campus remains a major US satellite builder.",
       sources: [
-        ["Maxar", "https://www.maxar.com/"],
+        ["Maxar", "https://www.maxar.com/splash/space-infrastructure"],
       ],
     },
     {
       id: "maxar-westminster",
+      geometry_source: "point_only",
       cluster: "denver",
       company: "maxar",
       category: "hq",
@@ -1324,11 +1362,12 @@
       size: "Westminster, CO",
       detail: "Maxar's Colorado operations supporting Earth intelligence and spacecraft programs.",
       sources: [
-        ["Maxar — locations", "https://www.maxar.com/"],
+        ["Maxar — locations", "https://www.maxar.com/splash/space-infrastructure"],
       ],
     },
     {
       id: "planet-sf",
+      geometry_source: "osm_campus",
       cluster: "bay",
       company: "planet",
       category: "hq",
@@ -1351,11 +1390,12 @@
       size: "San Francisco, CA",
       detail: "Planet operates the largest commercial Earth-observation constellation from San Francisco.",
       sources: [
-        ["Planet Labs", "https://www.planet.com/"],
+        ["Planet Labs", "https://www.planet.com/company/"],
       ],
     },
     {
       id: "ast-midland",
+      geometry_source: "osm_campus",
       cluster: "midland",
       company: "ast",
       category: "manufacturing",
@@ -1383,6 +1423,7 @@
     },
     {
       id: "viasat-carlsbad",
+      geometry_source: "osm_campus",
       cluster: "sandiego",
       company: "viasat",
       category: "hq",
@@ -1410,6 +1451,7 @@
     },
     {
       id: "iridium-tempe",
+      geometry_source: "point_only",
       cluster: "phoenix",
       company: "iridium",
       category: "hq",
@@ -1437,6 +1479,7 @@
     },
     {
       id: "iridium-mclean",
+      geometry_source: "point_only",
       cluster: "nova",
       company: "iridium",
       category: "hq",
@@ -1459,11 +1502,12 @@
       size: "McLean, VA",
       detail: "Iridium's Virginia office supporting corporate and government programs.",
       sources: [
-        ["Iridium — contact", "https://www.iridium.com/"],
+        ["Iridium — contact", "https://www.iridium.com/company/contact/"],
       ],
     },
     {
       id: "astranis-sf",
+      geometry_source: "osm_campus",
       cluster: "bay",
       company: "astranis",
       category: "manufacturing",
@@ -1491,6 +1535,7 @@
     },
     {
       id: "york-denver",
+      geometry_source: "osm_campus",
       cluster: "denver",
       company: "york",
       category: "manufacturing",
@@ -1518,6 +1563,7 @@
     },
     {
       id: "apex-la",
+      geometry_source: "osm_campus",
       cluster: "socal",
       company: "apex",
       category: "manufacturing",
@@ -1540,11 +1586,12 @@
       size: "Los Angeles, CA",
       detail: "Apex builds configurable satellite buses intended to shorten spacecraft delivery times.",
       sources: [
-        ["Apex Space", "https://www.apexspace.com/"],
+        ["Apex Space", "https://www.apexspace.com/aries"],
       ],
     },
     {
       id: "k2-torrance",
+      geometry_source: "osm_campus",
       cluster: "socal",
       company: "k2",
       category: "manufacturing",
@@ -1567,11 +1614,12 @@
       size: "Torrance / Los Angeles, CA",
       detail: "K2 Space develops large, high-power satellite platforms aimed at GEO-class capability at lower cost.",
       sources: [
-        ["K2 Space", "https://www.k2space.com/"],
+        ["K2 Space", "https://www.k2space.com/about"],
       ],
     },
     {
       id: "terran-irvine",
+      geometry_source: "point_only",
       cluster: "socal",
       company: "terran",
       category: "manufacturing",
@@ -1594,11 +1642,12 @@
       size: "Irvine, CA",
       detail: "Terran Orbital designs and builds small satellites and modules in Irvine.",
       sources: [
-        ["Terran Orbital", "https://terranorbital.com/"],
+        ["Terran Orbital", "https://terranorbital.com/about/"],
       ],
     },
     {
       id: "vast-lb",
+      geometry_source: "osm_campus",
       cluster: "socal",
       company: "vast",
       category: "manufacturing",
@@ -1626,6 +1675,7 @@
     },
     {
       id: "varda-el-segundo",
+      geometry_source: "osm_campus",
       cluster: "socal",
       company: "varda",
       category: "manufacturing",
@@ -1648,11 +1698,12 @@
       size: "El Segundo, CA",
       detail: "Varda flies recoverable capsules that manufacture materials in microgravity and return them to Earth.",
       sources: [
-        ["Varda Space", "https://www.varda.com/"],
+        ["Varda Space", "https://www.varda.com/about"],
       ],
     },
     {
       id: "kuiper-redmond",
+      geometry_source: "point_only",
       cluster: "redmond",
       company: "kuiper",
       category: "hq",
@@ -1680,6 +1731,7 @@
     },
     {
       id: "kuiper-kirkland",
+      geometry_source: "point_only",
       cluster: "redmond",
       company: "kuiper",
       category: "manufacturing",
@@ -1702,11 +1754,12 @@
       size: "Kirkland, WA",
       detail: "Kuiper satellite production in the Seattle Eastside, feeding launches from multiple providers.",
       sources: [
-        ["Amazon Project Kuiper", "https://www.aboutamazon.com/news/innovation-at-amazon/what-is-amazon-project-kuiper"],
+        ["Amazon Project Kuiper", "https://www.aboutamazon.com/news/innovation-at-amazon/what-is-amazon-project-kuipernews/innovation-at-amazon/what-is-amazon-project-kuiper"],
       ],
     },
     {
       id: "kuiper-ksc",
+      geometry_source: "osm_campus",
       cluster: "cape",
       company: "kuiper",
       category: "logistics",
@@ -1729,11 +1782,12 @@
       size: "Kennedy Space Center, FL",
       detail: "Kuiper satellites are processed in Florida ahead of East Coast launches.",
       sources: [
-        ["Amazon Project Kuiper", "https://www.aboutamazon.com/"],
+        ["Amazon Project Kuiper", "https://www.aboutamazon.com/news/innovation-at-amazon/what-is-amazon-project-kuiper"],
       ],
     },
     {
       id: "l3harris-palm-bay",
+      geometry_source: "osm_campus",
       cluster: "florida_space",
       company: "l3harris",
       category: "manufacturing",
@@ -1756,7 +1810,7 @@
       size: "Palm Bay, FL",
       detail: "L3Harris Space Coast campus building sensors, payloads and avionics for civil and national-security missions.",
       sources: [
-        ["L3Harris", "https://www.l3harris.com/"],
+        ["L3Harris", "https://www.l3harris.com/all-capabilities/space"],
       ],
     },
   ];

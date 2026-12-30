@@ -5,6 +5,7 @@
   window.DATACENTER_CA_SITES = [
     {
       id: "eq-tr1",
+      geometry_source: "point_only",
       cluster: "toronto",
       company: "equinix",
       category: "datacenter",
@@ -21,17 +22,18 @@
       city: "Toronto, ON",
       region: "Ontario",
       power: "Not published",
-      land: "Downtown IBX",
+      land: "36,081 sq ft colocation space \u00b7 151 Front Street West",
       tenants: "Interconnection",
       grid: "Toronto Hydro / IESO",
       size: "151 Front Street West, Toronto",
       detail: "Equinix TR1 is a core downtown Toronto interconnection site in the TR1–TR7 series.",
       sources: [
-        ["Equinix — Toronto", "https://www.equinix.com/"],
+        ["Equinix \u2014 Toronto TR1", "https://www.equinix.com/data-centers/americas-colocation/canada-colocation/toronto-data-centers/tr1"],
       ],
     },
     {
       id: "eq-tr2",
+      geometry_source: "osm_campus",
       cluster: "toronto",
       company: "equinix",
       category: "datacenter",
@@ -54,11 +56,12 @@
       size: "45 Parliament Street, Toronto",
       detail: "Equinix TR2 is part of the downtown Toronto campus that anchors Canadian interconnection.",
       sources: [
-        ["Equinix — Toronto", "https://www.equinix.com/"],
+        ["Equinix — Toronto", "https://www.equinix.com/data-centers"],
       ],
     },
     {
       id: "dlr-tor1",
+      geometry_source: "osm_campus",
       cluster: "toronto",
       company: "digitalrealty",
       category: "datacenter",
@@ -81,11 +84,12 @@
       size: "Toronto, ON",
       detail: "Digital Realty TOR1 is a downtown Toronto colocation facility.",
       sources: [
-        ["Digital Realty — Toronto", "https://www.digitalrealty.com/"],
+        ["Digital Realty — Toronto", "https://www.digitalrealty.com/data-centers"],
       ],
     },
     {
       id: "estruxture-tor1",
+      geometry_source: "point_only",
       cluster: "toronto",
       company: "estruxture",
       category: "datacenter",
@@ -108,11 +112,12 @@
       size: "Greater Toronto, ON",
       detail: "eStruxture operates TOR-1 and TOR-2 in the Greater Toronto market.",
       sources: [
-        ["eStruxture", "https://www.estruxture.com/"],
+        ["eStruxture", "https://www.estruxture.com/data-centers"],
       ],
     },
     {
       id: "cologix-toronto",
+      geometry_source: "point_only",
       cluster: "toronto",
       company: "cologix",
       category: "datacenter",
@@ -129,17 +134,19 @@
       city: "Toronto, ON",
       region: "Ontario",
       power: "Not published",
-      land: "Downtown interconnection halls",
+      land: "TOR1 suites at 151 Front Street West, Canada's largest carrier hotel",
       tenants: "Networks and cloud on-ramps",
       grid: "Toronto Hydro / IESO",
       size: "Toronto, ON",
       detail: "Cologix operates interconnection-focused facilities in downtown Toronto.",
       sources: [
-        ["Cologix", "https://cologix.com/"],
+        ["Cologix \u2014 Toronto data centers", "https://cologix.com/data-centers/toronto/"],
+        ["Cologix \u2014 TOR1", "https://cologix.com/data-centers/toronto/tor1/"],
       ],
     },
     {
       id: "aws-canada-central",
+      geometry_source: "point_only",
       cluster: "montreal",
       company: "aws",
       category: "datacenter",
@@ -167,6 +174,7 @@
     },
     {
       id: "ms-canada-central",
+      geometry_source: "point_only",
       cluster: "toronto",
       company: "microsoft",
       category: "datacenter",
@@ -189,11 +197,12 @@
       size: "Toronto, ON",
       detail: "Microsoft Canada Central serves Canadian Azure customers from the Toronto area.",
       sources: [
-        ["Microsoft — datacenter regions", "https://datacenters.microsoft.com/"],
+        ["Microsoft — datacenter regions", "https://datacenters.microsoft.com/globe/explore"],
       ],
     },
     {
       id: "vantage-vaughan",
+      geometry_source: "point_only",
       cluster: "toronto",
       company: "vantage",
       category: "datacenter",
@@ -216,11 +225,12 @@
       size: "Vaughan, ON",
       detail: "Vantage operates wholesale capacity in the Vaughan / GTA market.",
       sources: [
-        ["Vantage — North America", "https://vantage-dc.com/"],
+        ["Vantage — North America", "https://vantage-dc.com/data-center-locations/north-america/"],
       ],
     },
     {
       id: "ajax-dc",
+      geometry_source: "point_only",
       cluster: "toronto",
       company: "other",
       category: "datacenter",
@@ -243,11 +253,12 @@
       size: "Ajax, ON",
       detail: "Ajax and the eastern GTA have been discussed as expansion land for Greater Toronto data centers. Treat as planned land, not an operating campus.",
       sources: [
-        ["Town of Ajax", "https://www.ajax.ca/"],
+        ["Town of Ajax", "https://www.ajax.ca/en/business-and-development.aspx"],
       ],
     },
     {
       id: "cambridge-dc",
+      geometry_source: "point_only",
       cluster: "toronto",
       company: "other",
       category: "datacenter",
@@ -270,11 +281,12 @@
       size: "Cambridge, ON",
       detail: "Cambridge and the western GTA are being marketed for additional Ontario data-center land.",
       sources: [
-        ["City of Cambridge", "https://www.cambridge.ca/"],
+        ["City of Cambridge", "https://www.cambridge.ca/en/business-and-development/index.aspx"],
       ],
     },
     {
       id: "cologix-ottawa",
+      geometry_source: "point_only",
       cluster: "ottawa",
       company: "cologix",
       category: "datacenter",
@@ -297,11 +309,12 @@
       size: "Ottawa, ON",
       detail: "Cologix operates Ottawa interconnection facilities serving government and networks.",
       sources: [
-        ["Cologix", "https://cologix.com/"],
+        ["Cologix", "https://cologix.com/data-centers/"],
       ],
     },
     {
       id: "ovh-beauharnois",
+      geometry_source: "osm_campus",
       cluster: "montreal",
       company: "ovh",
       category: "datacenter",
@@ -318,17 +331,19 @@
       city: "Beauharnois, QC",
       region: "Quebec",
       power: "Not published as a current campus total",
-      land: "Beauharnois campus",
+      land: "Former aluminum smelter \u00b7 about 26,000 m\u00b2 usable area on a 6-hectare site (OVHcloud 2019)",
       tenants: "OVHcloud public cloud",
       grid: "Hydro-Québec",
       size: "Beauharnois, QC",
       detail: "OVHcloud's Beauharnois campus is one of the largest Canadian data-center sites, built on hydro power.",
       sources: [
-        ["OSM Nominatim — OVHcloud Beauharnois", "https://nominatim.openstreetmap.org/ui/search.html?q=OVHcloud+Beauharnois"],
+        ["OVHcloud \u2014 Beauharnois inspection, 2019", "https://corporate.ovhcloud.com/en/newsroom/news/prepared-2019-inspection-datacenter-third-content-beharnois-canada-northamerica/"],
+        ["OVHcloud \u2014 10 years in Canada", "https://corporate.ovhcloud.com/en/newsroom/news/ovhcloud-10-year-anniversary-canada/"],
       ],
     },
     {
       id: "vantage-qc",
+      geometry_source: "point_only",
       cluster: "montreal",
       company: "vantage",
       category: "datacenter",
@@ -356,6 +371,7 @@
     },
     {
       id: "estruxture-mtl",
+      geometry_source: "point_only",
       cluster: "montreal",
       company: "estruxture",
       category: "datacenter",
@@ -371,18 +387,19 @@
       latlng: [45.501700, -73.567300],
       city: "Montreal, QC",
       region: "Quebec",
-      power: "Not published",
-      land: "MTL-1 through MTL-5 halls",
+      power: "Montreal portfolio capacity ranges from 1.2 MW to 30 MW per facility",
+      land: "MTL-2: over 187,000 sq ft of colocation space at 7001 Rue Saint-Jacques",
       tenants: "Canadian colocation and cloud",
       grid: "Hydro-Québec",
       size: "Montreal, QC",
       detail: "eStruxture's Montreal portfolio (MTL-1 to MTL-5) is a core Canadian colocation footprint.",
       sources: [
-        ["eStruxture", "https://www.estruxture.com/"],
+        ["eStruxture \u2014 Montreal data centers", "https://www.estruxture.com/data-centers/montreal"],
       ],
     },
     {
       id: "google-beauharnois",
+      geometry_source: "point_only",
       cluster: "montreal",
       company: "google",
       category: "datacenter",
@@ -410,6 +427,7 @@
     },
     {
       id: "aws-montreal",
+      geometry_source: "point_only",
       cluster: "montreal",
       company: "aws",
       category: "datacenter",
@@ -437,6 +455,7 @@
     },
     {
       id: "cologix-montreal",
+      geometry_source: "osm_campus",
       cluster: "montreal",
       company: "cologix",
       category: "datacenter",
@@ -464,6 +483,7 @@
     },
     {
       id: "qscale-q01",
+      geometry_source: "point_only",
       cluster: "levis",
       company: "qscale",
       category: "datacenter",
@@ -492,6 +512,7 @@
     },
     {
       id: "becancour-dc",
+      geometry_source: "point_only",
       cluster: "becancour",
       company: "other",
       category: "datacenter",
@@ -519,6 +540,7 @@
     },
     {
       id: "estruxture-cal",
+      geometry_source: "point_only",
       cluster: "calgary",
       company: "estruxture",
       category: "datacenter",
@@ -534,18 +556,19 @@
       latlng: [51.044700, -114.071900],
       city: "Calgary, AB",
       region: "Alberta",
-      power: "Not published",
-      land: "Calgary halls",
+      power: "Calgary portfolio up to 125 MW; CAL-3 90 MW",
+      land: "CAL-3 designed for up to 300,000 sq ft",
       tenants: "Canadian colocation and cloud",
       grid: "AESO / ENMAX",
       size: "Calgary, AB",
       detail: "eStruxture operates CAL-1, CAL-2 and CAL-3 in Calgary.",
       sources: [
-        ["eStruxture", "https://www.estruxture.com/"],
+        ["eStruxture \u2014 Calgary data centers", "https://www.estruxture.com/data-centers/calgary"],
       ],
     },
     {
       id: "wonder-valley",
+      geometry_source: "point_only",
       cluster: "grande_prairie",
       company: "oleary",
       category: "datacenter",
@@ -576,6 +599,7 @@
     },
     {
       id: "edmonton-dc",
+      geometry_source: "point_only",
       cluster: "edmonton",
       company: "other",
       category: "datacenter",
@@ -598,11 +622,12 @@
       size: "Edmonton, AB",
       detail: "Edmonton and the surrounding industrial counties have attracted planned AI and data-center proposals tied to Alberta power.",
       sources: [
-        ["Alberta Major Projects", "https://majorprojects.alberta.ca/"],
+        ["Alberta Major Projects", "https://www.alberta.ca/major-projects"],
       ],
     },
     {
       id: "leduc-dc",
+      geometry_source: "point_only",
       cluster: "edmonton",
       company: "other",
       category: "datacenter",
@@ -625,11 +650,12 @@
       size: "Leduc, AB",
       detail: "Leduc and Nisku are being marketed for Alberta data-center and power-adjacent industrial sites.",
       sources: [
-        ["Leduc County", "https://www.leduc-county.com/"],
+        ["Leduc County", "https://www.leduc-county.com/business-and-development"],
       ],
     },
     {
       id: "strathcona-dc",
+      geometry_source: "point_only",
       cluster: "edmonton",
       company: "other",
       category: "datacenter",
@@ -652,11 +678,12 @@
       size: "Strathcona County, AB",
       detail: "Strathcona County's Industrial Heartland has been discussed for large power and data-center projects.",
       sources: [
-        ["Strathcona County", "https://www.strathcona.ca/"],
+        ["Strathcona County", "https://www.strathcona.ca/business-and-development/"],
       ],
     },
     {
       id: "estruxture-van",
+      geometry_source: "point_only",
       cluster: "vancouver",
       company: "estruxture",
       category: "datacenter",
@@ -679,11 +706,12 @@
       size: "Vancouver / Burnaby, BC",
       detail: "eStruxture operates VAN-1, VAN-2 and VAN-3 in Metro Vancouver.",
       sources: [
-        ["eStruxture", "https://www.estruxture.com/"],
+        ["eStruxture", "https://www.estruxture.com/data-centers"],
       ],
     },
     {
       id: "eq-vancouver",
+      geometry_source: "point_only",
       cluster: "vancouver",
       company: "equinix",
       category: "datacenter",
@@ -706,11 +734,12 @@
       size: "Vancouver, BC",
       detail: "Equinix operates Vancouver interconnection facilities.",
       sources: [
-        ["Equinix — Vancouver", "https://www.equinix.com/"],
+        ["Equinix — Vancouver", "https://www.equinix.com/data-centers"],
       ],
     },
     {
       id: "cologix-vancouver",
+      geometry_source: "point_only",
       cluster: "vancouver",
       company: "cologix",
       category: "datacenter",
@@ -733,11 +762,12 @@
       size: "Vancouver, BC",
       detail: "Cologix operates Vancouver interconnection facilities.",
       sources: [
-        ["Cologix", "https://cologix.com/"],
+        ["Cologix", "https://cologix.com/data-centers/"],
       ],
     },
     {
       id: "vantage-van",
+      geometry_source: "point_only",
       cluster: "vancouver",
       company: "vantage",
       category: "datacenter",
@@ -760,11 +790,12 @@
       size: "Vancouver, BC",
       detail: "Vantage has a British Columbia wholesale presence serving the Vancouver market.",
       sources: [
-        ["Vantage — North America", "https://vantage-dc.com/"],
+        ["Vantage — North America", "https://vantage-dc.com/data-center-locations/north-america/"],
       ],
     },
     {
       id: "telus-kamloops",
+      geometry_source: "osm_campus",
       cluster: "kamloops",
       company: "telus",
       category: "datacenter",
@@ -792,6 +823,7 @@
     },
     {
       id: "winnipeg-dc",
+      geometry_source: "point_only",
       cluster: "winnipeg",
       company: "other",
       category: "datacenter",
@@ -814,11 +846,12 @@
       size: "Winnipeg, MB",
       detail: "Winnipeg data centers are sited for Manitoba Hydro power and a cold climate.",
       sources: [
-        ["Manitoba Hydro", "https://www.hydro.mb.ca/"],
+        ["Manitoba Hydro", "https://www.hydro.mb.ca/your_business/"],
       ],
     },
     {
       id: "halifax-dc",
+      geometry_source: "point_only",
       cluster: "halifax",
       company: "other",
       category: "datacenter",
@@ -841,7 +874,7 @@
       size: "Halifax, NS",
       detail: "Halifax hosts Atlantic Canadian colocation and government data-center capacity.",
       sources: [
-        ["Halifax Partnership", "https://halifaxpartnership.com/"],
+        ["Halifax Partnership", "https://halifaxpartnership.com/research-strategy/halifax-index/"],
       ],
     },
   ];

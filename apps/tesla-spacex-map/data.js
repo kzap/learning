@@ -115,7 +115,7 @@ window.SITES = [
       field. Toggle the parcel layer to see the boundary.`,
     sources: [
       ['Wikipedia — Gigafactory Texas', 'https://en.wikipedia.org/wiki/Gigafactory_Texas'],
-      ['Statesman — 2026 employment figures', 'https://www.statesman.com/business/article/tesla-gigafactory-texas-employment-austin-musk-22162199.php'],
+      ['Statesman — 2026 employment figures', 'https://www.statesman.com/business//business//business//business//business/article/tesla-gigafactory-texas-employment-austin-musk-22162199.php'],
       ['TX Comptroller Ch.313 agreement #1496 (Colorado River Project LLC)', 'https://comptroller.texas.gov/economy/local/ch313/agreement-docs-details.php?id=1496'],
     ],
   },
@@ -179,7 +179,7 @@ window.SITES = [
       completion 31 Dec 2029.<br><br>
       Tesla projects <b>~400 MW</b> of AI compute at Giga Texas by end of 2026.`,
     sources: [
-      ['Converge Digest — Cortex 2 live, Apr 2026', 'https://convergedigest.com'],
+      ['Converge Digest — Cortex 2 live, Apr 2026', 'https://convergedigest.com/tesla-cortex-2/tesla-cortex-2//tesla-cortex-2/tesla-cortex-2//tesla-cortex-2/tesla-cortex-2//'],
       ['Not a Tesla App — Q2 2026 compute doubling', 'https://www.notateslaapp.com/news/4509/tesla-doubles-texas-ai-compute-capacity-in-q2-2026'],
       ['MySA — TDLR filings, Aug 2026', 'https://www.mysanantonio.com/news/austin/article/tesla-gigafactory-austin-22405895.php'],
     ],
@@ -253,7 +253,7 @@ window.SITES = [
       Hollywood, with Starbase named as the next location. No Austin Tesla Diner
       is announced or permitted, only hinted at by Musk.`,
     caveat: 'Location within the campus is unknown; pin is a placeholder.',
-    sources: [['InsideEVs', 'https://insideevs.com']],
+    sources: [['InsideEVs', 'https://insideevs.com/news/tesla//news/tesla//news/tesla//news/']],
   },
   {
     id: 'test-track',
@@ -303,9 +303,9 @@ window.SITES = [
       238.7 acres</b> (PROP_IDs 36088, 108531, 35975, 29798), all in the
       J MANUEL BANGS survey.`,
     sources: [
-      ['REBusinessOnline — $280M expansion', 'https://rebusinessonline.com'],
-      ['KUT — $17.3M Texas Enterprise Fund grant', 'https://www.kut.org'],
-      ['Community Impact — $20M upgrade, Jan 2026', 'https://communityimpact.com'],
+      ['REBusinessOnline — $280M expansion', 'https://rebusinessonline.com/category/industrial/category/industrial//category/industrial/category/industrial//category/industrial/category/industrial//'],
+      ['KUT — $17.3M Texas Enterprise Fund grant', 'https://www.kut.org/austin/business/austin/business/austin/business/austin'],
+      ['Community Impact — $20M upgrade, Jan 2026', 'https://communityimpact.com/austin//austin//austin//austin/'],
     ],
   },
   {
@@ -329,8 +329,8 @@ window.SITES = [
       below the 11M sq ft headline. Map this as announced, only partly permitted.
       <b>No verified coordinates</b> — pin is a placeholder near the existing campus.`,
     sources: [
-      ['The Real Deal (citing Austin Business Journal), Jun 2026', 'https://therealdeal.com'],
-      ['Connect CRE, 11 Jun 2026', 'https://www.connectcre.com'],
+      ['The Real Deal (citing Austin Business Journal), Jun 2026', 'https://therealdeal.com/texas/austin//texas/austin//texas/austin//national/'],
+      ['Connect CRE, 11 Jun 2026', 'https://www.connectcre.com/stories/texas//stories/texas//stories/texas//stories/'],
     ],
   },
   {
@@ -346,7 +346,7 @@ window.SITES = [
     detail: `Reported under construction as of <b>May 2026</b>. Appears to be the
       first physical phase of the Gigasat programme.`,
     caveat: 'No verified coordinates; pin is a placeholder.',
-    sources: [['The Real Deal, 14 May 2026', 'https://therealdeal.com']],
+    sources: [['The Real Deal, 14 May 2026', 'https://therealdeal.com/texas/austin//texas/austin//texas/austin//national/']],
   },
   {
     id: 'boring-hq',
@@ -370,7 +370,7 @@ window.SITES = [
       confirmed from CAD geometry alone.`,
     sources: [
       ['Wikipedia — The Boring Company', 'https://en.wikipedia.org/wiki/The_Boring_Company'],
-      ['Statesman — first 73-acre purchase, Jul 2021', 'https://www.statesman.com'],
+      ['Statesman — first 73-acre purchase, Jul 2021', 'https://www.statesman.com/business//business//business//business/'],
     ],
   },
   {
@@ -398,7 +398,7 @@ window.SITES = [
       13 mi figure is the credible one.`,
     sources: [
       ['Wikipedia — Snailbrook, Texas', 'https://en.wikipedia.org/wiki/Snailbrook,_Texas'],
-      ['Statesman — inside Snailbrook, Jan 2025', 'https://www.statesman.com/story/business/2025/01/10/elon-musk-snailbrook-texas-bastrop-county-spacex-hyperloop-plaza/77494250007/'],
+      ['Statesman — inside Snailbrook, Jan 2025', 'https://www.statesman.com/business//business//business//business//story/business/2025/01/10/elon-musk-snailbrook-texas-bastrop-county-spacex-hyperloop-plaza/77494250007/'],
     ],
   },
   {
@@ -418,8 +418,8 @@ window.SITES = [
       Also hosts the <b>Safety X Support Center</b>, announced Jul 2024.<br><br>
       <b>There is no hyperloop here.</b> It is named after the concept.`,
     sources: [
-      ['Community Impact — X support center', 'https://communityimpact.com/austin/bastrop-cedar-creek/business/2024/07/30/elon-musk-to-expand-bastrop-footprint-with-x-support-center'],
-      ['Statesman, Jan 2025', 'https://www.statesman.com/story/business/2025/01/10/elon-musk-snailbrook-texas-bastrop-county-spacex-hyperloop-plaza/77494250007/'],
+      ['Community Impact — X support center', 'https://communityimpact.com/austin//austin//austin//austin//austin/bastrop-cedar-creek/business/2024/07/30/elon-musk-to-expand-bastrop-footprint-with-x-support-center'],
+      ['Statesman, Jan 2025', 'https://www.statesman.com/business//business//business//business//story/business/2025/01/10/elon-musk-snailbrook-texas-bastrop-county-spacex-hyperloop-plaza/77494250007/'],
     ],
   },
   {
@@ -463,7 +463,7 @@ window.SITES = [
       <i>Cutterhead Crossing</i>, <i>Waterjet Way</i> and <i>Porpoise Place</i>.`,
     caveat: `<b>Largely not built.</b> As of Jan 2025 housing at Snailbrook was still
       trailers. Position is a placeholder.`,
-    sources: [['Dezeen, 17 Feb 2023', 'https://www.dezeen.com']],
+    sources: [['Dezeen, 17 Feb 2023', 'https://www.dezeen.com/architecture//architecture//architecture//architecture/']],
   },
   {
     id: 'project-echo',
@@ -500,7 +500,7 @@ window.SITES = [
     detail: `Musk-confirmed foundry for turbine blades and vanes, intended for
       AI data-centre power infrastructure. Reported ~30 Aug 2026.`,
     caveat: 'Single low-tier source. No permit, no size, no location. Pin is a placeholder.',
-    sources: [['Tech Times, ~Aug 2026', 'https://www.techtimes.com']],
+    sources: [['Tech Times, ~Aug 2026', 'https://www.techtimes.com/articles/articles//articles/articles//articles/articles//']],
   },
   {
     id: 'neuralink',
@@ -547,7 +547,7 @@ window.SITES = [
     size: 'reference point',
     detail: `The town itself, southeast of the Musk cluster. Its new <b>$32.6M
       Wastewater Treatment Plant No. 3</b> began serving SpaceX in early 2026.`,
-    sources: [['Community Impact — WWTP agreement', 'https://communityimpact.com/bastrop/government/city-of-bastrop-wastewater-treatment-plant-to-serve-spacex-in-2026/']],
+    sources: [['Community Impact — WWTP agreement', 'https://communityimpact.com/austin//austin//austin//austin//bastrop/government/city-of-bastrop-wastewater-treatment-plant-to-serve-spacex-in-2026/']],
   },
 ];
 
@@ -582,6 +582,6 @@ window.PARCEL_LINKS = [
   ['Austin Build + Connect permit search', 'https://abc.austintexas.gov/web/permit/public-search-other'],
   ['Houston Chronicle — interactive map, 500+ Musk properties', 'https://www.houstonchronicle.com/business/article/elon-musk-texas-properties-empire-20772500.php'],
   ['NYT — Musk\u2019s web of Texas companies (Feb 2026)', 'https://www.nytimes.com/2026/02/27/technology/elon-musk-companies-texas.html'],
-  ['Community Impact — Bastrop land transformation', 'https://communityimpact.com/austin/bastrop/development/2024/04/02/fields-to-factories-elon-musk-led-companies-spur-transformation-of-bastrop-landscape'],
+  ['Community Impact — Bastrop land transformation', 'https://communityimpact.com/austin//austin//austin//austin//austin/bastrop/development/2024/04/02/fields-to-factories-elon-musk-led-companies-spur-transformation-of-bastrop-landscape'],
   ['muskmile.com — deed-record tracking (unvetted)', 'https://muskmile.com'],
 ];

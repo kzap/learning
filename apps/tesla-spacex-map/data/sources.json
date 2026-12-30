@@ -1,0 +1,178 @@
+{
+  "updated": "2026-12-30",
+  "notes": "Reusable upstream registry for atlas refreshes. Prefer the specific facility or filing URL over an operator homepage.",
+  "sources": [
+    {
+      "id": "osm-overpass",
+      "industry": ["datacenters", "space", "ev", "defense", "shipbuilding"],
+      "region": ["us", "canada", "global"],
+      "name": "OpenStreetMap Overpass / map API",
+      "url": "https://overpass.kumi.systems/api/interpreter",
+      "fields": ["footprint", "building", "campus", "operator", "telecom=data_center"],
+      "cadence": "monthly",
+      "license": "ODbL"
+    },
+    {
+      "id": "meta-us-locations",
+      "industry": ["datacenters"],
+      "region": ["us"],
+      "name": "Meta US data center locations",
+      "url": "https://datacenters.atmeta.com/us-locations/",
+      "fields": ["status", "investment", "workforce", "timeline"],
+      "cadence": "monthly"
+    },
+    {
+      "id": "google-dc-locations",
+      "industry": ["datacenters"],
+      "region": ["us"],
+      "name": "Google Data Centers locations",
+      "url": "https://datacenters.google/locations/",
+      "fields": ["status", "location", "timeline"],
+      "cadence": "monthly"
+    },
+    {
+      "id": "microsoft-dc-globe",
+      "industry": ["datacenters"],
+      "region": ["us", "canada"],
+      "name": "Microsoft datacenter globe",
+      "url": "https://datacenters.microsoft.com/globe/explore",
+      "fields": ["status", "region"],
+      "cadence": "monthly"
+    },
+    {
+      "id": "qts-facility-pages",
+      "industry": ["datacenters"],
+      "region": ["us"],
+      "name": "QTS campus pages",
+      "url": "https://q.com/data-centers/",
+      "fields": ["acres", "sqft", "mw", "addresses"],
+      "cadence": "quarterly"
+    },
+    {
+      "id": "equinix-ibx",
+      "industry": ["datacenters"],
+      "region": ["us", "canada"],
+      "name": "Equinix IBX facility pages",
+      "url": "https://www.equinix.com/data-centers",
+      "fields": ["address", "colocation_sqft"],
+      "cadence": "quarterly"
+    },
+    {
+      "id": "digitalrealty-nova",
+      "industry": ["datacenters"],
+      "region": ["us"],
+      "name": "Digital Realty Northern Virginia",
+      "url": "https://www.digitalrealty.com/data-centers/americas/northern-virginia",
+      "fields": ["building_sqft", "address"],
+      "cadence": "quarterly"
+    },
+    {
+      "id": "estruxture-markets",
+      "industry": ["datacenters"],
+      "region": ["canada"],
+      "name": "eStruxture market pages",
+      "url": "https://www.estruxture.com/data-centers",
+      "fields": ["address", "sqft", "mw"],
+      "cadence": "quarterly"
+    },
+    {
+      "id": "loudoun-gis",
+      "industry": ["datacenters"],
+      "region": ["us"],
+      "name": "United Loudoun / Loudoun County data-center GIS",
+      "url": "https://unitedloudoun.org/data/data-centers/equinix",
+      "fields": ["acres", "sqft", "building_count", "owner"],
+      "cadence": "quarterly"
+    },
+    {
+      "id": "aws-regions",
+      "industry": ["datacenters"],
+      "region": ["us", "canada"],
+      "name": "AWS global infrastructure",
+      "url": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+      "fields": ["region", "status"],
+      "cadence": "quarterly"
+    },
+    {
+      "id": "launch-library",
+      "industry": ["space"],
+      "region": ["us", "canada", "global"],
+      "name": "Launch Library 2",
+      "url": "https://ll.thespacedevs.com/2.2.0/swagger",
+      "fields": ["pad", "operator", "status"],
+      "cadence": "weekly"
+    },
+    {
+      "id": "faa-ast",
+      "industry": ["space"],
+      "region": ["us"],
+      "name": "FAA Office of Commercial Space Transportation",
+      "url": "https://www.faa.gov/space/licenses",
+      "fields": ["license", "site", "operator"],
+      "cadence": "monthly"
+    },
+    {
+      "id": "blue-origin",
+      "industry": ["space"],
+      "region": ["us"],
+      "name": "Blue Origin",
+      "url": "https://www.blueorigin.com/about",
+      "fields": ["facilities", "vehicles"],
+      "cadence": "quarterly"
+    },
+    {
+      "id": "ula",
+      "industry": ["space"],
+      "region": ["us"],
+      "name": "United Launch Alliance",
+      "url": "https://www.ulalaunch.com/about",
+      "fields": ["facilities", "vehicles"],
+      "cadence": "quarterly"
+    },
+    {
+      "id": "tesla-gigafactory",
+      "industry": ["ev"],
+      "region": ["us", "global"],
+      "name": "Tesla Gigafactory pages",
+      "url": "https://www.tesla.com/gigafactory",
+      "fields": ["facility", "products"],
+      "cadence": "quarterly"
+    },
+    {
+      "id": "anduril",
+      "industry": ["defense"],
+      "region": ["us"],
+      "name": "Anduril facilities and program pages",
+      "url": "https://www.anduril.com/",
+      "fields": ["facility", "program", "status"],
+      "cadence": "quarterly"
+    },
+    {
+      "id": "saronic",
+      "industry": ["shipbuilding"],
+      "region": ["us"],
+      "name": "Saronic shipyards",
+      "url": "https://www.saronic.com/portalpha",
+      "fields": ["acres", "investment", "timeline"],
+      "cadence": "monthly"
+    },
+    {
+      "id": "dcd",
+      "industry": ["datacenters"],
+      "region": ["us", "canada"],
+      "name": "Data Center Dynamics",
+      "url": "https://www.datacenterdynamics.com/",
+      "fields": ["status", "mw", "investment", "timeline"],
+      "cadence": "weekly"
+    },
+    {
+      "id": "baxtel",
+      "industry": ["datacenters"],
+      "region": ["us", "canada"],
+      "name": "Baxtel data-center directory",
+      "url": "https://baxtel.com/",
+      "fields": ["acres", "sqft", "status"],
+      "cadence": "monthly"
+    }
+  ]
+}
