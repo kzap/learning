@@ -13,9 +13,20 @@
       "subtitle": "2026–2036",
       "date": "2026-12-28",
       "topic": "Space industry · Supply chain",
-      "slides": 13,
+      "slides": 14,
       "href": "decks/satellite-supply-chain-2026/",
       "summary": "Where satellite output is actually constrained as launch capacity grows, who supplies the scarce parts, and what published forecasts say for 2031 and 2036."
+    },
+    {
+      "id": "photonics-computing-2026",
+      "type": "presentation",
+      "title": "Photonics & Computing (2026–2036)",
+      "subtitle": "2026–2036",
+      "date": "2026-12-29",
+      "topic": "Photonics · Computing · AI infrastructure",
+      "slides": 13,
+      "href": "decks/photonics-computing-2026/",
+      "summary": "Optical interconnects are shipping now; all-optical computing is still mostly research. Where silicon photonics sits on the 2026 scaling curve, why copper is hitting a wall, and what to watch through 2036."
     },
     {
       "id": "tesla-spacex-map",

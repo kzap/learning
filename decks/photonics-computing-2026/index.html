@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Photonics &amp; Computing (2026–2036)</title>
+    <meta name="description" content="Optical interconnects are shipping in 2026. All-optical computing is still mostly research. Where silicon photonics sits on the scaling curve, and what to watch through 2036." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../engine/presentation.css" />
+    <style>
+      .bars .bar-row { grid-template-columns: minmax(140px, 240px) 1fr 52px; }
+      .bars + .caption { margin-top: 10px; }
+      @media (max-width: 900px) {
+        .bars .bar-row { grid-template-columns: 1fr 52px; }
+      }
+    </style>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d1118'/><text x='16' y='22' text-anchor='middle' font-size='16' fill='%23d4a054'>L</text></svg>" />
+  </head>
+  <body data-deck-title="Photonics &amp; computing · 2026–2036">
+    <main class="deck" id="deck">
+      <section class="slide" data-title="Title and executive thesis">
+        <div class="slide-inner">
+          <p class="kicker">Research briefing · 29 December 2026</p>
+          <h1>Light is winning the interconnect. It is not replacing the transistor.</h1>
+          <p class="lede">Optical interconnects — moving bits as light — are breaking through now. Co-packaged optics switches shipped in volume in 2026. All-optical computing — doing math with light — is still mostly a research programme. The commercial story of this decade is photons between chips, electrons inside them.</p>
+          <div class="metrics">
+            <article class="metric"><div class="value">Now</div><div class="label">Optical interconnects in production</div><div class="detail">CPO switches shipping in 2026</div></article>
+            <article class="metric"><div class="value">Research</div><div class="label">All-optical computing</div><div class="detail">No compact optical transistor or RAM</div></article>
+            <article class="metric"><div class="value">&lt;1 m</div><div class="label">Passive copper reach at 200–224G/lane</div><div class="detail">NVLink 6: 3.6 TB/s per GPU</div></article>
+            <article class="metric"><div class="value">2027–28</div><div class="label">Volume CPO ramp window</div><div class="detail">After 2026 production milestones</div></article>
+            <article class="metric"><div class="value">$6.5B+</div><div class="label">NVIDIA photonics lock-ins since March</div><div class="detail">Lumentum, Coherent, Marvell, Corning</div></article>
+            <article class="metric"><div class="value">12M+</div><div class="label">Intel PICs shipped in pluggables</div><div class="detail">Plus 45M+ on-chip lasers</div></article>
+            <article class="metric"><div class="value">$680M</div><div class="label">Tower SiPh run rate, Q2 2026</div><div class="detail">From $180M a year earlier</div></article>
+            <article class="metric"><div class="value">&lt;5 pJ/bit</div><div class="label">CPO energy target</div><div class="detail">Vs ~15–20 pJ/bit pluggables</div></article>
+          </div>
+          <div class="callout"><strong>Headline takeaway.</strong> Treat 2026 as the year optical I/O left the lab and entered the AI factory. The remaining problems are factory problems: lasers, fibre attach, packaging yield, test time and serviceability. All-optical processors remain a different, later bet.</div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="History and origins">
+        <div class="slide-inner">
+          <p class="kicker">From low-loss fibre to AI-era chiplets</p>
+          <h2>History and origins</h2>
+          <p class="lede">Photonics already won long-haul communications. Optical computing lost to CMOS scaling. Silicon photonics then rode CMOS lines into the data centre, and the 2020s AI build-out pulled optics onto the package.</p>
+          <div class="timeline">
+            <div class="time-item"><strong>1966–1970</strong><span>Charles Kao argued that fibre loss could fall below 20 dB/km. Corning produced low-loss fibre in 1970. Optics became the long-distance medium.</span></div>
+            <div class="time-item"><strong>1980s–90s</strong><span>Optical-computing hype promised light-speed processors. CMOS scaling kept delivering denser, cheaper electronic logic. Photons still lacked a compact switch and a practical memory.</span></div>
+            <div class="time-item"><strong>2000s–2010s</strong><span>Silicon photonics moved onto CMOS lines. Intel has shipped more than 12 million transmitter PICs and more than 45 million on-chip lasers in pluggable transceivers, a platform that has been in volume since 2016.</span></div>
+            <div class="time-item"><strong>2020s</strong><span>AI clusters revived the field: co-packaged optics, optical I/O chiplets and active photonic interposers. The prize is bandwidth and energy between chips, not a photonic CPU.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Why light moves data better than it computes">
+        <div class="slide-inner">
+          <p class="kicker">Physics sets the split</p>
+          <h2>Why light moves data better than it computes</h2>
+          <div class="grid-2">
+            <article class="card">
+              <h3>Photons do not naturally interact</h3>
+              <p>Weak optical nonlinearities mean there is no compact 2 nm optical transistor. Switching light with light still takes bulky devices or high power. Electronic CMOS remains the dense logic fabric.</p>
+            </article>
+            <article class="card">
+              <h3>No practical optical RAM</h3>
+              <p>Photons travel at c. Storing a bit of light means a delay line or a conversion back to electrons. Memory stays electronic, next to the compute die.</p>
+            </article>
+            <article class="card">
+              <h3>Wavelength-scale parts</h3>
+              <p>Waveguides and modulators are hundreds of nanometres across, against 2 nm CMOS features. Optical circuits do not pack like SRAM or logic.</p>
+            </article>
+            <article class="card">
+              <h3>Conversion overhead</h3>
+              <p>ADC/DAC and electrical-to-optical conversion cost energy and analog precision. Every extra hop between electrons and photons has to earn its keep in reach or bandwidth.</p>
+            </article>
+          </div>
+          <div class="callout"><strong>Winning split.</strong> Electrons for dense logic and memory inside the chip. Photons between chips, racks and rows once copper reach and energy collapse.</div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="The AI copper wall">
+        <div class="slide-inner">
+          <p class="kicker">Why a breakthrough matters in 2026</p>
+          <h2>The bottleneck moved from FLOPs to data movement</h2>
+          <p class="lede">At 200–224 Gbps per lane, and at NVLink 6 speeds of 3.6 TB/s per GPU, passive copper reach collapses under one metre. About half of the insertion-loss budget is already burned inside the package before the signal hits the board.</p>
+          <div class="metrics">
+            <article class="metric"><div class="value">200–224G</div><div class="label">Lane rate on current AI fabrics</div><div class="detail">SerDes generation in 2026 systems</div></article>
+            <article class="metric"><div class="value">3.6 TB/s</div><div class="label">NVLink 6 bandwidth per GPU</div><div class="detail">Scale-up fabric, not Ethernet</div></article>
+            <article class="metric"><div class="value">&lt;1 m</div><div class="label">Passive copper reach at these rates</div><div class="detail">Inside-rack links only</div></article>
+            <article class="metric"><div class="value">~½</div><div class="label">Insertion-loss budget used in-package</div><div class="detail">Before the board trace starts</div></article>
+            <article class="metric"><div class="value">~6</div><div class="label">Transceivers per GPU in scale-out</div><div class="detail">Cluster networks, not NVLink</div></article>
+            <article class="metric"><div class="value">~4 pJ/bit</div><div class="label">224G copper SerDes under 2.5 m</div><div class="detail">Cheap while the cable stays short</div></article>
+            <article class="metric"><div class="value">15–20</div><div class="label">pJ/bit for pluggable optics</div><div class="detail">Pays for reach copper cannot give</div></article>
+            <article class="metric"><div class="value">&lt;5</div><div class="label">pJ/bit CPO target</div><div class="detail">Move optics next to the ASIC</div></article>
+          </div>
+          <div class="callout">Copper still wins sub-metre load/store links. Optics win once the cluster leaves the rack. That is why CPO and optical I/O arrived with gigawatt AI factories, not with another CPU generation.</div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Commercial breakthroughs 2025–2026">
+        <div class="slide-inner">
+          <p class="kicker">What actually shipped or taped out</p>
+          <h2>Key commercial breakthroughs, 2025–2026</h2>
+          <div class="grid-2">
+            <article class="card"><h3>200G/lane silicon microrings</h3><p>Microring modulators at 200G per lane are in volume on 300 mm wafers. Compact rings are what make dense CPO engines practical, at the cost of thermal control.</p></article>
+            <article class="card"><h3>TSMC COUPE</h3><p>A 65 nm SOI photonic IC stacked with a 7 nm electronic IC by SoIC hybrid bonding at under 10 µm pitch. The electrical interface target is under 0.5 pJ/bit. COUPE is the packaging path behind several 2026 CPO switches.</p></article>
+            <article class="card"><h3>Thin-film lithium niobate</h3><p>TFLN on 200 mm CMOS back-end lines is reaching 400G per lane. It is the modulator path when silicon rings run out of voltage and bandwidth headroom.</p></article>
+            <article class="card"><h3>External lasers and interposers</h3><p>ELSFP pluggable laser sources keep heat and field-replaceable lasers off the ASIC package. Lightmatter Passage is the named example of an active photonic interposer for chip-to-chip optical I/O.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Scaling curve in late 2026">
+        <div class="slide-inner">
+          <p class="kicker">Where the industry sits</p>
+          <h2>Late-2026 scaling curve</h2>
+          <p class="lede">The ladder runs from faceplate pluggables toward optics inside the compute package. Volume CPO is a 2027–2028 ramp, after the 2026 production milestones below.</p>
+          <div class="grid-6">
+            <article class="stage"><div class="num">01 · Now</div><h3>Pluggables</h3><p>800G and 1.6T modules. Mature, serviceable, higher pJ/bit.</p></article>
+            <article class="stage"><div class="num">02 · Now</div><h3>LPO</h3><p>Linear pluggable optics drop the DSP to cut power and latency.</p></article>
+            <article class="stage"><div class="num">03 · Ramp</div><h3>NPO</h3><p>Near-packaged optics sit beside the ASIC on the board.</p></article>
+            <article class="stage"><div class="num">04 · 2026</div><h3>CPO</h3><p>Optical engines share the switch package. Volume ramp 2027–28.</p></article>
+            <article class="stage"><div class="num">05 · Next</div><h3>Optical I/O</h3><p>Chiplets and photonic interposers for GPU and XPU scale-up.</p></article>
+            <article class="stage"><div class="num">06 · Watch</div><h3>Feynman</h3><p>NVIDIA confirmed CPO GPU scale-up for the 2028 generation.</p></article>
+          </div>
+          <p class="table-hint">Swipe sideways to see every column.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Milestone</th><th>Date</th><th>What it showed</th></tr></thead>
+              <tbody>
+                <tr><td>Broadcom Bailly, 51.2T CPO</td><td>Mar 2024</td><td>First 51.2 Tb/s CPO Ethernet switch delivered to customers</td></tr>
+                <tr><td>Broadcom Davisson, 102.4T CPO</td><td>Oct 2025</td><td>Tomahawk 6 CPO at 200G/lane, shipping to early customers</td></tr>
+                <tr><td>NVIDIA Quantum-X800 CPO</td><td>Jan 2026</td><td>144×800G InfiniBand photonics in volume</td></tr>
+                <tr><td>Marvell closes Celestial AI</td><td>2 Feb 2026</td><td>$3.25B upfront, up to $5.5B with earnout</td></tr>
+                <tr><td>NVIDIA Spectrum-X Photonics CPO</td><td>Aug 2026</td><td>Ethernet CPO for Vera Rubin; 5× power-efficiency claim</td></tr>
+                <tr><td>Ayar Labs + MediaTek on COUPE</td><td>2 Dec 2026</td><td>Three optical engines taped out; Series E was $500M at $3.75B</td></tr>
+                <tr><td>Tower SiPh run rate</td><td>Q2 2026</td><td>$180M → $680M; $1.3B of 2027 contracts</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="NVIDIA photonics stack">
+        <div class="slide-inner">
+          <p class="kicker">Live products and 2026 capital</p>
+          <h2>NVIDIA’s photonics stack and $6.5B+ push</h2>
+          <div class="grid-3">
+            <article class="card"><h3>Quantum-X800 InfiniBand</h3><p>144 ports of 800G, 115 Tb/s, liquid-cooled CPO. Volume shipments from January 2026. First named deployers included CoreWeave, Lambda and TACC.</p></article>
+            <article class="card"><h3>Spectrum-X Ethernet Photonics</h3><p>Up to 409.6 Tb/s on the Vera Rubin platform. Full production in August 2026, with a 5× power-efficiency claim versus traditional transceivers.</p></article>
+            <article class="card"><h3>Feynman, 2028</h3><p>Confirmed at GTC in March 2026: co-packaged optics on GPU scale-up, not only on the scale-out switch.</p></article>
+          </div>
+          <p class="table-hint">Swipe sideways to see every column.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Lock-in</th><th>Amount</th><th>Role</th></tr></thead>
+              <tbody>
+                <tr><td>Lumentum (LITE)</td><td>$2B, Mar 2026</td><td>Sole initial CPO laser supplier; US fab capacity</td></tr>
+                <tr><td>Coherent (COHR)</td><td>$2B, Mar 2026</td><td>Second laser supplier, late 2026</td></tr>
+                <tr><td>Marvell (MRVL)</td><td>$2B, Mar 2026</td><td>Silicon photonics plus NVLink Fusion</td></tr>
+                <tr><td>Corning (GLW)</td><td>$500M warrants, up to $3.2B</td><td>Fibre, cable and connectivity capacity</td></tr>
+                <tr><td>NVentures</td><td>Stakes</td><td>Ayar Labs, Scintil Photonics, nEye, PsiQuantum</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">The $6.5B+ figure counts the three $2B equity deals plus Corning’s warrant structure. NVentures stakes are additional and smaller.</p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Unsolved factory problems">
+        <div class="slide-inner">
+          <p class="kicker">Factory, not physics</p>
+          <h2>Big unsolved problems</h2>
+          <p class="lede">The physics of guided light is not the constraint. Yield, heat, test and service are.</p>
+          <div class="grid-3">
+            <article class="card"><h3>InP lasers</h3><p>Indium phosphide laser supply and thermal reliability next to kilowatt-class XPUs. External laser modules help serviceability and move heat off the ASIC.</p></article>
+            <article class="card"><h3>Fibre attach and yield</h3><p>Sub-micron fibre attach, then compounded multi-chip packaging yield. One bad optical engine can scrap an expensive switch or GPU package.</p></article>
+            <article class="card"><h3>CoWoS and SoIC contention</h3><p>CPO competes with GPUs for the same advanced-packaging capacity. Optics do not get a dedicated packaging universe.</p></article>
+            <article class="card"><h3>Optical wafer test</h3><p>Known-good-die screening can take 100+ seconds per optical wafer site. Test time becomes a throughput tax before assembly.</p></article>
+            <article class="card"><h3>400G/lane drive voltage</h3><p>Modulator Vπ at 400G/lane is pushing thin-film lithium niobate. Silicon rings are efficient, but they are thermally fussy.</p></article>
+            <article class="card"><h3>Cost and serviceability</h3><p>A failed pluggable is a field swap. A failed CPO engine is a package event. Operators will keep pluggables wherever the power budget allows.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Photonics vs copper and electronic compute">
+        <div class="slide-inner">
+          <p class="kicker">Interactive comparison</p>
+          <h2>Photonics vs copper and electronic compute</h2>
+          <div class="seg" data-seg="compare">
+            <button type="button" class="is-on" data-view="energy">Energy per bit</button>
+            <button type="button" data-view="table">Full comparison</button>
+            <button type="button" data-view="domain">Domain split</button>
+          </div>
+
+          <div data-seg-panel="compare" data-view="energy">
+            <div class="bars" data-bars data-max="20">
+              <div class="bar-row" data-value="4"><span class="bar-label">224G copper SerDes, &lt;2.5 m</span><div class="bar-track"><div class="bar-fill watch"></div></div><span>4</span></div>
+              <div class="bar-row" data-value="5"><span class="bar-label">CPO target</span><div class="bar-track"><div class="bar-fill"></div></div><span>&lt;5</span></div>
+              <div class="bar-row" data-value="17.5"><span class="bar-label">Pluggable optics</span><div class="bar-track"><div class="bar-fill serious"></div></div><span>15–20</span></div>
+            </div>
+            <p class="caption">Units are pJ/bit. Copper is cheapest while the cable stays short. CPO’s job is to approach copper energy at optical reach. The long-term optical I/O target is 100 fJ/bit (0.1 pJ/bit), two orders of magnitude below today’s pluggables.</p>
+          </div>
+
+          <div class="hidden" data-seg-panel="compare" data-view="table">
+            <p class="table-hint">Swipe sideways to see every column.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Measure</th><th>Copper / electronics</th><th>Pluggable optics</th><th>CPO / optical I/O</th></tr></thead>
+                <tbody>
+                  <tr><td>Reach</td><td>Under 1 m passive at 200–224G/lane</td><td>Tens to hundreds of metres, and beyond</td><td>Same optical reach, shorter electrical path</td></tr>
+                  <tr><td>Energy per bit</td><td>~4 pJ/bit under 2.5 m</td><td>~15–20 pJ/bit</td><td>Target &lt;5 pJ/bit; long-term 100 fJ/bit</td></tr>
+                  <tr><td>Latency</td><td>Wins sub-metre load/store</td><td>Adds DSP and module hops</td><td>Cuts electrical loss; still needs E/O conversion</td></tr>
+                  <tr><td>Bandwidth density</td><td>Limited by connectors and loss</td><td>Faceplate-limited</td><td>Package-edge density; CPO switches at 51.2–409.6T</td></tr>
+                  <tr><td>Service</td><td>Cable swap</td><td>Module swap</td><td>Harder: engine sits on the package</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="hidden" data-seg-panel="compare" data-view="domain">
+            <div class="grid-2">
+              <article class="model"><div class="tag">Under 1 m</div><h3>Inside the rack: copper</h3><p>Board, package and short NVLink-class hops stay electrical while reach and energy still work. Load/store latency favours copper.</p></article>
+              <article class="model"><div class="tag">Over 1 m</div><h3>Multi-rack scale-up and scale-out: optics</h3><p>Once the fabric leaves the rack, copper reach collapses at 200–224G. Scale-out clusters already need on the order of six transceivers per GPU.</p></article>
+            </div>
+            <div class="callout">Electronic compute still does the math. Photonics moves the bits. Mixing those jobs is how 1980s optical-computing forecasts went wrong.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Photonics vs quantum computing">
+        <div class="slide-inner">
+          <p class="kicker">Same wafers, different clocks</p>
+          <h2>Photonics vs quantum computing</h2>
+          <p class="lede">These are not at the same stage. Silicon-photonics interconnects are shipping now, with volume CPO in 2027–2028. Fault-tolerant quantum computing still targets the late 2020s or early 2030s, for chemistry, optimisation and cryptanalysis — not for replacing GPU clusters.</p>
+          <div class="grid-2">
+            <article class="model">
+              <div class="tag">Shipping · 2026</div>
+              <h3>Classical photonic interconnects</h3>
+              <p>CPO switches, pluggables, LPO and the first optical I/O engines. Workload: move AI and cloud traffic with less energy and more reach than copper.</p>
+            </article>
+            <article class="model">
+              <div class="tag">Late 2020s / early 2030s</div>
+              <h3>Fault-tolerant quantum</h3>
+              <p>Different workloads, different error-correction burden. A photonic quantum computer is not a faster GPU, and a CPO switch is not a quantum computer.</p>
+            </article>
+          </div>
+          <div class="callout"><strong>The real hardware bridge.</strong> PsiQuantum and Toronto’s newly public Xanadu both use GlobalFoundries’ 300 mm silicon-photonics line in Malta, New York. PsiQuantum and GF expanded the partnership to about $360M on 9 December 2026. In October 2026 PsiQuantum launched an 8×8 silicon-photonics optical circuit switch for AI data centres — a classical product from a quantum photonics stack.</div>
+          <div class="metrics">
+            <article class="metric"><div class="value">XNDU</div><div class="label">Xanadu listed March 2026</div><div class="detail">Nasdaq and TSX; GF Malta deal Oct 2026</div></article>
+            <article class="metric"><div class="value">~$360M</div><div class="label">PsiQuantum + GF programme</div><div class="detail">Expanded 9 Dec 2026, through 2029</div></article>
+            <article class="metric"><div class="value">8×8</div><div class="label">PsiQuantum optical circuit switch</div><div class="detail">Oct 2026 demo for AI fabrics</div></article>
+            <article class="metric"><div class="value">Malta, NY</div><div class="label">Shared 300 mm SiPh line</div><div class="detail">GlobalFoundries photonics fab</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Investable public companies and ecosystem">
+        <div class="slide-inner">
+          <p class="kicker">Research only · not financial advice</p>
+          <h2>Investable public companies and ecosystem map</h2>
+          <div class="toolbar">
+            <label class="field"><span>Layer</span>
+              <select data-eco-layer>
+                <option>All layers</option>
+                <option>Foundry / packaging</option>
+                <option>Switch / ASIC / CPO</option>
+                <option>Lasers / optics / components</option>
+                <option>Private leaders</option>
+              </select>
+            </label>
+            <label class="field"><span>Listing</span>
+              <select data-eco-listing>
+                <option>All listings</option>
+                <option>Public</option>
+                <option>Private</option>
+              </select>
+            </label>
+          </div>
+          <p class="note" data-eco-count></p>
+          <p class="table-hint">Each name is shown as a card on a phone. Use the filters above.</p>
+          <div class="table-wrap matrix-table">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Ticker</th><th>Layer</th><th>Where it sits</th></tr>
+              </thead>
+              <tbody data-eco-body></tbody>
+            </table>
+          </div>
+          <div class="matrix-cards" data-eco-cards></div>
+          <p class="caption">Public tickers are a map of exposure, not a recommendation. Private leaders can still capture the scarce optical-engine and interposer layers. This is research, not financial advice.</p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="2026–2036 outlook and signposts">
+        <div class="slide-inner">
+          <p class="kicker">What to watch</p>
+          <h2>2026–2036 outlook and key signposts</h2>
+          <div class="timeline">
+            <div class="time-item"><strong>2026–2028</strong><span>CPO switches move from first volume to a real ramp. Watch Spectrum-X Photonics attach on Vera Rubin, Davisson follow-on, ELSFP laser supply, and whether CoWoS/SoIC capacity is reserved for optics or kept for GPUs.</span></div>
+            <div class="time-item"><strong>2028–2031</strong><span>Feynman-class GPU scale-up with CPO is the architectural test. Optical I/O chiplets either become a standard XPU companion or stay a custom-ASIC niche. 400G/lane modulators decide whether TFLN leaves the specialty line.</span></div>
+            <div class="time-item"><strong>2031–2036</strong><span>If factory problems yield, optics become the default beyond one metre and start to eat short electrical links. All-optical computing still has to show a memory and a switch that beat CMOS on density. Fault-tolerant quantum remains a separate race.</span></div>
+          </div>
+          <div class="grid-2">
+            <article class="card"><h3>Signposts that CPO is working</h3><p>Named hyperscaler volume, laser FIT rates next to hot ASICs, field-replaceable ELSFP practice, and CPO energy actually landing under 5 pJ/bit in deployed systems.</p></article>
+            <article class="card"><h3>Signposts that it is stalling</h3><p>Packaging queues, fibre-attach yield misses, 100-second optical test bottlenecks, or operators staying on 1.6T pluggables because serviceability wins the TCO fight.</p></article>
+          </div>
+          <p class="caption">Prepared 29 December 2026. This is research, not investment advice. Outlook statements for 2031 and 2036 are this briefing’s reading of the cited milestones, not published forecasts.</p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Sources">
+        <div class="slide-inner">
+          <p class="kicker">Linked references</p>
+          <h2>Sources</h2>
+          <div class="toolbar">
+            <label class="field" style="flex:1;"><span>Filter sources</span>
+              <input data-source-filter type="search" placeholder="Search title, publisher or date" />
+            </label>
+          </div>
+          <p class="note" data-source-count></p>
+          <div class="sources" data-source-list></div>
+        </div>
+      </section>
+    </main>
+    <script src="../../engine/presentation.js"></script>
+    <script src="deck.js"></script>
+  </body>
+</html>

@@ -127,7 +127,8 @@ The published site is [https://kzap.github.io/learning/](https://kzap.github.io/
 
 ## Current library
 
-- `decks/satellite-supply-chain-2026/` — Commercial Satellite Construction Supply Chain (2026–2036), prepared 28 December 2026. Figures and the 30 sources come from that verified briefing. It is research, not investment advice.
+- `decks/satellite-supply-chain-2026/` — Commercial Satellite Construction Supply Chain (2026–2036), prepared 28 December 2026, with an investable-companies slide added 29 December 2026. Figures and sources come from that verified briefing and StockAnalysis. It is research, not investment advice.
+- `decks/photonics-computing-2026/` — Photonics & Computing (2026–2036), prepared 29 December 2026. Optical interconnects versus all-optical computing, the AI copper wall, CPO milestones, and a public-company map. It is research, not investment advice.
 - `apps/tesla-spacex-map/` — US & Canada Space, Data Center & Hard-Tech Map covering space launch and satellite companies, US and Canadian data-center campuses (existing, under construction and planned), plus Tesla, SpaceX, Saronic, Anduril, Rocket Lab and Wallops / MARS. Industry, status and country filters can isolate a sector; every site has a detail dossier. Nationwide research current as of 29 December 2026. Austin / Bastrop parcel scripts remain in `apps/giga-texas/`.
 - `apps/giga-texas/` — Redirects to `apps/tesla-spacex-map/` so older links keep working. The Python scripts and JSON dumps in that folder still rebuild the original OSM footprints and parcel overlays.
 
